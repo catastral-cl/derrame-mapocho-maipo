@@ -30,6 +30,8 @@
   .tot { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
   .tot div { border:1px solid var(--border); padding:.6rem .7rem; }
   .tot b { display:block; font-family:var(--font-serif); font-weight:400; font-size:1.35rem; line-height:1.1; }
+  .tot b.d { color:var(--directo); } .tot b.p { color:var(--potencial); } .tot b.r { color:var(--rio); }
+  #fijos { margin-top:.5rem; }
   .tot small { color:var(--text-2); font-size:.78rem; }
   .sw { display:inline-block; width:.7em; height:.7em; margin-right:.35em; vertical-align:-.02em; }
   .ctl label { display:block; font-size:.85rem; margin:.35rem 0; }
@@ -71,8 +73,11 @@
   Este mapa muestra cada predio agrícola del SII a menos de un kilómetro de esos ríos y de los canales que toman agua de ellos.
   La altura de cada columna crece con la superficie que el SII registra <b>bajo riego</b> en ese predio: suelo con cultivo o pradera regada hoy (escala de raíz cuadrada, para que los predios chicos no desaparezcan).</p>
 
-  <h2>Qué hay junto al agua</h2>
+  <h2>Impacto</h2>
   <div class="tot" id="tot"></div>
+  <p class="note">Estos indicadores siguen los filtros de abajo (comuna, distancia, categoría).</p>
+  <div class="tot" id="fijos"></div>
+  <p class="note">Estos son de toda la red afectada y no cambian con los filtros. Derechos de agua: DGA, superficiales con fuente Mapocho, San Francisco o Maipo bajo.</p>
   <p class="note">Valle, sin la precordillera. <span class="sw" style="background:var(--directo)"></span><b>Directo</b>: el predio tiene suelo bajo riego (clases 1R–4R del SII).
   <span class="sw" style="background:var(--potencial)"></span><b>Potencial</b>: solo secano arable (clases 1–4), podría cultivarse con riego.
   <span class="sw" style="background:var(--sinpot)"></span><b>Sin potencial</b>: secano no arable (clases 5–8), praderas y cerro.</p>
@@ -205,7 +210,9 @@ function fichaHTML(p){
   const rows = [['Comuna', p.nombre_comuna], ['Categoría', cat(p)], ['Superficie del predio', fmt(p.area_ha)+' ha'],
     ['Bajo riego (SII 1R–4R)', fmt(p.ha_riego)+' ha'], ['Secano arable (1–4)', fmt(p.ha_sec_arable)+' ha'], ['Secano no arable (5–8)', fmt(p.ha_sec_no_arable)+' ha'],
     ['Distancia a la red', fmt(p.dist_m)+' m · '+(p.cauce||'')],
-    p.uso_dominante ? ['Uso de la tierra (CIREN)', p.uso_dominante + (p.especie ? ' · '+p.especie : '')] : null,
+    p.uso_dominante ? ['Uso de la tierra (CIREN)', p.uso_dominante + (p.especie && p.especie!=='-' ? ' · '+p.especie : '')] : null,
+    (p.ha_frutal||p.ha_cultivo) ? ['Cultivo (CIREN)', [p.ha_frutal?fmt(p.ha_frutal)+' ha frutal/viña':null, p.ha_cultivo?fmt(p.ha_cultivo)+' ha hortaliza/anual':null].filter(Boolean).join(' · ')] : null,
+    ['Avalúo fiscal SII', fmt(p.avaluo_mm)+' MM$'],
     p.precordillera ? ['Zona', 'precordillera (suelo de cordillera)'] : null].filter(Boolean);
   return `<b>Rol ${p.rol}</b><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
 }
@@ -222,13 +229,28 @@ function click(info){
   if (info.object && info.layer.id==='predios') document.getElementById('ficha').innerHTML = fichaHTML(info.object.properties);
 }
 function totales(feats){
-  const t = {directo:[0,0,0], potencial:[0,0,0], sin_potencial:[0,0,0]};
-  for (const f of feats) { const p=f.properties; const k=t[p.categoria]; if(!k) continue; k[0]++; k[1]+=p.area_ha||0; k[2]+=(p.ha_riego||0); }
+  const t = {n:0, ha:0, riego:0, riego_n:0, pot:0, pot_n:0, av:0, fru:0, cul:0, pra:0, com:new Set()};
+  for (const f of feats) { const p=f.properties; t.n++; t.ha+=p.area_ha||0; t.av+=p.avaluo_mm||0; t.fru+=p.ha_frutal||0; t.cul+=p.ha_cultivo||0; t.pra+=p.ha_pradera||0; t.com.add(p.nombre_comuna);
+    if (p.categoria==='directo') { t.riego+=p.ha_riego||0; t.riego_n++; }
+    if (p.ha_sec_arable>0) { t.pot+=p.ha_sec_arable; t.pot_n++; } }
+  const bill = t.av>=1e6 ? '$ '+(t.av/1e6).toLocaleString('es-CL',{maximumFractionDigits:2})+' billones' : '$ '+fmt(t.av)+' millones';
   document.getElementById('tot').innerHTML = `
-    <div><b>${fmt(t.directo[2])} ha</b><small>bajo riego en ${fmt(t.directo[0])} predios con impacto directo</small></div>
-    <div><b>${fmt(t.directo[1])} ha</b><small>superficie total de esos predios</small></div>
-    <div><b>${fmt(t.potencial[1])} ha</b><small>secano arable en ${fmt(t.potencial[0])} predios: impacto potencial</small></div>
-    <div><b>${fmt(t.sin_potencial[1])} ha</b><small>secano no arable en ${fmt(t.sin_potencial[0])} predios</small></div>`;
+    <div><b>${fmt(t.n)}</b><small>predios agrícolas expuestos en ${t.com.size} comuna${t.com.size===1?'':'s'}</small></div>
+    <div><b>${fmt(t.ha)} ha</b><small>superficie expuesta</small></div>
+    <div><b class="d">${fmt(t.riego)} ha</b><small>bajo riego hoy: impacto directo (${fmt(t.riego_n)} predios)</small></div>
+    <div><b class="p">${fmt(t.pot)} ha</b><small>secano arable: impacto potencial, podría regarse (${fmt(t.pot_n)} predios)</small></div>
+    <div><b>${bill}</b><small>avalúo fiscal SII de los predios expuestos</small></div>
+    <div><b>${fmt(t.fru)} ha</b><small>frutales y viñas (uso de la tierra CIREN)</small></div>
+    <div><b>${fmt(t.cul)} ha</b><small>hortalizas y cultivos anuales</small></div>
+    <div><b>${fmt(t.pra)} ha</b><small>praderas sembradas</small></div>`;
+}
+function fijos(){
+  const T=S.tot||{}, r=T.red||{}, d=T.dga||{};
+  document.getElementById('fijos').innerHTML = `
+    <div><b class="r">${fmt(r.rio)} km</b><small>de río afectado: San Francisco, Mapocho y Maipo bajo</small></div>
+    <div><b class="r">${fmt(r.canal)} km</b><small>de canales que toman de esos ríos (${fmt(T.bocatomas)} bocatomas)</small></div>
+    <div><b>${fmt(d.n)}</b><small>derechos de agua superficiales afectados · ${fmt(d.ls)} l/s</small></div>
+    <div><b>${fmt(d.riego_n)}</b><small>de ellos para riego (${fmt(d.riego_ls)} l/s) y ${fmt(d.potable_n)} para agua potable (${fmt(d.potable_ls)} l/s)</small></div>`;
 }
 async function load(){
   const [p, r, b, t] = await Promise.all([fetch(D+'predios.geojson').then(x=>x.json()), fetch(D+'red_afectada.geojson').then(x=>x.json()),
@@ -247,7 +269,7 @@ async function load(){
   const comunas = [...new Set(p.features.map(f=>f.properties.nombre_comuna))].sort();
   for (const c of comunas) { const o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); }
   document.getElementById('loading').style.display='none';
-  render();
+  fijos(); render();
 }
 document.getElementById('alt').onchange = e => { S.alt=e.target.value; render(); };
 document.getElementById('exag').oninput = e => { S.exag=+e.target.value; render(); };
