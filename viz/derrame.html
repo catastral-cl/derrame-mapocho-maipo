@@ -64,6 +64,11 @@
   .fuentes li { font-size:.82rem; margin:.35rem 0; line-height:1.4; }
   .fuentes a { color:var(--rio); text-decoration:underline; text-underline-offset:3px; }
   .fuentes span { display:block; color:var(--text-2); font-size:.76rem; }
+  .maplibregl-marker { z-index:6; }
+  .hito { display:flex; flex-direction:column; align-items:center; pointer-events:none; }
+  .hito i { order:2; width:12px; height:12px; border-radius:50%; background:#ff3c3c; border:2px solid #fff; box-shadow:0 0 0 6px rgba(255,60,60,.3), 0 0 16px rgba(255,60,60,.8); }
+  .hito span { order:1; margin-bottom:6px; background:rgba(11,15,20,.88); color:#fff; font-size:.78rem; font-weight:500; padding:.3rem .5rem; border-radius:3px; border:1px solid rgba(255,60,60,.5); white-space:nowrap; text-align:center; line-height:1.3; }
+  .hito span small { display:block; color:var(--text-2); font-size:.68rem; font-weight:400; }
   .estado { font-size:.8rem; color:var(--text-2); margin:.5rem 0 .4rem; }
   .estado b { color:var(--text); font-weight:500; }
   :focus-visible { outline:2px solid var(--rio); outline-offset:2px; }
@@ -125,7 +130,7 @@
       </div>
       <p class="note" style="margin-top:.5rem">Gira con el botón derecho (o Ctrl + arrastre) o con la brújula; inclina con Mayús + arrastre.</p>
     </div>
-    <details class="grp"><summary><div class="lab">Altura de las columnas (ajuste)</div></summary>
+    <details class="grp" open><summary><div class="lab">Altura de las columnas (ajuste)</div></summary>
       <label for="exag">Exageración vertical</label>
       <input type="range" id="exag" min="2" max="40" value="10">
     </details>
@@ -165,7 +170,7 @@
     <div><span class="sw" style="background:var(--potencial)"></span>potencial (secano arable)</div>
     <div><span class="sw" style="background:var(--sinpot)"></span>sin potencial</div>
     <div><span class="sw" style="background:var(--rio)"></span>río afectado (el pulso va en el sentido del flujo) &nbsp; <span class="sw" style="background:var(--canal)"></span>canal</div>
-    <div><span class="sw" style="background:var(--boca); border-radius:50%; border:1.5px solid #fff"></span>bocatoma (donde el canal toma del río) &nbsp; <span class="sw" style="background:var(--sinpot); opacity:.6"></span>precordillera: cerro</div>
+    <div><span class="sw" style="background:var(--boca); border-radius:50%; border:1.5px solid #fff"></span>bocatoma (donde el canal toma del río) &nbsp; <span class="sw" style="background:#ff3c3c; border-radius:50%; border:1.5px solid #fff"></span>mina y tranque de relaves &nbsp; <span class="sw" style="background:var(--sinpot); opacity:.6"></span>precordillera: cerro</div>
   </div>
   <button id="toggle-kpi">▦ impacto</button>
 </div>
@@ -198,9 +203,13 @@ async function fetchProgreso(url){
 }
 const COL = { directo:[61,143,224], potencial:[227,166,58], sin_potencial:[90,99,110], sin_dato:[70,76,84] };
 const fmt = n => Math.round(n||0).toLocaleString('es-CL');
+const HITOS = [
+  { pos:[-70.287,-33.148], nombre:'Mina Los Bronces (Anglo American)', nota:'origen del derrame, cabecera del río San Francisco' },
+  { pos:[-70.733,-33.117], nombre:'Tranque de relaves Las Tórtolas', nota:'cuenca del estero Colina: fuera de la red afectada' }
+];
 const VISTAS = {
   valle:      { center:[-71.02,-33.60], zoom:9.3, pitch:62, bearing:52 },     // desde el mar, mirando a la cordillera
-  cordillera: { center:[-70.78,-33.46], zoom:9.6, pitch:66, bearing:-100 },   // desde Los Bronces, mirando al mar
+  cordillera: { center:[-70.47,-33.27], zoom:9.9, pitch:64, bearing:-115 },   // desde Los Bronces, mirando al mar
   planta:     { center:[-71.02,-33.56], zoom:9.0, pitch:0,  bearing:0 }
 };
 const S = { predios:null, red:null, boc:null, tot:null, trips:null, t:0, tmax:0, alt:'ha_riego', exag:10, comuna:'', banda:1000, cats:new Set(['directo','potencial','sin_potencial']), pre:false, red_on:true, boc_on:true };
@@ -250,10 +259,12 @@ function render(){
       id:'red', data:S.red, stroked:true, filled:false, lineWidthUnits:'pixels', parameters:{depthTest:false},
       getLineWidth: f => isRio(f) ? 3.5 : 1.3, getLineColor: f => isRio(f) ? [57,255,20,255] : [141,255,122,210], pickable:true
     }));
-    if (S.trips) layers.push(new deck.TripsLayer({  // pulso que recorre el agua en el sentido del flujo
-      id:'flujo', data:S.trips, getPath: d => d.path, getTimestamps: d => d.ts, getColor: d => d.rio ? [230,255,220] : [200,255,190],
-      widthUnits:'pixels', getWidth: d => d.rio ? 4 : 1.5, opacity:.9, trailLength:6, currentTime:S.t, parameters:{depthTest:false}
-    }));
+    if (S.trips) {                                   // pulsos que recorren el agua en el sentido del flujo
+      layers.push(new deck.TripsLayer({ id:'flujo-halo', data:S.trips, getPath: d => d.path, getTimestamps: d => d.ts, getColor: d => d.rio ? [180,255,160] : [170,255,150],
+        widthUnits:'pixels', getWidth: d => d.rio ? 12 : 4, opacity:.35, trailLength:14, currentTime:S.t, fadeTrail:true, parameters:{depthTest:false} }));
+      layers.push(new deck.TripsLayer({ id:'flujo', data:S.trips, getPath: d => d.path, getTimestamps: d => d.ts, getColor: d => d.rio ? [255,255,255] : [225,255,215],
+        widthUnits:'pixels', getWidth: d => d.rio ? 4 : 1.5, opacity:1, trailLength:10, currentTime:S.t, fadeTrail:true, parameters:{depthTest:false} }));
+    }
   }
   overlay.setProps({ layers, onHover: info => hover(info), onClick: info => click(info), getCursor: ({isHovering}) => isHovering ? 'pointer' : 'grab' });
   totales(feats); estado();
@@ -272,7 +283,7 @@ function fichaHTML(p){
 const tip = document.getElementById('tip');
 function hover(info){
   if (!info.object) { tip.style.display='none'; return; }
-  const p = info.object.properties;
+  const p = info.object.properties || {};
   tip.style.display='block'; tip.style.left=(info.x+14)+'px'; tip.style.top=(info.y+14)+'px';
   if (info.layer.id==='predios') tip.innerHTML = `<b>Rol ${p.rol}</b> · ${p.nombre_comuna}<br>${cat(p)}<br>riego ${fmt(p.ha_riego)} ha · total ${fmt(p.area_ha)} ha · a ${fmt(p.dist_m)} m`;
   else if (info.layer.id==='red') tip.innerHTML = `<b>${p.nombre||'canal'}</b><br>${p.clase==='rio'?'río afectado':'canal que toma del río afectado'}${p.fuente?' · '+p.fuente:''}`;
@@ -318,12 +329,17 @@ async function load(){
   // Trips: cada tramo con marcas de tiempo = distancia acumulada (1 unidad ≈ 100 m); OSM dibuja los cauces en el sentido del flujo
   const toRad = Math.PI/180, R = 6371000;
   const dist = (a,b) => { const dx=(b[0]-a[0])*toRad*Math.cos((a[1]+b[1])/2*toRad), dy=(b[1]-a[1])*toRad; return Math.sqrt(dx*dx+dy*dy)*R; };
-  S.trips=[]; S.tmax=0;
+  // Pulsos cada PER unidades (1 unidad = 100 m) que recorren el cauce; copias desfasadas para que el cauce entero lleve flujo a la vez
+  const PER = 40; S.trips=[]; S.per=PER;
   for (const f of r.features) {
     const lines = f.geometry.type==='LineString' ? [f.geometry.coordinates] : f.geometry.coordinates;
-    for (const path of lines) { const ts=[0]; for (let i=1;i<path.length;i++) ts.push(ts[i-1]+dist(path[i-1],path[i])/100); S.trips.push({path, ts, rio:f.properties.clase==='rio'}); S.tmax=Math.max(S.tmax, ts[ts.length-1]); }
+    for (const path of lines) {
+      const ts=[0]; for (let i=1;i<path.length;i++) ts.push(ts[i-1]+dist(path[i-1],path[i])/100);
+      const L=ts[ts.length-1], rio=f.properties.clase==='rio';
+      for (let k=0; k<=Math.ceil(L/PER); k++) S.trips.push({path, ts:ts.map(t=>t-k*PER), rio});
+    }
   }
-  S.t=0; (function tick(){ S.t=(S.t+0.35)%(S.tmax+20); render(); requestAnimationFrame(tick); })();
+  S.t=0; (function tick(){ S.t=(S.t+0.45)%S.per; render(); requestAnimationFrame(tick); })();
   const sel = document.getElementById('comuna');
   const comunas = [...new Set(p.features.map(f=>f.properties.nombre_comuna))].sort();
   for (const c of comunas) { const o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); }
@@ -349,6 +365,10 @@ map.on('dragstart', () => document.querySelectorAll('.vistas button').forEach(x=
 const abrir = id => { for (const x of ['panel','kpi']) document.getElementById(x).classList.toggle('open', x===id && !document.getElementById(x).classList.contains('open')); };
 document.getElementById('toggle').onclick = () => abrir('panel');
 document.getElementById('toggle-kpi').onclick = () => abrir('kpi');
+for (const h of HITOS) {
+  const el=document.createElement('div'); el.className='hito'; el.innerHTML=`<i></i><span>${h.nombre}<small>${h.nota}</small></span>`;
+  new maplibregl.Marker({ element:el, anchor:'bottom' }).setLngLat(h.pos).addTo(map);
+}
 map.on('dragstart', () => { if (window.innerWidth<=860) for (const x of ['panel','kpi']) document.getElementById(x).classList.remove('open'); });
 map.on('load', load);
 </script>
