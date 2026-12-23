@@ -28,22 +28,37 @@
   .intro { color:var(--text-2); font-size:.92rem; margin-top:.8rem; }
   h2 { font-family:var(--font-serif); font-weight:400; font-size:1.1rem; margin:1.5rem 0 .5rem; }
   .tot { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
-  .tot div { border:1px solid var(--border); padding:.6rem .7rem; }
+  .tot div { border:1px solid var(--border); background:var(--bg-alt); padding:.65rem .75rem; box-shadow:0 6px 16px rgba(0,0,0,.22); }
+  .tot b { font-variant-numeric:tabular-nums; }
+  h2 { margin-top:1.7rem; }
+  h2 small { font-family:var(--font-sans); font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--text-3); margin-left:.4rem; vertical-align:middle; }
   .tot b { display:block; font-family:var(--font-serif); font-weight:400; font-size:1.35rem; line-height:1.1; }
   .tot b.d { color:var(--directo); } .tot b.p { color:var(--potencial); } .tot b.r { color:var(--rio); }
   #fijos { margin-top:.5rem; }
   .tot small { color:var(--text-2); font-size:.78rem; }
   .sw { display:inline-block; width:.7em; height:.7em; margin-right:.35em; vertical-align:-.02em; }
-  .ctl label { display:block; font-size:.85rem; margin:.35rem 0; }
-  .ctl select, .ctl input[type=range] { width:100%; font:inherit; font-size:.85rem; padding:.3rem; border:1px solid var(--border); background:var(--bg-alt); color:var(--text); }
+  .grp { border:1px solid var(--border); background:var(--bg-alt); padding:.75rem .85rem .85rem; margin-top:.6rem; box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 6px 16px rgba(0,0,0,.25); }
+  .grp .lab { font-size:.68rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text-3); margin-bottom:.45rem; }
+  .ctl label { display:block; font-size:.85rem; margin:.4rem 0 .15rem; color:var(--text-2); }
+  .ctl select { width:100%; min-height:40px; font:inherit; font-size:.9rem; padding:.45rem .6rem; border:1px solid var(--border); background:var(--bg); color:var(--text); border-radius:3px; }
+  .ctl input[type=range] { width:100%; height:40px; margin:0; accent-color:var(--rio); }
+  .chips { display:flex; gap:.4rem; flex-wrap:wrap; margin-top:.2rem; }
+  .chips label { display:inline-flex; align-items:center; gap:.4rem; min-height:38px; padding:0 .7rem; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:.85rem; margin:0; cursor:pointer; border-radius:3px; user-select:none; }
+  .chips label:hover { border-color:var(--text-2); }
+  .chips input { accent-color:var(--rio); margin:0; }
+  .chips label.d { box-shadow:inset 3px 0 0 var(--directo); } .chips label.p { box-shadow:inset 3px 0 0 var(--potencial); } .chips label.s { box-shadow:inset 3px 0 0 var(--sinpot); } .chips label.r { box-shadow:inset 3px 0 0 var(--rio); }
+  .estado { font-size:.8rem; color:var(--text-2); margin:.5rem 0 .4rem; }
+  .estado b { color:var(--text); font-weight:500; }
+  :focus-visible { outline:2px solid var(--rio); outline-offset:2px; }
   .maplibregl-ctrl-group { background:var(--bg-alt) !important; } .maplibregl-ctrl-group button { filter:invert(.9); }
   .maplibregl-ctrl-attrib { background:rgba(11,15,20,.8) !important; color:var(--text-3) !important; } .maplibregl-ctrl-attrib a { color:var(--text-2) !important; }
   .ctl input[type=range] { padding:0; }
   .row { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; }
   .row label { margin:.2rem 0; }
-  .vistas button { font:inherit; font-size:.8rem; padding:.3rem .6rem; border:1px solid var(--border); background:var(--bg-alt); color:var(--text); cursor:pointer; }
-  .vistas button:hover { border-color:var(--text-2); }
-  .ficha { border:1px solid var(--border); padding:.8rem .9rem; font-size:.85rem; min-height:4rem; background:var(--bg-alt); }
+  .vistas { display:grid; grid-template-columns:1fr 1fr; gap:.4rem; }
+  .vistas button { font:inherit; font-size:.85rem; min-height:40px; padding:.4rem .6rem; border:1px solid var(--border); background:var(--bg); color:var(--text); cursor:pointer; border-radius:3px; }
+  .vistas button:hover { border-color:var(--text); } .vistas button.on { border-color:var(--rio); color:var(--rio); }
+  .ficha { border:1px solid var(--border); padding:.8rem .9rem; font-size:.85rem; min-height:4rem; background:var(--bg-alt); box-shadow:0 6px 16px rgba(0,0,0,.22); }
   .ficha b { font-family:var(--font-serif); font-weight:400; font-size:1.05rem; }
   .ficha table { width:100%; border-collapse:collapse; margin-top:.4rem; }
   .ficha td { padding:.12rem 0; vertical-align:top; } .ficha td:first-child { color:var(--text-2); width:48%; }
@@ -52,9 +67,9 @@
   footer a { color:var(--text-2); text-decoration:none; } footer a:hover { color:var(--text); }
   #map { position:relative; }
   #loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(11,15,20,.85); font-size:.95rem; color:var(--text-2); z-index:5; }
-  #tip { position:absolute; pointer-events:none; background:var(--bg-alt); color:var(--text); border:1px solid var(--border); padding:.45rem .6rem; font-size:.8rem; z-index:6; display:none; max-width:260px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  #tip { position:absolute; pointer-events:none; background:var(--bg-alt); color:var(--text); border:1px solid var(--border); padding:.5rem .65rem; font-size:.8rem; line-height:1.4; z-index:6; display:none; max-width:280px; box-shadow:0 8px 24px rgba(0,0,0,.45); border-radius:3px; }
   #tip b { font-family:var(--font-serif); font-weight:400; font-size:.95rem; }
-  .legend { position:absolute; left:12px; bottom:28px; background:rgba(11,15,20,.9); color:var(--text); border:1px solid var(--border); padding:.5rem .7rem; font-size:.78rem; z-index:4; }
+  .legend { position:absolute; left:12px; bottom:28px; background:rgba(11,15,20,.92); color:var(--text); border:1px solid var(--border); padding:.55rem .75rem; font-size:.78rem; line-height:1.6; z-index:4; box-shadow:0 8px 24px rgba(0,0,0,.45); border-radius:3px; }
   #toggle { display:none; position:absolute; top:10px; left:10px; z-index:7; background:var(--bg-alt); color:var(--text); border:1px solid var(--border); font:inherit; font-size:.85rem; padding:.4rem .7rem; }
   @media (max-width: 860px) {
     #app { grid-template-columns:1fr; grid-template-rows:1fr; }
@@ -75,52 +90,63 @@
 
   <h2>Explorar</h2>
   <div class="ctl">
-    <label>Altura de las columnas
+    <div class="grp"><div class="lab">Vista</div>
+      <div class="vistas">
+        <button data-v="valle" class="on">del valle a la cordillera</button>
+        <button data-v="cordillera">de la cordillera al valle</button>
+        <button data-v="planta">en planta</button>
+        <button id="reset-cam" title="volver a la vista inicial">vista inicial</button>
+      </div>
+      <p class="note" style="margin-top:.5rem">Gira con el botón derecho (o Ctrl + arrastre) o con la brújula; inclina con Mayús + arrastre.</p>
+    </div>
+    <div class="grp"><div class="lab">Columnas</div>
+      <label for="alt">Altura según</label>
       <select id="alt">
         <option value="ha_riego">superficie bajo riego (ha)</option>
         <option value="cultivable">suelo cultivable: riego + secano arable (ha)</option>
         <option value="area_ha">superficie total del predio (ha)</option>
-      </select></label>
-    <label>Exageración vertical <input type="range" id="exag" min="2" max="40" value="10"></label>
-    <label>Vista</label>
-    <div class="row vistas">
-      <button data-v="valle">del valle a la cordillera</button>
-      <button data-v="cordillera">de la cordillera al valle</button>
-      <button data-v="planta">en planta</button>
+      </select>
+      <label for="exag">Exageración vertical</label>
+      <input type="range" id="exag" min="2" max="40" value="10">
     </div>
-    <p class="note" style="margin-top:.2rem">Gira el mapa arrastrando con el botón derecho (o Ctrl + arrastre) y con la brújula; inclina con Mayús + arrastre.</p>
-    <label>Comuna
-      <select id="comuna"><option value="">todas</option></select></label>
-    <label>Distancia máxima a la red afectada
+    <div class="grp"><div class="lab">Filtros</div>
+      <label for="comuna">Comuna</label>
+      <select id="comuna"><option value="">todas</option></select>
+      <label for="banda">Distancia máxima a la red afectada</label>
       <select id="banda">
         <option value="1000">hasta 1.000 m</option>
         <option value="500">hasta 500 m</option>
         <option value="250">hasta 250 m</option>
         <option value="100">hasta 100 m (ribera)</option>
-      </select></label>
-    <div class="row">
-      <label><input type="checkbox" class="cat" value="directo" checked> directo</label>
-      <label><input type="checkbox" class="cat" value="potencial" checked> potencial</label>
-      <label><input type="checkbox" class="cat" value="sin_potencial" checked> sin potencial</label>
+      </select>
+      <label>Categoría</label>
+      <div class="chips">
+        <label class="d"><input type="checkbox" class="cat" value="directo" checked> directo</label>
+        <label class="p"><input type="checkbox" class="cat" value="potencial" checked> potencial</label>
+        <label class="s"><input type="checkbox" class="cat" value="sin_potencial" checked> sin potencial</label>
+      </div>
     </div>
-    <div class="row">
-      <label><input type="checkbox" id="pre"> precordillera</label>
-      <label><input type="checkbox" id="red" checked> ríos y canales</label>
-      <label><input type="checkbox" id="boc" checked> bocatomas</label>
+    <div class="grp"><div class="lab">Capas</div>
+      <div class="chips">
+        <label><input type="checkbox" id="pre"> precordillera</label>
+        <label class="r"><input type="checkbox" id="red" checked> ríos y canales</label>
+        <label class="r"><input type="checkbox" id="boc" checked> bocatomas</label>
+      </div>
     </div>
   </div>
 
-  <h2>Impacto</h2>
+  <h2>Impacto <small>según los filtros</small></h2>
+  <p class="estado" id="estado"></p>
   <div class="tot" id="tot"></div>
-  <p class="note">Estos indicadores siguen los filtros de arriba (comuna, distancia, categoría).</p>
+  <h2 style="margin-top:1.2rem">Red afectada <small>toda la red, fijo</small></h2>
   <div class="tot" id="fijos"></div>
-  <p class="note">Estos son de toda la red afectada y no cambian con los filtros. Derechos de agua: DGA, superficiales con fuente Mapocho, San Francisco o Maipo bajo.</p>
+  <p class="note">Derechos de agua: DGA, superficiales con fuente Mapocho, San Francisco o Maipo bajo; la DGA no acredita vigencia.</p>
   <p class="note">Valle, sin la precordillera. <span class="sw" style="background:var(--directo)"></span><b>Directo</b>: el predio tiene suelo bajo riego (clases 1R–4R del SII).
   <span class="sw" style="background:var(--potencial)"></span><b>Potencial</b>: solo secano arable (clases 1–4), podría cultivarse con riego.
   <span class="sw" style="background:var(--sinpot)"></span><b>Sin potencial</b>: secano no arable (clases 5–8), praderas y cerro.</p>
 
   <h2>Predio</h2>
-  <div class="ficha" id="ficha"><span class="note">Pasa el cursor o haz clic sobre una columna.</span></div>
+  <div class="ficha" id="ficha"><span class="note">Pasa el cursor sobre una columna para verla; haz clic para dejarla fijada aquí.</span></div>
 
   <footer>
     Catastro SII 2026S2 (destino agrícola, clases de capacidad de uso del suelo), canales y bocatomas CNR, ríos OSM/Overture, uso de la tierra CIREN.
@@ -203,7 +229,7 @@ function render(){
     }));
   }
   overlay.setProps({ layers, onHover: info => hover(info), onClick: info => click(info), getCursor: ({isHovering}) => isHovering ? 'pointer' : 'grab' });
-  totales(feats);
+  totales(feats); estado();
 }
 function cat(p){ return {directo:'directo (bajo riego)', potencial:'potencial (secano arable)', sin_potencial:'sin potencial (secano no arable)', sin_dato:'sin clase de suelo'}[p.categoria]; }
 function fichaHTML(p){
@@ -244,6 +270,10 @@ function totales(feats){
     <div><b>${fmt(t.cul)} ha</b><small>hortalizas y cultivos anuales</small></div>
     <div><b>${fmt(t.pra)} ha</b><small>praderas sembradas</small></div>`;
 }
+function estado(){
+  const cats = ['directo','potencial','sin_potencial'].filter(c=>S.cats.has(c)).map(c=>({directo:'directo',potencial:'potencial',sin_potencial:'sin potencial'}[c]));
+  document.getElementById('estado').innerHTML = `Mostrando <b>${S.comuna||'todas las comunas'}</b> · <b>hasta ${fmt(S.banda)} m</b> de la red · <b>${cats.length? cats.join(', ') : 'ninguna categoría'}</b>${S.pre?' · <b>con precordillera</b>':''}`;
+}
 function fijos(){
   const T=S.tot||{}, r=T.red||{}, d=T.dga||{};
   document.getElementById('fijos').innerHTML = `
@@ -253,6 +283,7 @@ function fijos(){
     <div><b>${fmt(d.riego_n)}</b><small>de ellos para riego (${fmt(d.riego_ls)} l/s) y ${fmt(d.potable_n)} para agua potable (${fmt(d.potable_ls)} l/s)</small></div>`;
 }
 async function load(){
+  try {
   const [p, r, b, t] = await Promise.all([fetch(D+'predios.geojson'+V).then(x=>x.json()), fetch(D+'red_afectada.geojson'+V).then(x=>x.json()),
     fetch(D+'bocatomas.geojson'+V).then(x=>x.json()).catch(()=>null), fetch(D+'totales.json'+V).then(x=>x.json()).catch(()=>null)]);
   S.predios=p; S.red=r; S.boc=b; S.tot=t;
@@ -270,6 +301,7 @@ async function load(){
   for (const c of comunas) { const o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); }
   document.getElementById('loading').style.display='none';
   fijos(); render();
+  } catch (e) { document.getElementById('loading').innerHTML = 'No se pudieron cargar los datos del mapa. Recarga la página; si persiste, escríbenos a <a href="https://catastral.cl" style="color:var(--rio)">catastral.cl</a>.'; console.error(e); }
 }
 document.getElementById('alt').onchange = e => { S.alt=e.target.value; render(); };
 document.getElementById('exag').oninput = e => { S.exag=+e.target.value; render(); };
@@ -283,7 +315,9 @@ document.getElementById('comuna').onchange = e => {
   if (S.comuna && S.tot) { const c = S.tot.comunas.find(x=>x[0]===S.comuna); if (c) map.flyTo({center:[c[6],c[7]], zoom:11.3, pitch:62, duration:1800}); }
   else map.flyTo({...VISTAS.valle, duration:1800});
 };
-document.querySelectorAll('.vistas button').forEach(b => b.onclick = () => map.flyTo({...VISTAS[b.dataset.v], duration:2200}));
+document.querySelectorAll('.vistas button[data-v]').forEach(b => b.onclick = () => { map.flyTo({...VISTAS[b.dataset.v], duration:2200}); document.querySelectorAll('.vistas button').forEach(x=>x.classList.toggle('on', x===b)); });
+document.getElementById('reset-cam').onclick = () => { document.querySelector('.vistas button[data-v=valle]').click(); };
+map.on('dragstart', () => document.querySelectorAll('.vistas button').forEach(x=>x.classList.remove('on')));
 document.getElementById('toggle').onclick = () => document.getElementById('panel').classList.toggle('open');
 document.getElementById('panel').addEventListener('click', e => { if (e.target.tagName==='A') return; if (window.innerWidth<=860 && e.target.closest('footer')) document.getElementById('panel').classList.remove('open'); });
 map.on('load', load);
