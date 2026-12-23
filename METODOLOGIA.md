@@ -110,9 +110,8 @@ a 60 km del derrame). En el San Francisco: San Carlos, Las Perdices, San Diego (
   página mostraba 201 / 1.086 km por un error de medición esferoidal (orden de ejes en DuckDB); corregido el 22-12-2026.
 - El KPI «impacto potencial» cuenta solo los predios de categoría potencial (secano arable sin riego): 753 predios y
   8.102 ha. Los predios directos también tienen secano arable (5.511 ha más), pero ya están contados como directos.
-- `data/suelo_resumen.json` (paso 2) cuenta 9.022 predios con riego en el valle; la página y el README cuentan 9.056.
-  La diferencia son 34 predios que el paso 2 trata como precordillera por su comuna y la visualización no (el corte de
-  comunas de `build_viz_data.py` es el vigente: Lo Barnechea, Las Condes, Peñalolén, La Reina y Vitacura).
+- Una versión anterior de `data/suelo_resumen.json` contaba 9.022 predios con riego en el valle porque `clasif_suelo.py`
+  contaba roles sin la comuna (34 roles se repiten entre comunas). Corregido el 22-12-2026: 9.056, igual que la página.
 - La SMA llama «estero San Francisco» al cauce que OpenStreetMap y este mapa nombran «río San Francisco»; es el mismo.
 
 

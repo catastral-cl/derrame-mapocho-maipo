@@ -10,11 +10,11 @@ k.execute("""create temp table s as select e.*,
 CORD=('LO BARNECHEA','LAS CONDES','PEÑALOLÉN','LA REINA','VITACURA')
 R={}
 R["calibracion"]="sup_suelo en centésimas de hectárea (área polígono / suma ≈ 98,7)"
-R["total_valle"]=k.execute(f"select tipo, count(distinct rol) predios, round(sum(ha)) ha from s where nombre_comuna not in {CORD} group by 1 order by 3 desc").fetchall()
-R["total_precordillera"]=k.execute(f"select tipo, count(distinct rol), round(sum(ha)) from s where nombre_comuna in {CORD} group by 1 order by 3 desc").fetchall()
-R["valle_250"]=k.execute(f"select tipo, count(distinct rol), round(sum(ha)) from s where nombre_comuna not in {CORD} and dist_m<=250 group by 1 order by 3 desc").fetchall()
-R["por_comuna"]=k.execute("""select nombre_comuna, round(sum(case when tipo='riego' then ha end)) riego, round(sum(case when tipo='secano_arable' then ha end)) sec_arable, round(sum(case when tipo='secano_no_arable' then ha end)) sec_no_arable, round(sum(case when tipo='otro_codigo' then ha end)) otro, round(sum(ha)) total, count(distinct rol) predios, count(distinct case when tipo='riego' then rol end) predios_riego from s group by 1 order by 2 desc nulls last""").fetchall()
-R["clases_riego"]=k.execute(f"select cod_suelo, count(distinct rol), round(sum(ha)) from s where tipo='riego' and nombre_comuna not in {CORD} group by 1 order by 1").fetchall()
+R["total_valle"]=k.execute(f"select tipo, count(distinct (comuna, rol)) predios, round(sum(ha)) ha from s where nombre_comuna not in {CORD} group by 1 order by 3 desc").fetchall()
+R["total_precordillera"]=k.execute(f"select tipo, count(distinct (comuna, rol)), round(sum(ha)) from s where nombre_comuna in {CORD} group by 1 order by 3 desc").fetchall()
+R["valle_250"]=k.execute(f"select tipo, count(distinct (comuna, rol)), round(sum(ha)) from s where nombre_comuna not in {CORD} and dist_m<=250 group by 1 order by 3 desc").fetchall()
+R["por_comuna"]=k.execute("""select nombre_comuna, round(sum(case when tipo='riego' then ha end)) riego, round(sum(case when tipo='secano_arable' then ha end)) sec_arable, round(sum(case when tipo='secano_no_arable' then ha end)) sec_no_arable, round(sum(case when tipo='otro_codigo' then ha end)) otro, round(sum(ha)) total, count(distinct (comuna, rol)) predios, count(distinct case when tipo='riego' then rol end) predios_riego from s group by 1 order by 2 desc nulls last""").fetchall()
+R["clases_riego"]=k.execute(f"select cod_suelo, count(distinct (comuna, rol)), round(sum(ha)) from s where tipo='riego' and nombre_comuna not in {CORD} group by 1 order by 1").fetchall()
 R["otros_codigos"]=k.execute("select cod_suelo, count(*), round(sum(ha)) from s where tipo='otro_codigo' group by 1 order by 2 desc limit 10").fetchall()
 R["sin_lineas"]=k.execute("select count(*) from e where rol not in (select rol from l where l.comuna=e.comuna)").fetchone()
 R["cobertura_ha"]=k.execute(f"select round(sum(area_m2)/1e4) ha_poligono, (select round(sum(ha)) from s) ha_suelo from e").fetchone()
