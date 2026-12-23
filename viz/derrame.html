@@ -309,13 +309,13 @@ function totales(feats){
   const t = {n:0, ha:0, riego:0, riego_n:0, pot:0, pot_n:0, av:0, fru:0, cul:0, pra:0, com:new Set()};
   for (const f of feats) { const p=f.properties; t.n++; t.ha+=p.area_ha||0; t.av+=p.avaluo_mm||0; t.fru+=p.ha_frutal||0; t.cul+=p.ha_cultivo||0; t.pra+=p.ha_pradera||0; t.com.add(p.nombre_comuna);
     if (p.categoria==='directo') { t.riego+=p.ha_riego||0; t.riego_n++; }
-    if (p.ha_sec_arable>0) { t.pot+=p.ha_sec_arable; t.pot_n++; } }
+    if (p.categoria==='potencial') { t.pot+=p.ha_sec_arable; t.pot_n++; } }
   const bill = t.av>=1e6 ? '$ '+(t.av/1e6).toLocaleString('es-CL',{maximumFractionDigits:2})+' billones' : '$ '+fmt(t.av)+' millones';
   document.getElementById('tot').innerHTML = `
     <div><b>${fmt(t.n)}</b><small>predios agrícolas expuestos en ${t.com.size} comuna${t.com.size===1?'':'s'}</small></div>
     <div><b>${fmt(t.ha)} ha</b><small>superficie expuesta</small></div>
     <div><b class="d">${fmt(t.riego)} ha</b><small>bajo riego hoy: impacto directo (${fmt(t.riego_n)} predios)</small></div>
-    <div><b class="p">${fmt(t.pot)} ha</b><small>secano arable: impacto potencial, podría regarse (${fmt(t.pot_n)} predios)</small></div>
+    <div><b class="p">${fmt(t.pot)} ha</b><small>solo secano arable, sin riego hoy: impacto potencial (${fmt(t.pot_n)} predios)</small></div>
     <div><b>${bill}</b><small>avalúo fiscal SII de los predios expuestos</small></div>
     <div><b>${fmt(t.fru)} ha</b><small>frutales y viñas (uso de la tierra CIREN)</small></div>
     <div><b>${fmt(t.cul)} ha</b><small>hortalizas y cultivos anuales</small></div>

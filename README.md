@@ -40,10 +40,10 @@ agrícola, de las cuales:
 |---|---|
 | Predios agrícolas expuestos (≤ 1 km) | 10.964 en 23 comunas (185.222 ha; 39 mil ha son cerro de la precordillera) |
 | Superficie bajo riego hoy (impacto directo) | 51.713 ha en 9.069 predios |
-| Secano arable (impacto potencial) | 13.613 ha en 1.198 predios |
+| Solo secano arable, sin riego (impacto potencial) | 8.102 ha en 753 predios |
 | Avalúo fiscal SII de los predios expuestos | 1,68 billones de pesos |
 | Frutales y viñas / hortalizas y cultivos anuales (CIREN) | 23.926 ha / 21.499 ha |
-| Río afectado / canales que toman de él | 201 km / 1.086 km, 33 bocatomas |
+| Río afectado / canales que toman de él | 229 km / 1.237 km (UTM 19S), 33 bocatomas |
 | Derechos de agua superficiales afectados (DGA) | 1.019 · 85.448 l/s; 264 de riego, 74 de agua potable (11.191 l/s) |
 
 ## Historial SMA de Los Bronces (cinta sobre el mapa)

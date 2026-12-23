@@ -106,6 +106,12 @@ a 60 km del derrame). En el San Francisco: San Carlos, Las Perdices, San Diego (
   agrícola puede describir una unidad distinta de la que hoy tiene el rol (subdivisiones no actualizadas). Las
   hectáreas por clase se publican tal como las registra el SII; la superficie del predio es la del polígono.
 - Las cifras de avalúo son las del SII 2026S2; cambios posteriores al corte no se reflejan.
+- Las longitudes de la red (229 km de río, 1.237 km de canales) se miden en UTM 19S. Una versión anterior de la
+  página mostraba 201 / 1.086 km por un error de medición esferoidal (orden de ejes en DuckDB); corregido el 22-12-2026.
+- El KPI «impacto potencial» cuenta solo los predios de categoría potencial (secano arable sin riego): 753 predios y
+  8.102 ha. Los predios directos también tienen secano arable (5.511 ha más), pero ya están contados como directos.
+- La SMA llama «estero San Francisco» al cauce que OpenStreetMap y este mapa nombran «río San Francisco»; es el mismo.
+
 
 ### Cabecera del San Francisco y trayecto del relave (solo en la visualización)
 La red afectada v3 usada para medir la exposición parte en el río San Francisco a la altura de −33,23° S. Para que el mapa
