@@ -7,3 +7,5 @@ __pycache__/
 deploy.local.sh
 docs/*.mp4
 code/video/node_modules/
+docs/audio/
+docs/final/*.mp4

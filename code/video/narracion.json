@@ -1,0 +1,70 @@
+{
+ "voz": {
+  "id": "2Sy5ix8lbjfxqVPGtlt7",
+  "nombre": "Fa - Podcast y academia (chileno)",
+  "modelo": "eleven_multilingual_v2",
+  "velocidad": 1.0
+ },
+ "escenas": [
+  {
+   "n": 1,
+   "inicio": 0,
+   "dur": 6.5,
+   "texto": "El relave de la mina Los Bronces baja por el río San Francisco, sigue por el Mapocho, y llega al Maipo, hasta el mar."
+  },
+  {
+   "n": 2,
+   "inicio": 6.5,
+   "dur": 8,
+   "texto": "Todo parte aquí, en la mina de Anglo American. La línea roja es el trayecto simulado del relave, hasta el río San Francisco."
+  },
+  {
+   "n": 3,
+   "inicio": 14.5,
+   "dur": 8,
+   "texto": "Desde ahí, son doscientos veintinueve kilómetros de río afectado. Todo el Mapocho nace aguas abajo del derrame, y se une al Maipo en El Monte."
+  },
+  {
+   "n": 4,
+   "inicio": 22.5,
+   "dur": 8,
+   "texto": "De esos ríos toman agua treinta y tres bocatomas, que la reparten por más de mil doscientos kilómetros de canales, según la Comisión Nacional de Riego."
+  },
+  {
+   "n": 5,
+   "inicio": 30.5,
+   "dur": 8.5,
+   "texto": "A menos de un kilómetro de esa red hay casi once mil predios agrícolas, según el Servicio de Impuestos Internos. En azul, los que hoy riegan. En ámbar, los que podrían regarse. En gris, los que no tienen potencial."
+  },
+  {
+   "n": 6,
+   "inicio": 39,
+   "dur": 8.5,
+   "texto": "Cada predio tiene su ficha, con rol, clase de suelo, uso de la tierra y avalúo fiscal. Este, en Melipilla, riega frutales a pocos metros de un canal afectado."
+  },
+  {
+   "n": 7,
+   "inicio": 47.5,
+   "dur": 10,
+   "texto": "Ahora, acerquemos el filtro. A mil metros de la red hay cincuenta y un mil hectáreas bajo riego. A doscientos cincuenta metros, treinta y seis mil. Y en la ribera misma, a cien metros, todavía treinta mil."
+  },
+  {
+   "n": 8,
+   "inicio": 57.5,
+   "dur": 9,
+   "texto": "Por comuna, Melipilla concentra la mayor exposición del valle, con veinticuatro mil hectáreas bajo riego. Le siguen María Pinto, El Monte, Curacaví y Talagante."
+  },
+  {
+   "n": 9,
+   "inicio": 66.5,
+   "dur": 9.5,
+   "texto": "En total, de la cordillera al mar: cincuenta y un mil hectáreas bajo riego hoy, ocho mil más con potencial, y un avalúo fiscal expuesto de uno coma sesenta y ocho billones de pesos, en veintitrés comunas."
+  },
+  {
+   "n": 10,
+   "inicio": 76,
+   "dur": 8.5,
+   "texto": "El método, los datos y el código están abiertos en catastral punto ce ele."
+  }
+ ]
+}

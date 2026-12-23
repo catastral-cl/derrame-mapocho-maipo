@@ -1,0 +1,24 @@
+GUION DE NARRACIÓN · El suelo agrícola que riega el Mapocho, predio por predio
+Video: exp.catastral.cl/derrame · Voz: Fa - Podcast y academia (chileno) (ElevenLabs) · Música: Eleven Music, instrumental
+
+ 1. El relave de la mina Los Bronces baja por el río San Francisco, sigue por el Mapocho, y llega al Maipo, hasta el mar.
+
+ 2. Todo parte aquí, en la mina de Anglo American. La línea roja es el trayecto simulado del relave, hasta el río San Francisco.
+
+ 3. Desde ahí, son doscientos veintinueve kilómetros de río afectado. Todo el Mapocho nace aguas abajo del derrame, y se une al Maipo en El Monte.
+
+ 4. De esos ríos toman agua treinta y tres bocatomas, que la reparten por más de mil doscientos kilómetros de canales, según la Comisión Nacional de Riego.
+
+ 5. A menos de un kilómetro de esa red hay casi once mil predios agrícolas, según el Servicio de Impuestos Internos. En azul, los que hoy riegan. En ámbar, los que podrían regarse. En gris, los que no tienen potencial.
+
+ 6. Cada predio tiene su ficha, con rol, clase de suelo, uso de la tierra y avalúo fiscal. Este, en Melipilla, riega frutales a pocos metros de un canal afectado.
+
+ 7. Ahora, acerquemos el filtro. A mil metros de la red hay cincuenta y un mil hectáreas bajo riego. A doscientos cincuenta metros, treinta y seis mil. Y en la ribera misma, a cien metros, todavía treinta mil.
+
+ 8. Por comuna, Melipilla concentra la mayor exposición del valle, con veinticuatro mil hectáreas bajo riego. Le siguen María Pinto, El Monte, Curacaví y Talagante.
+
+ 9. En total, de la cordillera al mar: cincuenta y un mil hectáreas bajo riego hoy, ocho mil más con potencial, y un avalúo fiscal expuesto de uno coma sesenta y ocho billones de pesos, en veintitrés comunas.
+
+10. El método, los datos y el código están abiertos en catastral punto ce ele.
+
+Post (LinkedIn / Instagram): ver post_redes_tour_v2.md en docs/
