@@ -117,7 +117,7 @@
   <h1>El suelo agrícola que riega el Mapocho, predio por predio</h1>
   <p class="intro">Desde el 25 de noviembre de 2026 el relave de Los Bronces baja por el río San Francisco al Mapocho y de ahí al Maipo, hasta el mar.
   Este mapa muestra cada predio agrícola del SII a menos de un kilómetro de esos ríos y de los canales que toman agua de ellos.
-  La altura de cada columna crece con las hectáreas que definen su impacto: <b>bajo riego</b> en los predios de impacto directo, secano arable en los potenciales y secano no arable en los que no tienen potencial de cultivo (escala de raíz cuadrada, para que los predios chicos no desaparezcan).</p>
+  El color dice qué tipo de impacto tiene cada predio: <b>azul</b> si hoy riega (impacto directo), <b>ámbar</b> si es secano arable que podría regarse (potencial) y <b>gris</b> si su suelo no tiene potencial de cultivo.</p>
 
   <h2>Explorar</h2>
   <div class="ctl">
@@ -130,10 +130,6 @@
       </div>
       <p class="note" style="margin-top:.5rem">Gira con el botón derecho (o Ctrl + arrastre) o con la brújula; inclina con Mayús + arrastre.</p>
     </div>
-    <details class="grp" open><summary><div class="lab">Altura de las columnas (ajuste)</div></summary>
-      <label for="exag">Exageración vertical</label>
-      <input type="range" id="exag" min="2" max="40" value="10">
-    </details>
     <div class="grp"><div class="lab">Filtros</div>
       <label for="comuna">Comuna</label>
       <select id="comuna"><option value="">todas</option></select>
@@ -169,8 +165,8 @@
     <div><span class="sw" style="background:var(--directo)"></span>directo (riego)</div>
     <div><span class="sw" style="background:var(--potencial)"></span>potencial (secano arable)</div>
     <div><span class="sw" style="background:var(--sinpot)"></span>sin potencial</div>
-    <div><span class="sw" style="background:var(--rio)"></span>río afectado (el pulso va en el sentido del flujo) &nbsp; <span class="sw" style="background:var(--canal)"></span>canal</div>
-    <div><span class="sw" style="background:var(--boca); border-radius:50%; border:1.5px solid #fff"></span>bocatoma (donde el canal toma del río) &nbsp; <span class="sw" style="background:#ff3c3c; border-radius:50%; border:1.5px solid #fff"></span>mina y tranque de relaves &nbsp; <span class="sw" style="background:var(--sinpot); opacity:.6"></span>precordillera: cerro</div>
+    <div><span class="sw" style="background:var(--rio)"></span>río afectado (los pulsos van en el sentido del flujo) &nbsp; <span class="sw" style="background:var(--canal)"></span>canal</div>
+    <div><span class="sw" style="background:var(--boca); border-radius:50%; border:1.5px solid #fff"></span>bocatoma (donde el canal toma del río) &nbsp; <span class="sw" style="background:#ff3c3c"></span>mina Los Bronces y trayecto del relave al río &nbsp; <span class="sw" style="background:var(--sinpot); opacity:.6"></span>precordillera: cerro</div>
   </div>
   <button id="toggle-kpi">▦ impacto</button>
 </div>
@@ -204,8 +200,7 @@ async function fetchProgreso(url){
 const COL = { directo:[61,143,224], potencial:[227,166,58], sin_potencial:[90,99,110], sin_dato:[70,76,84] };
 const fmt = n => Math.round(n||0).toLocaleString('es-CL');
 const HITOS = [
-  { pos:[-70.287,-33.148], nombre:'Mina Los Bronces (Anglo American)', nota:'origen del derrame, cabecera del río San Francisco' },
-  { pos:[-70.733,-33.117], nombre:'Tranque de relaves Las Tórtolas', nota:'cuenca del estero Colina: fuera de la red afectada' }
+  { pos:[-70.280,-33.147], nombre:'Mina Los Bronces (Anglo American)', nota:'origen del relave; la línea roja es el trayecto hasta el río San Francisco' }
 ];
 const VISTAS = {
   valle:      { center:[-71.02,-33.60], zoom:9.3, pitch:62, bearing:52 },     // desde el mar, mirando a la cordillera
@@ -223,11 +218,6 @@ map.addControl(new maplibregl.AttributionControl({compact:true, customAttributio
 const overlay = new deck.MapboxOverlay({ interleaved:false, layers:[] });
 map.addControl(overlay);
 
-function elev(p){
-  // la altura es la hectárea que define el impacto de cada categoría: riego (directo), secano arable (potencial), secano no arable (sin potencial)
-  const v = p.categoria==='directo' ? (p.ha_riego||0) : p.categoria==='potencial' ? (p.ha_sec_arable||0) : (p.ha_sec_no_arable||0);
-  return Math.min(S.exag * 8 * Math.sqrt(v), 3000);   // ∝ raíz de las hectáreas (1 ha ≈ 80 m con exageración 10), tope 3 km
-}
 function visible(p){
   if (S.comuna && p.nombre_comuna!==S.comuna) return false;
   if (p.dist_m > S.banda) return false;
@@ -239,31 +229,30 @@ function render(){
   const layers = [];
   layers.push(new deck.GeoJsonLayer({
     id:'predios', data:{type:'FeatureCollection', features:feats},
-    extruded:true, wireframe:false, filled:true, stroked:false, opacity:.92,
-    getElevation: f => elev(f.properties),
+    extruded:false, filled:true, stroked:true, opacity:.85, lineWidthUnits:'pixels', getLineWidth:.6,
     getFillColor: f => COL[f.properties.categoria] || COL.sin_dato,
-    pickable:true, material:{ambient:.35, diffuse:.7, shininess:40, specularColor:[120,140,160]},
-    updateTriggers:{ getElevation:[S.exag] }
+    getLineColor: f => { const c = COL[f.properties.categoria] || COL.sin_dato; return [Math.min(255,c[0]+60), Math.min(255,c[1]+60), Math.min(255,c[2]+60), 180]; },
+    pickable:true
   }));
   if (S.boc) layers.push(new deck.GeoJsonLayer({
     id:'boc', data:S.boc, pointType:'circle', filled:true, stroked:true, getPointRadius:6, pointRadiusUnits:'pixels',
     getFillColor:[255,80,220,255], getLineColor:[255,255,255,255], lineWidthMinPixels:1.5, pickable:true, parameters:{depthTest:false}
   }));
   if (S.red) {
-    const isRio = f => f.properties.clase==='rio';
+    const cl = f => f.properties.clase;
     layers.push(new deck.GeoJsonLayer({            // halo
       id:'red-halo', data:S.red, stroked:true, filled:false, lineWidthUnits:'pixels', parameters:{depthTest:false},
-      getLineWidth: f => isRio(f) ? 14 : 5, getLineColor: f => isRio(f) ? [57,255,20,60] : [141,255,122,40]
+      getLineWidth: f => cl(f)==='canal' ? 5 : 14, getLineColor: f => cl(f)==='rio' ? [57,255,20,60] : cl(f)==='vertido' ? [255,60,60,70] : [141,255,122,40]
     }));
     layers.push(new deck.GeoJsonLayer({            // trazo
       id:'red', data:S.red, stroked:true, filled:false, lineWidthUnits:'pixels', parameters:{depthTest:false},
-      getLineWidth: f => isRio(f) ? 3.5 : 1.3, getLineColor: f => isRio(f) ? [57,255,20,255] : [141,255,122,210], pickable:true
+      getLineWidth: f => cl(f)==='rio' ? 3.5 : cl(f)==='vertido' ? 3 : 1.3, getLineColor: f => cl(f)==='rio' ? [57,255,20,255] : cl(f)==='vertido' ? [255,60,60,255] : [141,255,122,210], pickable:true
     }));
     if (S.trips) {                                   // pulsos que recorren el agua en el sentido del flujo
-      layers.push(new deck.TripsLayer({ id:'flujo-halo', data:S.trips, getPath: d => d.path, getTimestamps: d => d.ts, getColor: d => d.rio ? [180,255,160] : [170,255,150],
-        widthUnits:'pixels', getWidth: d => d.rio ? 12 : 4, opacity:.35, trailLength:14, currentTime:S.t, fadeTrail:true, parameters:{depthTest:false} }));
-      layers.push(new deck.TripsLayer({ id:'flujo', data:S.trips, getPath: d => d.path, getTimestamps: d => d.ts, getColor: d => d.rio ? [255,255,255] : [225,255,215],
-        widthUnits:'pixels', getWidth: d => d.rio ? 4 : 1.5, opacity:1, trailLength:10, currentTime:S.t, fadeTrail:true, parameters:{depthTest:false} }));
+      layers.push(new deck.TripsLayer({ id:'flujo-halo', data:S.trips, getPath: d => d.path, getTimestamps: d => d.ts, getColor: d => d.v ? [255,120,120] : d.rio ? [180,255,160] : [170,255,150],
+        widthUnits:'pixels', getWidth: d => (d.rio||d.v) ? 12 : 4, opacity:.35, trailLength:14, currentTime:S.t, fadeTrail:true, parameters:{depthTest:false} }));
+      layers.push(new deck.TripsLayer({ id:'flujo', data:S.trips, getPath: d => d.path, getTimestamps: d => d.ts, getColor: d => d.v ? [255,235,235] : d.rio ? [255,255,255] : [225,255,215],
+        widthUnits:'pixels', getWidth: d => (d.rio||d.v) ? 4 : 1.5, opacity:1, trailLength:10, currentTime:S.t, fadeTrail:true, parameters:{depthTest:false} }));
     }
   }
   overlay.setProps({ layers, onHover: info => hover(info), onClick: info => click(info), getCursor: ({isHovering}) => isHovering ? 'pointer' : 'grab' });
@@ -286,7 +275,7 @@ function hover(info){
   const p = info.object.properties || {};
   tip.style.display='block'; tip.style.left=(info.x+14)+'px'; tip.style.top=(info.y+14)+'px';
   if (info.layer.id==='predios') tip.innerHTML = `<b>Rol ${p.rol}</b> · ${p.nombre_comuna}<br>${cat(p)}<br>riego ${fmt(p.ha_riego)} ha · total ${fmt(p.area_ha)} ha · a ${fmt(p.dist_m)} m`;
-  else if (info.layer.id==='red') tip.innerHTML = `<b>${p.nombre||'canal'}</b><br>${p.clase==='rio'?'río afectado':'canal que toma del río afectado'}${p.fuente?' · '+p.fuente:''}`;
+  else if (info.layer.id==='red') tip.innerHTML = `<b>${p.nombre||'canal'}</b><br>${p.clase==='rio'?'río afectado':p.clase==='vertido'?'trayecto simulado del relave hasta el cauce':'canal que toma del río afectado'}${p.fuente?' · '+p.fuente:''}`;
   else tip.innerHTML = `<b>Bocatoma ${p.canal||''}</b><br>${p.tipo||''} · ${p.rio||''}`;
 }
 const TOUCH = window.matchMedia('(hover: none)').matches;
@@ -335,8 +324,8 @@ async function load(){
     const lines = f.geometry.type==='LineString' ? [f.geometry.coordinates] : f.geometry.coordinates;
     for (const path of lines) {
       const ts=[0]; for (let i=1;i<path.length;i++) ts.push(ts[i-1]+dist(path[i-1],path[i])/100);
-      const L=ts[ts.length-1], rio=f.properties.clase==='rio';
-      for (let k=0; k<=Math.ceil(L/PER); k++) S.trips.push({path, ts:ts.map(t=>t-k*PER), rio});
+      const L=ts[ts.length-1], rio=f.properties.clase==='rio', v=f.properties.clase==='vertido';
+      for (let k=0; k<=Math.ceil(L/PER); k++) S.trips.push({path, ts:ts.map(t=>t-k*PER), rio, v});
     }
   }
   S.t=0; (function tick(){ S.t=(S.t+0.45)%S.per; render(); requestAnimationFrame(tick); })();
@@ -347,7 +336,6 @@ async function load(){
   fijos(); render();
   } catch (e) { document.getElementById('loading').innerHTML = 'No se pudieron cargar los datos del mapa. Recarga la página; si persiste, escríbenos a <a href="https://catastral.cl" style="color:var(--rio)">catastral.cl</a>.'; console.error(e); }
 }
-document.getElementById('exag').oninput = e => { S.exag=+e.target.value; render(); };
 document.getElementById('banda').onchange = e => { S.banda=+e.target.value; render(); };
 document.getElementById('comuna').onchange = e => {
   S.comuna=e.target.value; render();

@@ -106,3 +106,10 @@ a 60 km del derrame). En el San Francisco: San Carlos, Las Perdices, San Diego (
   agrícola puede describir una unidad distinta de la que hoy tiene el rol (subdivisiones no actualizadas). Las
   hectáreas por clase se publican tal como las registra el SII; la superficie del predio es la del polígono.
 - Las cifras de avalúo son las del SII 2026S2; cambios posteriores al corte no se reflejan.
+
+### Cabecera del San Francisco y trayecto del relave (solo en la visualización)
+La red afectada v3 usada para medir la exposición parte en el río San Francisco a la altura de −33,23° S. Para que el mapa
+muestre de dónde viene el relave, la visualización agrega dos trazos que **no** entran en los KPI: el tramo de cabecera
+del San Francisco según Overture/OSM (5,4 km, `tramo: cabecera` en `red_afectada.geojson`) y una línea roja
+`clase: vertido` desde la mina Los Bronces hasta ese cauce, que es un trayecto simulado y no la geometría real de la
+descarga. La posición de la mina es la del rajo, aproximada a tres decimales.
