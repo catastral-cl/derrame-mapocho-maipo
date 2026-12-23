@@ -106,7 +106,7 @@
   <h1>El suelo agrícola que riega el Mapocho, predio por predio</h1>
   <p class="intro">Desde el 25 de noviembre de 2026 el relave de Los Bronces baja por el río San Francisco al Mapocho y de ahí al Maipo, hasta el mar.
   Este mapa muestra cada predio agrícola del SII a menos de un kilómetro de esos ríos y de los canales que toman agua de ellos.
-  La altura de cada columna crece con la superficie que el SII registra <b>bajo riego</b> en ese predio: suelo con cultivo o pradera regada hoy (escala de raíz cuadrada, para que los predios chicos no desaparezcan).</p>
+  La altura de cada columna crece con las hectáreas que definen su impacto: <b>bajo riego</b> en los predios de impacto directo, secano arable en los potenciales y secano no arable en los que no tienen potencial de cultivo (escala de raíz cuadrada, para que los predios chicos no desaparezcan).</p>
 
   <h2>Explorar</h2>
   <div class="ctl">
@@ -119,13 +119,7 @@
       </div>
       <p class="note" style="margin-top:.5rem">Gira con el botón derecho (o Ctrl + arrastre) o con la brújula; inclina con Mayús + arrastre.</p>
     </div>
-    <details class="grp"><summary><div class="lab">Columnas (ajuste avanzado)</div></summary>
-      <label for="alt">Altura según</label>
-      <select id="alt">
-        <option value="ha_riego">superficie bajo riego (ha)</option>
-        <option value="cultivable">suelo cultivable: riego + secano arable (ha)</option>
-        <option value="area_ha">superficie total del predio (ha)</option>
-      </select>
+    <details class="grp"><summary><div class="lab">Altura de las columnas (ajuste)</div></summary>
       <label for="exag">Exageración vertical</label>
       <input type="range" id="exag" min="2" max="40" value="10">
     </details>
@@ -139,12 +133,6 @@
         <option value="250">hasta 250 m</option>
         <option value="100">hasta 100 m (ribera)</option>
       </select>
-      <label>Categoría</label>
-      <div class="chips">
-        <label class="d"><input type="checkbox" class="cat" value="directo" checked> directo</label>
-        <label class="p"><input type="checkbox" class="cat" value="potencial" checked> potencial</label>
-        <label class="s"><input type="checkbox" class="cat" value="sin_potencial" checked> sin potencial</label>
-      </div>
     </div>
     <div class="grp"><div class="lab">Capas</div>
       <div class="chips">
@@ -219,11 +207,11 @@ const overlay = new deck.MapboxOverlay({ interleaved:false, layers:[] });
 map.addControl(overlay);
 
 function elev(p){
-  const v = S.alt==='cultivable' ? (p.ha_riego||0)+(p.ha_sec_arable||0) : (p[S.alt]||0);
-  return Math.min(S.exag * 8 * Math.sqrt(v), 3000);   // altura ∝ raíz de las hectáreas (1 ha ≈ 80 m con exageración 10), tope 3 km
+  // la altura es la hectárea que define el impacto de cada categoría: riego (directo), secano arable (potencial), secano no arable (sin potencial)
+  const v = p.categoria==='directo' ? (p.ha_riego||0) : p.categoria==='potencial' ? (p.ha_sec_arable||0) : (p.ha_sec_no_arable||0);
+  return Math.min(S.exag * 8 * Math.sqrt(v), 3000);   // ∝ raíz de las hectáreas (1 ha ≈ 80 m con exageración 10), tope 3 km
 }
 function visible(p){
-  if (!S.cats.has(p.categoria) && p.categoria!=='sin_dato') return false;
   if (p.precordillera && !S.pre) return false;
   if (S.comuna && p.nombre_comuna!==S.comuna) return false;
   if (p.dist_m > S.banda) return false;
@@ -239,7 +227,7 @@ function render(){
     getElevation: f => elev(f.properties),
     getFillColor: f => COL[f.properties.categoria] || COL.sin_dato,
     pickable:true, material:{ambient:.35, diffuse:.7, shininess:40, specularColor:[120,140,160]},
-    updateTriggers:{ getElevation:[S.alt,S.exag] }
+    updateTriggers:{ getElevation:[S.exag] }
   }));
   if (S.boc_on && S.boc) layers.push(new deck.GeoJsonLayer({
     id:'boc', data:S.boc, pointType:'circle', filled:true, stroked:true, getPointRadius:5, pointRadiusUnits:'pixels',
@@ -305,8 +293,7 @@ function totales(feats){
     <div><b>${fmt(t.pra)} ha</b><small>praderas sembradas</small></div>`;
 }
 function estado(){
-  const cats = ['directo','potencial','sin_potencial'].filter(c=>S.cats.has(c)).map(c=>({directo:'directo',potencial:'potencial',sin_potencial:'sin potencial'}[c]));
-  document.getElementById('estado').innerHTML = `Mostrando <b>${S.comuna||'todas las comunas'}</b> · <b>hasta ${fmt(S.banda)} m</b> de la red · <b>${cats.length? cats.join(', ') : 'ninguna categoría'}</b>${S.pre?' · <b>con precordillera</b>':''}`;
+  document.getElementById('estado').innerHTML = `Mostrando <b>${S.comuna||'todas las comunas'}</b> · <b>hasta ${fmt(S.banda)} m</b> de la red${S.pre?' · <b>con precordillera</b>':''}`;
 }
 function fijos(){
   const T=S.tot||{}, r=T.red||{}, d=T.dga||{};
@@ -337,13 +324,11 @@ async function load(){
   fijos(); render();
   } catch (e) { document.getElementById('loading').innerHTML = 'No se pudieron cargar los datos del mapa. Recarga la página; si persiste, escríbenos a <a href="https://catastral.cl" style="color:var(--rio)">catastral.cl</a>.'; console.error(e); }
 }
-document.getElementById('alt').onchange = e => { S.alt=e.target.value; render(); };
 document.getElementById('exag').oninput = e => { S.exag=+e.target.value; render(); };
 document.getElementById('banda').onchange = e => { S.banda=+e.target.value; render(); };
 document.getElementById('pre').onchange = e => { S.pre=e.target.checked; render(); };
 document.getElementById('red').onchange = e => { S.red_on=e.target.checked; render(); };
 document.getElementById('boc').onchange = e => { S.boc_on=e.target.checked; render(); };
-document.querySelectorAll('.cat').forEach(c => c.onchange = e => { e.target.checked ? S.cats.add(e.target.value) : S.cats.delete(e.target.value); render(); });
 document.getElementById('comuna').onchange = e => {
   S.comuna=e.target.value; render();
   if (S.comuna && S.tot) { const c = S.tot.comunas.find(x=>x[0]===S.comuna); if (c) map.flyTo({center:[c[6],c[7]], zoom:11.3, pitch:62, duration:1800}); }
@@ -351,9 +336,9 @@ document.getElementById('comuna').onchange = e => {
 };
 document.querySelectorAll('.vistas button[data-v]').forEach(b => b.onclick = () => { map.flyTo({...VISTAS[b.dataset.v], duration:2200}); document.querySelectorAll('.vistas button').forEach(x=>x.classList.toggle('on', x===b)); });
 document.getElementById('reset').onclick = () => {
-  S.comuna=''; S.banda=1000; S.cats=new Set(['directo','potencial','sin_potencial']); S.pre=false;
+  S.comuna=''; S.banda=1000; S.pre=false;
   document.getElementById('comuna').value=''; document.getElementById('banda').value='1000'; document.getElementById('pre').checked=false;
-  document.querySelectorAll('.cat').forEach(c=>c.checked=true); render(); map.flyTo({...VISTAS.valle, duration:1800});
+  render(); map.flyTo({...VISTAS.valle, duration:1800});
 };
 document.getElementById('reset-cam').onclick = () => { document.querySelector('.vistas button[data-v=valle]').click(); };
 map.on('dragstart', () => document.querySelectorAll('.vistas button').forEach(x=>x.classList.remove('on')));
