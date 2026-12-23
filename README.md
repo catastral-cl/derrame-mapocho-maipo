@@ -46,6 +46,23 @@ agrícola, de las cuales:
 | Río afectado / canales que toman de él | 201 km / 1.086 km, 33 bocatomas |
 | Derechos de agua superficiales afectados (DGA) | 1.019 · 85.448 l/s; 264 de riego, 74 de agua potable (11.191 l/s) |
 
+## Historial SMA de Los Bronces (cinta sobre el mapa)
+
+Hitos de la Superintendencia del Medio Ambiente contra Anglo American Sur S.A., reconstruidos desde las notas de la SMA
+y las fichas públicas de SNIFA (consulta 22-12-2026). La única multa firme es la de 2015; 2024 y 2026 son cargos en curso.
+
+| Rol | Inicio | Hechos | Resultado |
+|---|---|---|---|
+| F-054-2014 · F-059-2014 | 2014 | Drenajes ácidos del Depósito Donoso; planes de manejo forestal | 7.361 UTA + clausura de Donoso, pagada en 2015 |
+| D-305-2024 | 20-12-2024 | 4 cargos (drenajes ácidos reiterados, aguas ácidas, infiltraciones en Las Tórtolas, reportes de relaves) | Programa de Cumplimiento en tramitación |
+| D-310-2026 | 17-12-2026 | 3 cargos por las descargas al río San Francisco desde el 25-11-2026 | Descargos pendientes; hasta 16.000 UTA o revocación de la RCA |
+
+Fuentes: [SNIFA D-305-2024](https://snifa.sma.gob.cl/Sancionatorio/Ficha/3981), [SNIFA D-310-2026](https://snifa.sma.gob.cl/Sancionatorio/Ficha/4797),
+notas de la SMA de [05-05-2015](https://portal.sma.gob.cl/index.php/sma-sanciona-a-anglo-american-sur-por-incumplimientos-ambientales-graves-y-gravisimos/),
+[27-07-2015](https://portal.sma.gob.cl/index.php/multa-anglo-american/),
+[23-12-2024](https://portal.sma.gob.cl/index.php/sma-formula-cuatro-cargos-en-contra-de-la-empresa-anglo-american-sur-s-a-titular-del-proyecto-minero-los-bronces-por-incumplimientos-a-sus-permisos-ambientales/) y
+[17-12-2026](https://portal.sma.gob.cl/index.php/sma-formula-cargos-a-anglo-american-los-bronces-por-descargas-al-estero-san-francisco-que-habrian-causado-dano-ambiental-y-por-el-reporte-tardio-e-incompleto-de-la-contingencia/).
+
 ## Reproducir
 
 Los scripts de `code/` corren contra bases que no están en este repo (catastro SII 2026S2 con polígonos, hidrografía,
