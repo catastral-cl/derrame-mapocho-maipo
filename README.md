@@ -10,6 +10,7 @@ está hoy bajo riego (impacto directo) o podría cultivarse (impacto potencial).
 | `METODOLOGIA.md` | Definiciones, fuentes, pasos y salvedades. Léelo antes de citar una cifra |
 | `viz/` | La página (`derrame.html`, deck.gl + MapLibre, sin backend) y sus datos (`derrame-data/`: GeoJSON de predios, red afectada, bocatomas y totales) |
 | `data/` | Tablas de resultado: predios expuestos con su clase de suelo SII y su uso de la tierra, derechos de agua DGA afectados, resúmenes en JSON |
+| `docs/` | Video del recorrido con narración y música (`final/`: 16:9 para LinkedIn y reel 9:16 para Instagram, más `guion_narracion.txt`) y el texto del post. Los mp4 no van al repo; se regeneran con `code/video/` (README ahí) |
 | `code/` | Los scripts que producen todo lo anterior, en el orden en que se corren (ver `METODOLOGIA.md` § Reproducir) |
 
 ## Cifras principales (valle, sin la precordillera)
