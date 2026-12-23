@@ -141,7 +141,7 @@
 </div>
 </div>
 <script>
-const D = 'derrame-data/';
+const D = 'derrame-data/', V = '?v=__V__';   // __V__ lo reemplaza deploy.sh por la marca de la publicación
 const COL = { directo:[61,143,224], potencial:[227,166,58], sin_potencial:[90,99,110], sin_dato:[70,76,84] };
 const fmt = n => Math.round(n||0).toLocaleString('es-CL');
 const VISTAS = {
@@ -253,8 +253,8 @@ function fijos(){
     <div><b>${fmt(d.riego_n)}</b><small>de ellos para riego (${fmt(d.riego_ls)} l/s) y ${fmt(d.potable_n)} para agua potable (${fmt(d.potable_ls)} l/s)</small></div>`;
 }
 async function load(){
-  const [p, r, b, t] = await Promise.all([fetch(D+'predios.geojson').then(x=>x.json()), fetch(D+'red_afectada.geojson').then(x=>x.json()),
-    fetch(D+'bocatomas.geojson').then(x=>x.json()).catch(()=>null), fetch(D+'totales.json').then(x=>x.json()).catch(()=>null)]);
+  const [p, r, b, t] = await Promise.all([fetch(D+'predios.geojson'+V).then(x=>x.json()), fetch(D+'red_afectada.geojson'+V).then(x=>x.json()),
+    fetch(D+'bocatomas.geojson'+V).then(x=>x.json()).catch(()=>null), fetch(D+'totales.json'+V).then(x=>x.json()).catch(()=>null)]);
   S.predios=p; S.red=r; S.boc=b; S.tot=t;
   // Trips: cada tramo con marcas de tiempo = distancia acumulada (1 unidad ≈ 100 m); OSM dibuja los cauces en el sentido del flujo
   const toRad = Math.PI/180, R = 6371000;
