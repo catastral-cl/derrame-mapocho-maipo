@@ -14,9 +14,9 @@
 <script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
 <script src="https://unpkg.com/deck.gl@9.0.38/dist.min.js"></script>
 <style>
-  :root { --bg:#fff; --bg-alt:#f7f7f7; --text:#000; --text-2:#555; --text-3:#999; --border:#e0e0e0;
+  :root { --bg:#0b0f14; --bg-alt:#121820; --text:#f2f4f6; --text-2:#aab3bd; --text-3:#6f7984; --border:#273039;
     --font-sans:'DM Sans',system-ui,-apple-system,sans-serif; --font-serif:'DM Serif Display',Georgia,serif;
-    --directo:#1f5f8b; --potencial:#d99a2b; --sinpot:#b8b8b8; --rio:#0b3d5c; --canal:#4f93c0; }
+    --directo:#3d8fe0; --potencial:#e3a63a; --sinpot:#5a636e; --rio:#39ff14; --canal:#8dff7a; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { height:100%; }
   body { font-family:var(--font-sans); color:var(--text); background:var(--bg); line-height:1.5; -webkit-font-smoothing:antialiased; overflow:hidden; }
@@ -33,10 +33,14 @@
   .tot small { color:var(--text-2); font-size:.78rem; }
   .sw { display:inline-block; width:.7em; height:.7em; margin-right:.35em; vertical-align:-.02em; }
   .ctl label { display:block; font-size:.85rem; margin:.35rem 0; }
-  .ctl select, .ctl input[type=range] { width:100%; font:inherit; font-size:.85rem; padding:.3rem; border:1px solid var(--border); background:var(--bg); }
+  .ctl select, .ctl input[type=range] { width:100%; font:inherit; font-size:.85rem; padding:.3rem; border:1px solid var(--border); background:var(--bg-alt); color:var(--text); }
+  .maplibregl-ctrl-group { background:var(--bg-alt) !important; } .maplibregl-ctrl-group button { filter:invert(.9); }
+  .maplibregl-ctrl-attrib { background:rgba(11,15,20,.8) !important; color:var(--text-3) !important; } .maplibregl-ctrl-attrib a { color:var(--text-2) !important; }
   .ctl input[type=range] { padding:0; }
   .row { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; }
   .row label { margin:.2rem 0; }
+  .vistas button { font:inherit; font-size:.8rem; padding:.3rem .6rem; border:1px solid var(--border); background:var(--bg-alt); color:var(--text); cursor:pointer; }
+  .vistas button:hover { border-color:var(--text-2); }
   .ficha { border:1px solid var(--border); padding:.8rem .9rem; font-size:.85rem; min-height:4rem; background:var(--bg-alt); }
   .ficha b { font-family:var(--font-serif); font-weight:400; font-size:1.05rem; }
   .ficha table { width:100%; border-collapse:collapse; margin-top:.4rem; }
@@ -45,11 +49,11 @@
   footer { margin-top:1.6rem; padding-top:1rem; border-top:1px solid var(--border); color:var(--text-3); font-size:.78rem; }
   footer a { color:var(--text-2); text-decoration:none; } footer a:hover { color:var(--text); }
   #map { position:relative; }
-  #loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.85); font-size:.95rem; color:var(--text-2); z-index:5; }
-  #tip { position:absolute; pointer-events:none; background:#fff; border:1px solid var(--border); padding:.45rem .6rem; font-size:.8rem; z-index:6; display:none; max-width:260px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  #loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(11,15,20,.85); font-size:.95rem; color:var(--text-2); z-index:5; }
+  #tip { position:absolute; pointer-events:none; background:var(--bg-alt); color:var(--text); border:1px solid var(--border); padding:.45rem .6rem; font-size:.8rem; z-index:6; display:none; max-width:260px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
   #tip b { font-family:var(--font-serif); font-weight:400; font-size:.95rem; }
-  .legend { position:absolute; left:12px; bottom:28px; background:rgba(255,255,255,.92); border:1px solid var(--border); padding:.5rem .7rem; font-size:.78rem; z-index:4; }
-  #toggle { display:none; position:absolute; top:10px; left:10px; z-index:7; background:#fff; border:1px solid var(--border); font:inherit; font-size:.85rem; padding:.4rem .7rem; }
+  .legend { position:absolute; left:12px; bottom:28px; background:rgba(11,15,20,.9); color:var(--text); border:1px solid var(--border); padding:.5rem .7rem; font-size:.78rem; z-index:4; }
+  #toggle { display:none; position:absolute; top:10px; left:10px; z-index:7; background:var(--bg-alt); color:var(--text); border:1px solid var(--border); font:inherit; font-size:.85rem; padding:.4rem .7rem; }
   @media (max-width: 860px) {
     #app { grid-template-columns:1fr; grid-template-rows:1fr; }
     aside { position:absolute; inset:0; z-index:8; display:none; }
@@ -81,7 +85,14 @@
         <option value="cultivable">suelo cultivable: riego + secano arable (ha)</option>
         <option value="area_ha">superficie total del predio (ha)</option>
       </select></label>
-    <label>Exageración vertical <input type="range" id="exag" min="2" max="80" value="15"></label>
+    <label>Exageración vertical <input type="range" id="exag" min="2" max="40" value="10"></label>
+    <label>Vista</label>
+    <div class="row vistas">
+      <button data-v="valle">del valle a la cordillera</button>
+      <button data-v="cordillera">de la cordillera al valle</button>
+      <button data-v="planta">en planta</button>
+    </div>
+    <p class="note" style="margin-top:.2rem">Gira el mapa arrastrando con el botón derecho (o Ctrl + arrastre) y con la brújula; inclina con Mayús + arrastre.</p>
     <label>Comuna
       <select id="comuna"><option value="">todas</option></select></label>
     <label>Distancia máxima a la red afectada
@@ -120,19 +131,24 @@
     <div><span class="sw" style="background:var(--directo)"></span>directo (riego)</div>
     <div><span class="sw" style="background:var(--potencial)"></span>potencial (secano arable)</div>
     <div><span class="sw" style="background:var(--sinpot)"></span>sin potencial</div>
-    <div><span class="sw" style="background:var(--rio)"></span>río afectado &nbsp; <span class="sw" style="background:var(--canal)"></span>canal</div>
+    <div><span class="sw" style="background:var(--rio)"></span>río afectado (el pulso va en el sentido del flujo) &nbsp; <span class="sw" style="background:var(--canal)"></span>canal</div>
   </div>
 </div>
 </div>
 <script>
 const D = 'derrame-data/';
-const COL = { directo:[31,95,139], potencial:[217,154,43], sin_potencial:[184,184,184], sin_dato:[220,220,220] };
+const COL = { directo:[61,143,224], potencial:[227,166,58], sin_potencial:[90,99,110], sin_dato:[70,76,84] };
 const fmt = n => Math.round(n||0).toLocaleString('es-CL');
-const S = { predios:null, red:null, boc:null, tot:null, alt:'ha_riego', exag:15, comuna:'', banda:1000, cats:new Set(['directo','potencial','sin_potencial']), pre:false, red_on:true, boc_on:true };
+const VISTAS = {
+  valle:      { center:[-71.02,-33.60], zoom:9.3, pitch:62, bearing:52 },     // desde el mar, mirando a la cordillera
+  cordillera: { center:[-70.78,-33.46], zoom:9.6, pitch:66, bearing:-100 },   // desde Los Bronces, mirando al mar
+  planta:     { center:[-71.02,-33.56], zoom:9.0, pitch:0,  bearing:0 }
+};
+const S = { predios:null, red:null, boc:null, tot:null, trips:null, t:0, tmax:0, alt:'ha_riego', exag:10, comuna:'', banda:1000, cats:new Set(['directo','potencial','sin_potencial']), pre:false, red_on:true, boc_on:true };
 
 const map = new maplibregl.Map({
-  container:'map', style:'https://tiles.openfreemap.org/styles/positron',
-  center:[-71.05,-33.60], zoom:9.2, pitch:55, bearing:-15, maxPitch:75, antialias:true, attributionControl:false
+  container:'map', style:'https://tiles.openfreemap.org/styles/dark',
+  center:[-71.02,-33.60], zoom:9.3, pitch:62, bearing:52, maxPitch:80, antialias:true, attributionControl:false, dragRotate:true, touchPitch:true
 });
 map.addControl(new maplibregl.NavigationControl({visualizePitch:true}), 'top-right');
 map.addControl(new maplibregl.AttributionControl({compact:true, customAttribution:'© catastral.cl · SII · CNR · CIREN · OSM'}));
@@ -141,7 +157,7 @@ map.addControl(overlay);
 
 function elev(p){
   const v = S.alt==='cultivable' ? (p.ha_riego||0)+(p.ha_sec_arable||0) : (p[S.alt]||0);
-  return Math.min(S.exag * 13 * Math.sqrt(v), 8000);   // altura ∝ raíz de las hectáreas, tope 8 km
+  return Math.min(S.exag * 8 * Math.sqrt(v), 3000);   // altura ∝ raíz de las hectáreas (1 ha ≈ 80 m con exageración 10), tope 3 km
 }
 function visible(p){
   if (!S.cats.has(p.categoria) && p.categoria!=='sin_dato') return false;
@@ -154,24 +170,33 @@ function render(){
   if (!S.predios) return;
   const feats = S.predios.features.filter(f => visible(f.properties));
   const layers = [];
-  if (S.red_on && S.red) layers.push(new deck.GeoJsonLayer({
-    id:'red', data:S.red, stroked:true, filled:false, lineWidthUnits:'pixels',
-    getLineWidth: f => f.properties.clase==='rio' ? 3 : 1.2,
-    getLineColor: f => f.properties.clase==='rio' ? [11,61,92,230] : [79,147,192,200],
-    pickable:true
-  }));
   layers.push(new deck.GeoJsonLayer({
     id:'predios', data:{type:'FeatureCollection', features:feats},
-    extruded:true, wireframe:false, filled:true, stroked:false, opacity:.85,
+    extruded:true, wireframe:false, filled:true, stroked:false, opacity:.92,
     getElevation: f => elev(f.properties),
     getFillColor: f => COL[f.properties.categoria] || COL.sin_dato,
-    pickable:true, material:{ambient:.45, diffuse:.6, shininess:20, specularColor:[60,60,60]},
+    pickable:true, material:{ambient:.35, diffuse:.7, shininess:40, specularColor:[120,140,160]},
     updateTriggers:{ getElevation:[S.alt,S.exag] }
   }));
   if (S.boc_on && S.boc) layers.push(new deck.GeoJsonLayer({
     id:'boc', data:S.boc, pointType:'circle', filled:true, stroked:true, getPointRadius:5, pointRadiusUnits:'pixels',
-    getFillColor:[255,255,255,230], getLineColor:[11,61,92,255], lineWidthMinPixels:1.5, pickable:true
+    getFillColor:[11,15,20,230], getLineColor:[57,255,20,255], lineWidthMinPixels:1.5, pickable:true, parameters:{depthTest:false}
   }));
+  if (S.red_on && S.red) {
+    const isRio = f => f.properties.clase==='rio';
+    layers.push(new deck.GeoJsonLayer({            // halo
+      id:'red-halo', data:S.red, stroked:true, filled:false, lineWidthUnits:'pixels', parameters:{depthTest:false},
+      getLineWidth: f => isRio(f) ? 14 : 5, getLineColor: f => isRio(f) ? [57,255,20,60] : [141,255,122,40]
+    }));
+    layers.push(new deck.GeoJsonLayer({            // trazo
+      id:'red', data:S.red, stroked:true, filled:false, lineWidthUnits:'pixels', parameters:{depthTest:false},
+      getLineWidth: f => isRio(f) ? 3.5 : 1.3, getLineColor: f => isRio(f) ? [57,255,20,255] : [141,255,122,210], pickable:true
+    }));
+    if (S.trips) layers.push(new deck.TripsLayer({  // pulso que recorre el agua en el sentido del flujo
+      id:'flujo', data:S.trips, getPath: d => d.path, getTimestamps: d => d.ts, getColor: d => d.rio ? [230,255,220] : [200,255,190],
+      widthUnits:'pixels', getWidth: d => d.rio ? 4 : 1.5, opacity:.9, trailLength:6, currentTime:S.t, parameters:{depthTest:false}
+    }));
+  }
   overlay.setProps({ layers, onHover: info => hover(info), onClick: info => click(info), getCursor: ({isHovering}) => isHovering ? 'pointer' : 'grab' });
   totales(feats);
 }
@@ -209,6 +234,15 @@ async function load(){
   const [p, r, b, t] = await Promise.all([fetch(D+'predios.geojson').then(x=>x.json()), fetch(D+'red_afectada.geojson').then(x=>x.json()),
     fetch(D+'bocatomas.geojson').then(x=>x.json()).catch(()=>null), fetch(D+'totales.json').then(x=>x.json()).catch(()=>null)]);
   S.predios=p; S.red=r; S.boc=b; S.tot=t;
+  // Trips: cada tramo con marcas de tiempo = distancia acumulada (1 unidad ≈ 100 m); OSM dibuja los cauces en el sentido del flujo
+  const toRad = Math.PI/180, R = 6371000;
+  const dist = (a,b) => { const dx=(b[0]-a[0])*toRad*Math.cos((a[1]+b[1])/2*toRad), dy=(b[1]-a[1])*toRad; return Math.sqrt(dx*dx+dy*dy)*R; };
+  S.trips=[]; S.tmax=0;
+  for (const f of r.features) {
+    const lines = f.geometry.type==='LineString' ? [f.geometry.coordinates] : f.geometry.coordinates;
+    for (const path of lines) { const ts=[0]; for (let i=1;i<path.length;i++) ts.push(ts[i-1]+dist(path[i-1],path[i])/100); S.trips.push({path, ts, rio:f.properties.clase==='rio'}); S.tmax=Math.max(S.tmax, ts[ts.length-1]); }
+  }
+  S.t=0; (function tick(){ S.t=(S.t+0.35)%(S.tmax+20); if (S.red_on) render(); requestAnimationFrame(tick); })();
   const sel = document.getElementById('comuna');
   const comunas = [...new Set(p.features.map(f=>f.properties.nombre_comuna))].sort();
   for (const c of comunas) { const o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); }
@@ -224,9 +258,10 @@ document.getElementById('boc').onchange = e => { S.boc_on=e.target.checked; rend
 document.querySelectorAll('.cat').forEach(c => c.onchange = e => { e.target.checked ? S.cats.add(e.target.value) : S.cats.delete(e.target.value); render(); });
 document.getElementById('comuna').onchange = e => {
   S.comuna=e.target.value; render();
-  if (S.comuna && S.tot) { const c = S.tot.comunas.find(x=>x[0]===S.comuna); if (c) map.flyTo({center:[c[6],c[7]], zoom:11.5, pitch:60, duration:1800}); }
-  else map.flyTo({center:[-71.05,-33.60], zoom:9.2, pitch:55, bearing:-15, duration:1800});
+  if (S.comuna && S.tot) { const c = S.tot.comunas.find(x=>x[0]===S.comuna); if (c) map.flyTo({center:[c[6],c[7]], zoom:11.3, pitch:62, duration:1800}); }
+  else map.flyTo({...VISTAS.valle, duration:1800});
 };
+document.querySelectorAll('.vistas button').forEach(b => b.onclick = () => map.flyTo({...VISTAS[b.dataset.v], duration:2200}));
 document.getElementById('toggle').onclick = () => document.getElementById('panel').classList.toggle('open');
 document.getElementById('panel').addEventListener('click', e => { if (e.target.tagName==='A') return; if (window.innerWidth<=860 && e.target.closest('footer')) document.getElementById('panel').classList.remove('open'); });
 map.on('load', load);
