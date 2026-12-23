@@ -20,8 +20,19 @@
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { height:100%; }
   body { font-family:var(--font-sans); color:var(--text); background:var(--bg); line-height:1.5; -webkit-font-smoothing:antialiased; overflow:hidden; }
-  #app { display:grid; grid-template-columns:400px 1fr; height:100vh; }
-  aside { border-right:1px solid var(--border); overflow-y:auto; padding:1.6rem 1.4rem 2rem; background:var(--bg); }
+  #app { display:grid; grid-template-columns:350px 1fr 370px; height:100vh; }
+  #kpi { border-left:1px solid var(--border); border-right:0; }
+  #toggle, #toggle-kpi { display:none; }
+  .lnk { font:inherit; font-size:.8rem; color:var(--rio); background:none; border:0; padding:0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; margin:-.1rem 0 .5rem; }
+  details.grp summary { list-style:none; cursor:pointer; }
+  details.grp summary::-webkit-details-marker { display:none; }
+  details.grp summary .lab { margin-bottom:0; display:flex; justify-content:space-between; }
+  details.grp summary .lab::after { content:'+'; font-size:.9rem; color:var(--text-2); }
+  details.grp[open] summary .lab::after { content:'–'; }
+  details.grp[open] summary .lab { margin-bottom:.45rem; }
+  #bar { width:220px; height:4px; background:var(--border); margin-top:.6rem; }
+  #bar i { display:block; height:100%; width:0; background:var(--rio); transition:width .15s linear; }
+  aside { border-right:1px solid var(--border); overflow-y:auto; padding:1.6rem 1.3rem 2rem; background:var(--bg); }
   .kicker { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text-3); margin-bottom:.6rem; }
   .kicker a { color:inherit; text-decoration:none; } .kicker a:hover { color:var(--text); }
   h1 { font-family:var(--font-serif); font-weight:400; font-size:1.75rem; line-height:1.12; }
@@ -70,12 +81,21 @@
   #tip { position:absolute; pointer-events:none; background:var(--bg-alt); color:var(--text); border:1px solid var(--border); padding:.5rem .65rem; font-size:.8rem; line-height:1.4; z-index:6; display:none; max-width:280px; box-shadow:0 8px 24px rgba(0,0,0,.45); border-radius:3px; }
   #tip b { font-family:var(--font-serif); font-weight:400; font-size:.95rem; }
   .legend { position:absolute; left:12px; bottom:28px; background:rgba(11,15,20,.92); color:var(--text); border:1px solid var(--border); padding:.55rem .75rem; font-size:.78rem; line-height:1.6; z-index:4; box-shadow:0 8px 24px rgba(0,0,0,.45); border-radius:3px; }
-  #toggle { display:none; position:absolute; top:10px; left:10px; z-index:7; background:var(--bg-alt); color:var(--text); border:1px solid var(--border); font:inherit; font-size:.85rem; padding:.4rem .7rem; }
+  #toggle, #toggle-kpi { position:absolute; top:10px; z-index:7; background:var(--bg-alt); color:var(--text); border:1px solid var(--border); font:inherit; font-size:.9rem; min-height:40px; padding:.4rem .8rem; border-radius:3px; }
+  #toggle { left:10px; } #toggle-kpi { right:56px; }
+  @media (max-width: 1100px) and (min-width: 861px) {
+    #app { grid-template-columns:360px 1fr; grid-template-rows:1fr 1fr; }
+    #panel { grid-column:1; grid-row:1; border-bottom:1px solid var(--border); }
+    #map { grid-column:2; grid-row:1 / 3; }
+    #kpi { grid-column:1; grid-row:2; border-left:0; border-right:1px solid var(--border); }
+  }
   @media (max-width: 860px) {
     #app { grid-template-columns:1fr; grid-template-rows:1fr; }
-    aside { position:absolute; inset:0; z-index:8; display:none; }
+    #map { grid-column:1; grid-row:1; }
+    aside { position:absolute; left:0; right:0; bottom:0; top:45vh; z-index:8; display:none; border:0; border-top:1px solid var(--border); box-shadow:0 -10px 30px rgba(0,0,0,.5); padding-top:1rem; }
     aside.open { display:block; }
-    #toggle { display:block; }
+    #toggle, #toggle-kpi { display:block; }
+    .legend { bottom:auto; top:58px; }
   }
 </style>
 </head>
@@ -99,7 +119,7 @@
       </div>
       <p class="note" style="margin-top:.5rem">Gira con el botón derecho (o Ctrl + arrastre) o con la brújula; inclina con Mayús + arrastre.</p>
     </div>
-    <div class="grp"><div class="lab">Columnas</div>
+    <details class="grp"><summary><div class="lab">Columnas (ajuste avanzado)</div></summary>
       <label for="alt">Altura según</label>
       <select id="alt">
         <option value="ha_riego">superficie bajo riego (ha)</option>
@@ -108,7 +128,7 @@
       </select>
       <label for="exag">Exageración vertical</label>
       <input type="range" id="exag" min="2" max="40" value="10">
-    </div>
+    </details>
     <div class="grp"><div class="lab">Filtros</div>
       <label for="comuna">Comuna</label>
       <select id="comuna"><option value="">todas</option></select>
@@ -135,8 +155,28 @@
     </div>
   </div>
 
-  <h2>Impacto <small>según los filtros</small></h2>
+  <footer>
+    Catastro SII 2026S2 (destino agrícola, clases de capacidad de uso del suelo), canales y bocatomas CNR, ríos OSM/Overture, uso de la tierra CIREN.
+    Exposición ≠ riego comprobado: un predio a 200 m de un canal puede regarse con pozo. <br>
+    <a href="https://github.com/crishernandezmaps/derrame-mapocho-maipo">Método, datos y código</a> · <a href="https://catastral.cl">catastral.cl</a> · <a href="https://developers.catastral.cl">API</a>
+  </footer>
+</aside>
+<div id="map">
+  <button id="toggle">☰ explorar</button>
+  <div id="loading"><div><div id="ltxt">Cargando los 10.964 predios…</div><div id="bar"><i></i></div></div></div>
+  <div id="tip"></div>
+  <div class="legend">
+    <div><span class="sw" style="background:var(--directo)"></span>directo (riego)</div>
+    <div><span class="sw" style="background:var(--potencial)"></span>potencial (secano arable)</div>
+    <div><span class="sw" style="background:var(--sinpot)"></span>sin potencial</div>
+    <div><span class="sw" style="background:var(--rio)"></span>río afectado (el pulso va en el sentido del flujo) &nbsp; <span class="sw" style="background:var(--canal)"></span>canal</div>
+  </div>
+  <button id="toggle-kpi">▦ impacto</button>
+</div>
+<aside id="kpi">
+  <h2 style="margin-top:0">Impacto <small>según los filtros</small></h2>
   <p class="estado" id="estado"></p>
+  <button id="reset" class="lnk">restablecer filtros</button>
   <div class="tot" id="tot"></div>
   <h2 style="margin-top:1.2rem">Red afectada <small>toda la red, fijo</small></h2>
   <div class="tot" id="fijos"></div>
@@ -148,26 +188,18 @@
   <h2>Predio</h2>
   <div class="ficha" id="ficha"><span class="note">Pasa el cursor sobre una columna para verla; haz clic para dejarla fijada aquí.</span></div>
 
-  <footer>
-    Catastro SII 2026S2 (destino agrícola, clases de capacidad de uso del suelo), canales y bocatomas CNR, ríos OSM/Overture, uso de la tierra CIREN.
-    Exposición ≠ riego comprobado: un predio a 200 m de un canal puede regarse con pozo. <br>
-    <a href="https://github.com/crishernandezmaps/derrame-mapocho-maipo">Método, datos y código</a> · <a href="https://catastral.cl">catastral.cl</a> · <a href="https://developers.catastral.cl">API</a>
-  </footer>
 </aside>
-<div id="map">
-  <button id="toggle">☰ panel</button>
-  <div id="loading">Cargando los predios…</div>
-  <div id="tip"></div>
-  <div class="legend">
-    <div><span class="sw" style="background:var(--directo)"></span>directo (riego)</div>
-    <div><span class="sw" style="background:var(--potencial)"></span>potencial (secano arable)</div>
-    <div><span class="sw" style="background:var(--sinpot)"></span>sin potencial</div>
-    <div><span class="sw" style="background:var(--rio)"></span>río afectado (el pulso va en el sentido del flujo) &nbsp; <span class="sw" style="background:var(--canal)"></span>canal</div>
-  </div>
-</div>
 </div>
 <script>
-const D = 'derrame-data/', V = '?v=__V__';   // __V__ lo reemplaza deploy.sh por la marca de la publicación
+const D = 'derrame-data/', V = '?v=__V__', SIZE = +'__SIZE__' || 0;   // __V__ y __SIZE__ (bytes de predios.geojson) los reemplaza deploy.sh
+async function fetchProgreso(url){
+  const r = await fetch(url); if (!r.ok || !r.body) throw new Error('HTTP '+r.status);
+  const reader = r.body.getReader(), chunks=[]; let got=0;
+  while (true) { const {done, value} = await reader.read(); if (done) break; chunks.push(value); got+=value.length;
+    if (SIZE) { const pct=Math.min(100, Math.round(got/SIZE*100)); document.querySelector('#bar i').style.width=pct+'%'; document.getElementById('ltxt').textContent=`Cargando los 10.964 predios… ${pct} %`; } }
+  const all=new Uint8Array(got); let o=0; for (const c of chunks) { all.set(c,o); o+=c.length; }
+  return JSON.parse(new TextDecoder().decode(all));
+}
 const COL = { directo:[61,143,224], potencial:[227,166,58], sin_potencial:[90,99,110], sin_dato:[70,76,84] };
 const fmt = n => Math.round(n||0).toLocaleString('es-CL');
 const VISTAS = {
@@ -251,8 +283,10 @@ function hover(info){
   else if (info.layer.id==='red') tip.innerHTML = `<b>${p.nombre||'canal'}</b><br>${p.clase==='rio'?'río afectado':'canal que toma del río afectado'}${p.fuente?' · '+p.fuente:''}`;
   else tip.innerHTML = `<b>Bocatoma ${p.canal||''}</b><br>${p.tipo||''} · ${p.rio||''}`;
 }
+const TOUCH = window.matchMedia('(hover: none)').matches;
 function click(info){
   if (info.object && info.layer.id==='predios') document.getElementById('ficha').innerHTML = fichaHTML(info.object.properties);
+  if (TOUCH) { hover(info); if (info.object) setTimeout(()=>{ tip.style.display='none'; }, 3500); }
 }
 function totales(feats){
   const t = {n:0, ha:0, riego:0, riego_n:0, pot:0, pot_n:0, av:0, fru:0, cul:0, pra:0, com:new Set()};
@@ -284,7 +318,7 @@ function fijos(){
 }
 async function load(){
   try {
-  const [p, r, b, t] = await Promise.all([fetch(D+'predios.geojson'+V).then(x=>x.json()), fetch(D+'red_afectada.geojson'+V).then(x=>x.json()),
+  const [p, r, b, t] = await Promise.all([fetchProgreso(D+'predios.geojson'+V), fetch(D+'red_afectada.geojson'+V).then(x=>x.json()),
     fetch(D+'bocatomas.geojson'+V).then(x=>x.json()).catch(()=>null), fetch(D+'totales.json'+V).then(x=>x.json()).catch(()=>null)]);
   S.predios=p; S.red=r; S.boc=b; S.tot=t;
   // Trips: cada tramo con marcas de tiempo = distancia acumulada (1 unidad ≈ 100 m); OSM dibuja los cauces en el sentido del flujo
@@ -316,10 +350,17 @@ document.getElementById('comuna').onchange = e => {
   else map.flyTo({...VISTAS.valle, duration:1800});
 };
 document.querySelectorAll('.vistas button[data-v]').forEach(b => b.onclick = () => { map.flyTo({...VISTAS[b.dataset.v], duration:2200}); document.querySelectorAll('.vistas button').forEach(x=>x.classList.toggle('on', x===b)); });
+document.getElementById('reset').onclick = () => {
+  S.comuna=''; S.banda=1000; S.cats=new Set(['directo','potencial','sin_potencial']); S.pre=false;
+  document.getElementById('comuna').value=''; document.getElementById('banda').value='1000'; document.getElementById('pre').checked=false;
+  document.querySelectorAll('.cat').forEach(c=>c.checked=true); render(); map.flyTo({...VISTAS.valle, duration:1800});
+};
 document.getElementById('reset-cam').onclick = () => { document.querySelector('.vistas button[data-v=valle]').click(); };
 map.on('dragstart', () => document.querySelectorAll('.vistas button').forEach(x=>x.classList.remove('on')));
-document.getElementById('toggle').onclick = () => document.getElementById('panel').classList.toggle('open');
-document.getElementById('panel').addEventListener('click', e => { if (e.target.tagName==='A') return; if (window.innerWidth<=860 && e.target.closest('footer')) document.getElementById('panel').classList.remove('open'); });
+const abrir = id => { for (const x of ['panel','kpi']) document.getElementById(x).classList.toggle('open', x===id && !document.getElementById(x).classList.contains('open')); };
+document.getElementById('toggle').onclick = () => abrir('panel');
+document.getElementById('toggle-kpi').onclick = () => abrir('kpi');
+map.on('dragstart', () => { if (window.innerWidth<=860) for (const x of ['panel','kpi']) document.getElementById(x).classList.remove('open'); });
 map.on('load', load);
 </script>
 </body>
