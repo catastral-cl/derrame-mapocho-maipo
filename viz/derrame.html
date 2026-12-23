@@ -16,7 +16,7 @@
 <style>
   :root { --bg:#0b0f14; --bg-alt:#121820; --text:#f2f4f6; --text-2:#aab3bd; --text-3:#6f7984; --border:#273039;
     --font-sans:'DM Sans',system-ui,-apple-system,sans-serif; --font-serif:'DM Serif Display',Georgia,serif;
-    --directo:#3d8fe0; --potencial:#e3a63a; --sinpot:#5a636e; --rio:#39ff14; --canal:#8dff7a; }
+    --directo:#3d8fe0; --potencial:#e3a63a; --sinpot:#5a636e; --rio:#39ff14; --canal:#8dff7a; --boca:#ff50dc; }
   * { margin:0; padding:0; box-sizing:border-box; }
   html, body { height:100%; }
   body { font-family:var(--font-sans); color:var(--text); background:var(--bg); line-height:1.5; -webkit-font-smoothing:antialiased; overflow:hidden; }
@@ -58,6 +58,12 @@
   .chips label:hover { border-color:var(--text-2); }
   .chips input { accent-color:var(--rio); margin:0; }
   .chips label.d { box-shadow:inset 3px 0 0 var(--directo); } .chips label.p { box-shadow:inset 3px 0 0 var(--potencial); } .chips label.s { box-shadow:inset 3px 0 0 var(--sinpot); } .chips label.r { box-shadow:inset 3px 0 0 var(--rio); }
+  .fuentes { border-color:rgba(57,255,20,.35); margin-top:1.4rem; }
+  .fuentes .lab { color:var(--rio); }
+  .fuentes ul { list-style:none; }
+  .fuentes li { font-size:.82rem; margin:.35rem 0; line-height:1.4; }
+  .fuentes a { color:var(--rio); text-decoration:underline; text-underline-offset:3px; }
+  .fuentes span { display:block; color:var(--text-2); font-size:.76rem; }
   .estado { font-size:.8rem; color:var(--text-2); margin:.5rem 0 .4rem; }
   .estado b { color:var(--text); font-weight:500; }
   :focus-visible { outline:2px solid var(--rio); outline-offset:2px; }
@@ -134,19 +140,20 @@
         <option value="100">hasta 100 m (ribera)</option>
       </select>
     </div>
-    <div class="grp"><div class="lab">Capas</div>
-      <div class="chips">
-        <label><input type="checkbox" id="pre"> precordillera</label>
-        <label class="r"><input type="checkbox" id="red" checked> ríos y canales</label>
-        <label class="r"><input type="checkbox" id="boc" checked> bocatomas</label>
-      </div>
-    </div>
   </div>
 
+  <div class="grp fuentes"><div class="lab">Fuentes de los datos (comprobables)</div>
+    <ul>
+      <li><a href="https://www.sii.cl/servicios_online/1048-cartografia_digital-.html" target="_blank" rel="noopener">SII · cartografía digital y catastro 2026S2</a> <span>predios, destino agrícola, clases de suelo, avalúo</span></li>
+      <li><a href="https://esri.ciren.cl/server/rest/services/IDEMINAGRI" target="_blank" rel="noopener">IDE MINAGRI · CNR y CIREN</a> <span>canales 2019/2020, bocatomas, suelos agrológicos, uso de la tierra</span></li>
+      <li><a href="https://dga.mop.gob.cl/derechos-de-agua/derechos-registrados/" target="_blank" rel="noopener">DGA · derechos de aprovechamiento</a> <span>planillas RM y Valparaíso, corte 12-11-2026</span></li>
+      <li><a href="https://www.openstreetmap.org/#map=10/-33.55/-71.0" target="_blank" rel="noopener">OpenStreetMap / Overture</a> <span>cauces de ríos y canales</span></li>
+      <li><a href="https://github.com/crishernandezmaps/derrame-mapocho-maipo" target="_blank" rel="noopener">Repositorio público</a> <span>metodología, tablas de resultado y los scripts que las producen</span></li>
+    </ul>
+  </div>
   <footer>
-    Catastro SII 2026S2 (destino agrícola, clases de capacidad de uso del suelo), canales y bocatomas CNR, ríos OSM/Overture, uso de la tierra CIREN.
     Exposición ≠ riego comprobado: un predio a 200 m de un canal puede regarse con pozo. <br>
-    <a href="https://github.com/crishernandezmaps/derrame-mapocho-maipo">Método, datos y código</a> · <a href="https://catastral.cl">catastral.cl</a> · <a href="https://developers.catastral.cl">API</a>
+    <a href="https://github.com/crishernandezmaps/derrame-mapocho-maipo" target="_blank" rel="noopener">Método, datos y código</a> · <a href="https://catastral.cl" target="_blank" rel="noopener">catastral.cl</a> · <a href="https://developers.catastral.cl" target="_blank" rel="noopener">API</a>
   </footer>
 </aside>
 <div id="map">
@@ -158,6 +165,7 @@
     <div><span class="sw" style="background:var(--potencial)"></span>potencial (secano arable)</div>
     <div><span class="sw" style="background:var(--sinpot)"></span>sin potencial</div>
     <div><span class="sw" style="background:var(--rio)"></span>río afectado (el pulso va en el sentido del flujo) &nbsp; <span class="sw" style="background:var(--canal)"></span>canal</div>
+    <div><span class="sw" style="background:var(--boca); border-radius:50%; border:1.5px solid #fff"></span>bocatoma (donde el canal toma del río) &nbsp; <span class="sw" style="background:var(--sinpot); opacity:.6"></span>precordillera: cerro</div>
   </div>
   <button id="toggle-kpi">▦ impacto</button>
 </div>
@@ -169,7 +177,7 @@
   <h2 style="margin-top:1.2rem">Red afectada <small>toda la red, fijo</small></h2>
   <div class="tot" id="fijos"></div>
   <p class="note">Derechos de agua: DGA, superficiales con fuente Mapocho, San Francisco o Maipo bajo; la DGA no acredita vigencia.</p>
-  <p class="note">Valle, sin la precordillera. <span class="sw" style="background:var(--directo)"></span><b>Directo</b>: el predio tiene suelo bajo riego (clases 1R–4R del SII).
+  <p class="note"><span class="sw" style="background:var(--directo)"></span><b>Directo</b>: el predio tiene suelo bajo riego (clases 1R–4R del SII).
   <span class="sw" style="background:var(--potencial)"></span><b>Potencial</b>: solo secano arable (clases 1–4), podría cultivarse con riego.
   <span class="sw" style="background:var(--sinpot)"></span><b>Sin potencial</b>: secano no arable (clases 5–8), praderas y cerro.</p>
 
@@ -212,7 +220,6 @@ function elev(p){
   return Math.min(S.exag * 8 * Math.sqrt(v), 3000);   // ∝ raíz de las hectáreas (1 ha ≈ 80 m con exageración 10), tope 3 km
 }
 function visible(p){
-  if (p.precordillera && !S.pre) return false;
   if (S.comuna && p.nombre_comuna!==S.comuna) return false;
   if (p.dist_m > S.banda) return false;
   return true;
@@ -229,11 +236,11 @@ function render(){
     pickable:true, material:{ambient:.35, diffuse:.7, shininess:40, specularColor:[120,140,160]},
     updateTriggers:{ getElevation:[S.exag] }
   }));
-  if (S.boc_on && S.boc) layers.push(new deck.GeoJsonLayer({
-    id:'boc', data:S.boc, pointType:'circle', filled:true, stroked:true, getPointRadius:5, pointRadiusUnits:'pixels',
-    getFillColor:[11,15,20,230], getLineColor:[57,255,20,255], lineWidthMinPixels:1.5, pickable:true, parameters:{depthTest:false}
+  if (S.boc) layers.push(new deck.GeoJsonLayer({
+    id:'boc', data:S.boc, pointType:'circle', filled:true, stroked:true, getPointRadius:6, pointRadiusUnits:'pixels',
+    getFillColor:[255,80,220,255], getLineColor:[255,255,255,255], lineWidthMinPixels:1.5, pickable:true, parameters:{depthTest:false}
   }));
-  if (S.red_on && S.red) {
+  if (S.red) {
     const isRio = f => f.properties.clase==='rio';
     layers.push(new deck.GeoJsonLayer({            // halo
       id:'red-halo', data:S.red, stroked:true, filled:false, lineWidthUnits:'pixels', parameters:{depthTest:false},
@@ -293,7 +300,7 @@ function totales(feats){
     <div><b>${fmt(t.pra)} ha</b><small>praderas sembradas</small></div>`;
 }
 function estado(){
-  document.getElementById('estado').innerHTML = `Mostrando <b>${S.comuna||'todas las comunas'}</b> · <b>hasta ${fmt(S.banda)} m</b> de la red${S.pre?' · <b>con precordillera</b>':''}`;
+  document.getElementById('estado').innerHTML = `Mostrando <b>${S.comuna||'todas las comunas'}</b> · <b>hasta ${fmt(S.banda)} m</b> de la red · incluye la precordillera (suelo de cordillera, casi todo sin potencial)`;
 }
 function fijos(){
   const T=S.tot||{}, r=T.red||{}, d=T.dga||{};
@@ -316,7 +323,7 @@ async function load(){
     const lines = f.geometry.type==='LineString' ? [f.geometry.coordinates] : f.geometry.coordinates;
     for (const path of lines) { const ts=[0]; for (let i=1;i<path.length;i++) ts.push(ts[i-1]+dist(path[i-1],path[i])/100); S.trips.push({path, ts, rio:f.properties.clase==='rio'}); S.tmax=Math.max(S.tmax, ts[ts.length-1]); }
   }
-  S.t=0; (function tick(){ S.t=(S.t+0.35)%(S.tmax+20); if (S.red_on) render(); requestAnimationFrame(tick); })();
+  S.t=0; (function tick(){ S.t=(S.t+0.35)%(S.tmax+20); render(); requestAnimationFrame(tick); })();
   const sel = document.getElementById('comuna');
   const comunas = [...new Set(p.features.map(f=>f.properties.nombre_comuna))].sort();
   for (const c of comunas) { const o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); }
@@ -326,9 +333,6 @@ async function load(){
 }
 document.getElementById('exag').oninput = e => { S.exag=+e.target.value; render(); };
 document.getElementById('banda').onchange = e => { S.banda=+e.target.value; render(); };
-document.getElementById('pre').onchange = e => { S.pre=e.target.checked; render(); };
-document.getElementById('red').onchange = e => { S.red_on=e.target.checked; render(); };
-document.getElementById('boc').onchange = e => { S.boc_on=e.target.checked; render(); };
 document.getElementById('comuna').onchange = e => {
   S.comuna=e.target.value; render();
   if (S.comuna && S.tot) { const c = S.tot.comunas.find(x=>x[0]===S.comuna); if (c) map.flyTo({center:[c[6],c[7]], zoom:11.3, pitch:62, duration:1800}); }
@@ -336,8 +340,8 @@ document.getElementById('comuna').onchange = e => {
 };
 document.querySelectorAll('.vistas button[data-v]').forEach(b => b.onclick = () => { map.flyTo({...VISTAS[b.dataset.v], duration:2200}); document.querySelectorAll('.vistas button').forEach(x=>x.classList.toggle('on', x===b)); });
 document.getElementById('reset').onclick = () => {
-  S.comuna=''; S.banda=1000; S.pre=false;
-  document.getElementById('comuna').value=''; document.getElementById('banda').value='1000'; document.getElementById('pre').checked=false;
+  S.comuna=''; S.banda=1000;
+  document.getElementById('comuna').value=''; document.getElementById('banda').value='1000';
   render(); map.flyTo({...VISTAS.valle, duration:1800});
 };
 document.getElementById('reset-cam').onclick = () => { document.querySelector('.vistas button[data-v=valle]').click(); };

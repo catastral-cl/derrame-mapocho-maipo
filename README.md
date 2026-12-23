@@ -34,14 +34,14 @@ agrícola, de las cuales:
 | Barbecho | 2.634 |
 | Viñas y parronales | 1.927 |
 
-## KPI de impacto (toda la red, valle sin precordillera)
+## KPI de impacto (como los muestra la página: toda la caja, precordillera incluida)
 
 | Indicador | Valor |
 |---|---|
-| Predios agrícolas expuestos (≤ 1 km) | 10.887 en 18 comunas |
-| Superficie bajo riego hoy (impacto directo) | 51.608 ha en 9.022 predios |
-| Secano arable (impacto potencial) | 12.911 ha en 1.181 predios |
-| Avalúo fiscal SII de los predios expuestos | 1,64 billones de pesos |
+| Predios agrícolas expuestos (≤ 1 km) | 10.964 en 23 comunas (185.222 ha; 39 mil ha son cerro de la precordillera) |
+| Superficie bajo riego hoy (impacto directo) | 51.713 ha en 9.069 predios |
+| Secano arable (impacto potencial) | 13.613 ha en 1.198 predios |
+| Avalúo fiscal SII de los predios expuestos | 1,68 billones de pesos |
 | Frutales y viñas / hortalizas y cultivos anuales (CIREN) | 23.926 ha / 21.499 ha |
 | Río afectado / canales que toman de él | 201 km / 1.086 km, 33 bocatomas |
 | Derechos de agua superficiales afectados (DGA) | 1.019 · 85.448 l/s; 264 de riego, 74 de agua potable (11.191 l/s) |
