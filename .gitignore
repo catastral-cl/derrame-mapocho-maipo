@@ -5,3 +5,5 @@ __pycache__/
 .env*
 *.gz
 deploy.local.sh
+docs/*.mp4
+code/video/node_modules/
