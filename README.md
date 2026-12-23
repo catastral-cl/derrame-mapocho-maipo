@@ -14,13 +14,24 @@ está hoy bajo riego (impacto directo) o podría cultivarse (impacto potencial).
 
 ## Cifras principales (valle, sin la precordillera)
 
-| Lectura | Clase de suelo SII | Predios | Hectáreas |
-|---|---|---|---|
-| Directo: suelo bajo riego | 1R–4R | 9.022 | 51.608 |
-| Potencial: secano arable | 1–4 | 1.181 | 12.911 |
-| Sin potencial: secano no arable | 5–8 | 2.203 | 84.415 |
+Por clase de suelo del SII (un predio suma en cada clase que tiene):
 
-Predios agrícolas a ≤ 1 km de la red afectada: 10.887 en el valle, 185 mil ha en total con la precordillera.
+| Clase de suelo SII | Predios | Hectáreas |
+|---|---|---|
+| Bajo riego (1R–4R) | 9.056 | 51.608 |
+| Secano arable (1–4) | 1.182 | 12.911 |
+| Secano no arable (5–8) | 2.204 | 84.415 |
+
+Por categoría de impacto (excluyentes, las de la página):
+
+| Categoría | Regla | Predios | Hectáreas de la clase que la define |
+|---|---|---|---|
+| Directo | tiene suelo bajo riego | 9.056 | 51.608 bajo riego |
+| Potencial | solo secano arable, sin riego | 740 | 7.818 secano arable |
+| Sin potencial | solo secano no arable | 1.084 | 34.736 secano no arable |
+
+Predios agrícolas a ≤ 1 km de la red afectada: 10.887 en el valle, 185 mil ha en total con la precordillera (7 sin líneas de suelo).
+Ambas tablas salen de `viz/derrame-data/predios.geojson`, el mismo archivo que lee la página.
 Tres fuentes independientes coinciden en el orden de magnitud del suelo cultivado o cultivable expuesto: SII 64,5 mil ha
 (riego + secano arable), CIREN capacidad de uso 63,1 mil ha (clases I–IV), CIREN uso de la tierra 56,5 mil ha de terreno
 agrícola, de las cuales:
