@@ -1,0 +1,53 @@
+# El suelo agrícola que riega el Mapocho, predio por predio
+
+Visualización 3D, datos y método del experimento publicado en **https://exp.catastral.cl/derrame**:
+cuánto suelo agrícola de la Región Metropolitana y de San Antonio queda junto a los ríos y canales que llevan
+el agua del derrame de Los Bronces (Anglo American, desde el 25 de noviembre de 2026), y cuánto de ese suelo
+está hoy bajo riego (impacto directo) o podría cultivarse (impacto potencial).
+
+| Carpeta | Contenido |
+|---|---|
+| `METODOLOGIA.md` | Definiciones, fuentes, pasos y salvedades. Léelo antes de citar una cifra |
+| `viz/` | La página (`derrame.html`, deck.gl + MapLibre, sin backend) y sus datos (`derrame-data/`: GeoJSON de predios, red afectada, bocatomas y totales) |
+| `data/` | Tablas de resultado: predios expuestos con su clase de suelo SII y su uso de la tierra, derechos de agua DGA afectados, resúmenes en JSON |
+| `code/` | Los scripts que producen todo lo anterior, en el orden en que se corren (ver `METODOLOGIA.md` § Reproducir) |
+
+## Cifras principales (valle, sin la precordillera)
+
+| Lectura | Clase de suelo SII | Predios | Hectáreas |
+|---|---|---|---|
+| Directo: suelo bajo riego | 1R–4R | 9.022 | 51.608 |
+| Potencial: secano arable | 1–4 | 1.181 | 12.911 |
+| Sin potencial: secano no arable | 5–8 | 2.203 | 84.415 |
+
+Predios agrícolas a ≤ 1 km de la red afectada: 10.887 en el valle, 185 mil ha en total con la precordillera.
+Tres fuentes independientes coinciden en el orden de magnitud del suelo cultivado o cultivable expuesto: SII 64,5 mil ha
+(riego + secano arable), CIREN capacidad de uso 63,1 mil ha (clases I–IV), CIREN uso de la tierra 56,5 mil ha de terreno
+agrícola, de las cuales:
+
+| Uso actual (CIREN 2020/2021) | Hectáreas |
+|---|---|
+| Frutales (paltos, nogales, cítricos, cerezos, almendros) | 21.699 |
+| Hortalizas | 10.296 |
+| Cultivos anuales (maíz, papa) | 9.428 |
+| Praderas artificiales (alfalfa) | 5.476 |
+| Barbecho | 2.634 |
+| Viñas y parronales | 1.927 |
+
+## Reproducir
+
+Los scripts de `code/` corren contra bases que no están en este repo (catastro SII 2026S2 con polígonos, hidrografía,
+capas de IDE MINAGRI, planillas DGA). `METODOLOGIA.md` dice de dónde sale cada una; todas son públicas.
+La página `viz/derrame.html` se sirve tal cual desde cualquier servidor estático (necesita `viz/derrame-data/` al lado).
+
+## Licencias y atribución
+
+Código: MIT. Datos derivados (`data/`, `viz/derrame-data/`): CC BY 4.0, citando «catastral.cl» y las fuentes
+originales: Servicio de Impuestos Internos (catastro de bienes raíces 2026S2), Comisión Nacional de Riego y CIREN
+(IDE MINAGRI: canales 2019/2020, bocatomas, suelos agrológicos, uso de la tierra), Dirección General de Aguas
+(derechos de aprovechamiento), OpenStreetMap y Overture (cauces).
+
+Los roles SII y los polígonos prediales son información pública del catastro. No se publican nombres de personas
+ni de titulares de derechos de agua.
+
+Un experimento de [catastral.cl](https://catastral.cl) · [más experimentos](https://exp.catastral.cl).

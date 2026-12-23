@@ -1,0 +1,1247 @@
+{
+ "clase_valle": [
+  [
+   "TERRENO AGRICOLA",
+   52714.0,
+   7488
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   41804.0,
+   4740
+  ],
+  [
+   "BOSQUES",
+   39703.0,
+   1562
+  ],
+  [
+   "AREAS ARTIFICIALES",
+   4395.0,
+   4303
+  ],
+  [
+   "TERRENOS AGRICOLAS",
+   3801.0,
+   386
+  ],
+  [
+   "PLANTACION FORESTAL",
+   1713.0,
+   281
+  ],
+  [
+   "CUERPO DE AGUA",
+   888.0,
+   609
+  ],
+  [
+   "AREAS DESPROVISTAS DE VEGETACION",
+   664.0,
+   187
+  ],
+  [
+   "HUMEDALES",
+   359.0,
+   309
+  ],
+  [
+   " ",
+   2.0,
+   2
+  ]
+ ],
+ "uso_valle": [
+  [
+   "TERRENO AGRICOLA",
+   "FRUTAL",
+   20447.0,
+   2424
+  ],
+  [
+   "BOSQUES",
+   "BOSQUE NATIVO RENOVAL ABIERTO",
+   13779.0,
+   863
+  ],
+  [
+   "TERRENO AGRICOLA",
+   "HORTALIZAS",
+   10296.0,
+   3129
+  ],
+  [
+   "BOSQUES",
+   "BOSQUE NATIVO RENOVAL SEMIDENSO",
+   10187.0,
+   541
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL MUY ABIERTO",
+   9639.0,
+   2509
+  ],
+  [
+   "TERRENO AGRICOLA",
+   "CULTIVO ANUAL",
+   9428.0,
+   2202
+  ],
+  [
+   "BOSQUES",
+   "BOSQUE NATIVO RENOVAL MUY ABIERTO",
+   8322.0,
+   362
+  ],
+  [
+   "BOSQUES",
+   "BOSQUE NATIVO RENOVAL DENSO",
+   5553.0,
+   455
+  ],
+  [
+   "TERRENO AGRICOLA",
+   "PRADERA ARTIFICIAL",
+   5476.0,
+   2104
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL ARBORESCENTE ABIERTO",
+   5445.0,
+   338
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL ABIERTO",
+   5105.0,
+   521
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL ARBORESCENTE SEMIDENSO",
+   4487.0,
+   319
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "PRADERA ANUAL",
+   3939.0,
+   828
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL SEMIDENSO",
+   3493.0,
+   400
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "BOSQUE NATIVO RENOVAL MUY ABIERTO",
+   2770.0,
+   66
+  ],
+  [
+   "TERRENO AGRICOLA",
+   "TERRENO EN BARBECHO",
+   2634.0,
+   709
+  ],
+  [
+   "TERRENO AGRICOLA",
+   "VIÃAS Y PARRONALES",
+   1927.0,
+   313
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL ARBORESCENTE MUY ABIERTO",
+   1816.0,
+   91
+  ],
+  [
+   "TERRENO AGRICOLA",
+   "PARCELACION",
+   1653.0,
+   2260
+  ],
+  [
+   "AREAS ARTIFICIALES",
+   "CIUDAD",
+   1534.0,
+   1701
+  ],
+  [
+   "TERRENOS AGRICOLAS",
+   "FRUTAL",
+   1252.0,
+   218
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL PRADERA",
+   1079.0,
+   193
+  ],
+  [
+   "PLANTACION FORESTAL",
+   "PLANTACION EUCALIPTO",
+   995.0,
+   164
+  ],
+  [
+   "TERRENOS AGRICOLAS",
+   "ROTACION CULTIVO PRADERA",
+   974.0,
+   79
+  ],
+  [
+   "AREAS ARTIFICIALES",
+   "CASERIO",
+   876.0,
+   1309
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL",
+   790.0,
+   674
+  ],
+  [
+   "TERRENO AGRICOLA",
+   "ZONAS AGROINDUSTRIALES Y PECUARIAS",
+   679.0,
+   251
+  ],
+  [
+   "AREAS ARTIFICIALES",
+   "PUEBLO",
+   678.0,
+   820
+  ],
+  [
+   "AREAS ARTIFICIALES",
+   "ZONA INDUSTRIAL",
+   672.0,
+   220
+  ],
+  [
+   "AREAS DESPROVISTAS DE VEGETACION",
+   "CAJA DE RIO",
+   552.0,
+   160
+  ],
+  [
+   "BOSQUES",
+   "BOSQUE NATIVO ADULTO RENOVAL ABIERTO",
+   520.0,
+   26
+  ],
+  [
+   "CUERPO DE AGUA",
+   "RIO",
+   518.0,
+   168
+  ],
+  [
+   "BOSQUES",
+   "BOSQUE NATIVO ADULTO RENOVAL SEMIDENSO",
+   488.0,
+   33
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "PARCELACION",
+   481.0,
+   487
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL ARBORESCENTE DENSO",
+   476.0,
+   69
+  ],
+  [
+   "TERRENOS AGRICOLAS",
+   "TERRENO DE USO AGRICOLA",
+   474.0,
+   94
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL DENSO",
+   329.0,
+   49
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL CON SUCULENTA ABIERTO",
+   327.0,
+   32
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL CON SUCULENTA SEMIDENSO",
+   323.0,
+   58
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   "MATORRAL CON SUCULENTA MUY ABIERTO",
+   315.0,
+   45
+  ]
+ ],
+ "especies_valle": [
+  [
+   "S/C",
+   21138.0,
+   5291
+  ],
+  [
+   "QUILLAJA SAPONARIA",
+   17312.0,
+   661
+  ],
+  [
+   "ACACIA CAVEN",
+   14649.0,
+   941
+  ],
+  [
+   "TREVOA TRINERVIS",
+   12390.0,
+   825
+  ],
+  [
+   "-",
+   11264.0,
+   7051
+  ],
+  [
+   "TALGUENEA QUINQUINERVIA",
+   8411.0,
+   2336
+  ],
+  [
+   "MAIZ",
+   7917.0,
+   1814
+  ],
+  [
+   "CRYPTOCARYA ALBA",
+   5952.0,
+   492
+  ],
+  [
+   "PALTO",
+   5178.0,
+   671
+  ],
+  [
+   "NOGAL",
+   4402.0,
+   814
+  ],
+  [
+   "PEUMUS BOLDUS",
+   3834.0,
+   224
+  ],
+  [
+   "LIMONERO",
+   3028.0,
+   670
+  ],
+  [
+   "CHUSQUEA CUMINGII",
+   2803.0,
+   158
+  ],
+  [
+   "VID",
+   2227.0,
+   323
+  ],
+  [
+   "NARANJO",
+   2161.0,
+   493
+  ],
+  [
+   "LITHREA CAUSTICA",
+   1976.0,
+   133
+  ],
+  [
+   "PUYA BERTERONIANA",
+   1833.0,
+   52
+  ],
+  [
+   "ALMENDRO",
+   1636.0,
+   203
+  ],
+  [
+   "BACCHARIS LINEARIS",
+   1597.0,
+   77
+  ],
+  [
+   "EUCALYPTUS GLOBULUS",
+   1547.0,
+   225
+  ],
+  [
+   "CEREZO",
+   1221.0,
+   275
+  ],
+  [
+   " ",
+   1206.0,
+   261
+  ],
+  [
+   "COLLIGUAJA ODORIFERA",
+   1115.0,
+   49
+  ],
+  [
+   "ALFALFA",
+   1016.0,
+   682
+  ],
+  [
+   "RETANILLA TRINERVIA",
+   860.0,
+   64
+  ],
+  [
+   "MANDARINO",
+   697.0,
+   88
+  ],
+  [
+   "CHOCLO",
+   653.0,
+   284
+  ],
+  [
+   "PAPA",
+   603.0,
+   270
+  ],
+  [
+   "OLIVO",
+   585.0,
+   49
+  ],
+  [
+   "CIRUELO EUROPEO",
+   571.0,
+   153
+  ]
+ ],
+ "clase_precordillera": [
+  [
+   "PRADERAS Y MATORRALES",
+   12877.0
+  ],
+  [
+   "BOSQUES",
+   7871.0
+  ],
+  [
+   "AREAS DESPROVISTAS DE VEGETACION",
+   3915.0
+  ],
+  [
+   "AREAS ARTIFICIALES",
+   220.0
+  ],
+  [
+   "NIEVES Y GLACIARES",
+   74.0
+  ],
+  [
+   "CUERPO DE AGUA",
+   42.0
+  ],
+  [
+   "HUMEDALES",
+   36.0
+  ],
+  [
+   "PLANTACION FORESTAL",
+   2.0
+  ]
+ ],
+ "clase_valle_250": [
+  [
+   "TERRENO AGRICOLA",
+   38112.0,
+   4659
+  ],
+  [
+   "BOSQUES",
+   32798.0,
+   880
+  ],
+  [
+   "PRADERAS Y MATORRALES",
+   32261.0,
+   2798
+  ],
+  [
+   "AREAS ARTIFICIALES",
+   2803.0,
+   2626
+  ],
+  [
+   "TERRENOS AGRICOLAS",
+   2424.0,
+   71
+  ],
+  [
+   "PLANTACION FORESTAL",
+   1351.0,
+   185
+  ],
+  [
+   "CUERPO DE AGUA",
+   789.0,
+   483
+  ],
+  [
+   "AREAS DESPROVISTAS DE VEGETACION",
+   529.0,
+   139
+  ],
+  [
+   "HUMEDALES",
+   267.0,
+   239
+  ],
+  [
+   " ",
+   0.0,
+   1
+  ]
+ ],
+ "cobertura": [
+  171078.0,
+  185222.0,
+  10921,
+  10964
+ ],
+ "por_comuna_clase": [
+  [
+   "CERRO NAVIA",
+   "TERRENO AGRICOLA",
+   36.0
+  ],
+  [
+   "CERRO NAVIA",
+   "AREAS ARTIFICIALES",
+   4.0
+  ],
+  [
+   "CERRO NAVIA",
+   "CUERPO DE AGUA",
+   1.0
+  ],
+  [
+   "CURACAVÍ",
+   "PRADERAS Y MATORRALES",
+   6888.0
+  ],
+  [
+   "CURACAVÍ",
+   "BOSQUES",
+   5416.0
+  ],
+  [
+   "CURACAVÍ",
+   "TERRENO AGRICOLA",
+   3922.0
+  ],
+  [
+   "CURACAVÍ",
+   "AREAS ARTIFICIALES",
+   224.0
+  ],
+  [
+   "CURACAVÍ",
+   "CUERPO DE AGUA",
+   47.0
+  ],
+  [
+   "CURACAVÍ",
+   "PLANTACION FORESTAL",
+   21.0
+  ],
+  [
+   "CURACAVÍ",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   1.0
+  ],
+  [
+   "EL MONTE",
+   "TERRENO AGRICOLA",
+   4423.0
+  ],
+  [
+   "EL MONTE",
+   "BOSQUES",
+   2984.0
+  ],
+  [
+   "EL MONTE",
+   "PRADERAS Y MATORRALES",
+   1227.0
+  ],
+  [
+   "EL MONTE",
+   "AREAS ARTIFICIALES",
+   378.0
+  ],
+  [
+   "EL MONTE",
+   "PLANTACION FORESTAL",
+   37.0
+  ],
+  [
+   "EL MONTE",
+   "HUMEDALES",
+   12.0
+  ],
+  [
+   "EL MONTE",
+   "CUERPO DE AGUA",
+   9.0
+  ],
+  [
+   "EL MONTE",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   4.0
+  ],
+  [
+   "HUECHURABA",
+   "BOSQUES",
+   814.0
+  ],
+  [
+   "HUECHURABA",
+   "PRADERAS Y MATORRALES",
+   579.0
+  ],
+  [
+   "HUECHURABA",
+   "AREAS ARTIFICIALES",
+   32.0
+  ],
+  [
+   "HUECHURABA",
+   "PLANTACION FORESTAL",
+   26.0
+  ],
+  [
+   "HUECHURABA",
+   "TERRENO AGRICOLA",
+   19.0
+  ],
+  [
+   "ISLA DE MAIPO",
+   "BOSQUES",
+   1717.0
+  ],
+  [
+   "ISLA DE MAIPO",
+   "PRADERAS Y MATORRALES",
+   305.0
+  ],
+  [
+   "ISLA DE MAIPO",
+   "TERRENO AGRICOLA",
+   286.0
+  ],
+  [
+   "ISLA DE MAIPO",
+   "HUMEDALES",
+   42.0
+  ],
+  [
+   "ISLA DE MAIPO",
+   "PLANTACION FORESTAL",
+   8.0
+  ],
+  [
+   "ISLA DE MAIPO",
+   "CUERPO DE AGUA",
+   7.0
+  ],
+  [
+   "ISLA DE MAIPO",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   6.0
+  ],
+  [
+   "ISLA DE MAIPO",
+   "AREAS ARTIFICIALES",
+   0.0
+  ],
+  [
+   "LA PINTANA",
+   "TERRENO AGRICOLA",
+   231.0
+  ],
+  [
+   "LA PINTANA",
+   "PRADERAS Y MATORRALES",
+   60.0
+  ],
+  [
+   "LA PINTANA",
+   "AREAS ARTIFICIALES",
+   15.0
+  ],
+  [
+   "LA PINTANA",
+   "PLANTACION FORESTAL",
+   3.0
+  ],
+  [
+   "LA REINA",
+   "PRADERAS Y MATORRALES",
+   61.0
+  ],
+  [
+   "LA REINA",
+   "BOSQUES",
+   58.0
+  ],
+  [
+   "LA REINA",
+   "AREAS ARTIFICIALES",
+   30.0
+  ],
+  [
+   "LAS CONDES",
+   "PRADERAS Y MATORRALES",
+   1739.0
+  ],
+  [
+   "LAS CONDES",
+   "BOSQUES",
+   1639.0
+  ],
+  [
+   "LAS CONDES",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   873.0
+  ],
+  [
+   "LAS CONDES",
+   "AREAS ARTIFICIALES",
+   53.0
+  ],
+  [
+   "LAS CONDES",
+   "HUMEDALES",
+   21.0
+  ],
+  [
+   "LO BARNECHEA",
+   "PRADERAS Y MATORRALES",
+   10982.0
+  ],
+  [
+   "LO BARNECHEA",
+   "BOSQUES",
+   5609.0
+  ],
+  [
+   "LO BARNECHEA",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   3042.0
+  ],
+  [
+   "LO BARNECHEA",
+   "AREAS ARTIFICIALES",
+   111.0
+  ],
+  [
+   "LO BARNECHEA",
+   "NIEVES Y GLACIARES",
+   74.0
+  ],
+  [
+   "LO BARNECHEA",
+   "CUERPO DE AGUA",
+   42.0
+  ],
+  [
+   "LO BARNECHEA",
+   "HUMEDALES",
+   15.0
+  ],
+  [
+   "LO BARNECHEA",
+   "PLANTACION FORESTAL",
+   2.0
+  ],
+  [
+   "MAIPÚ",
+   "PRADERAS Y MATORRALES",
+   3135.0
+  ],
+  [
+   "MAIPÚ",
+   "BOSQUES",
+   1109.0
+  ],
+  [
+   "MAIPÚ",
+   "TERRENO AGRICOLA",
+   1004.0
+  ],
+  [
+   "MAIPÚ",
+   "AREAS ARTIFICIALES",
+   333.0
+  ],
+  [
+   "MAIPÚ",
+   "HUMEDALES",
+   71.0
+  ],
+  [
+   "MAIPÚ",
+   "CUERPO DE AGUA",
+   63.0
+  ],
+  [
+   "MAIPÚ",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   36.0
+  ],
+  [
+   "MARÍA PINTO",
+   "TERRENO AGRICOLA",
+   8232.0
+  ],
+  [
+   "MARÍA PINTO",
+   "PRADERAS Y MATORRALES",
+   7912.0
+  ],
+  [
+   "MARÍA PINTO",
+   "BOSQUES",
+   6282.0
+  ],
+  [
+   "MARÍA PINTO",
+   "AREAS ARTIFICIALES",
+   203.0
+  ],
+  [
+   "MARÍA PINTO",
+   "CUERPO DE AGUA",
+   87.0
+  ],
+  [
+   "MARÍA PINTO",
+   "PLANTACION FORESTAL",
+   36.0
+  ],
+  [
+   "MARÍA PINTO",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   19.0
+  ],
+  [
+   "MARÍA PINTO",
+   "HUMEDALES",
+   0.0
+  ],
+  [
+   "MELIPILLA",
+   "TERRENO AGRICOLA",
+   28549.0
+  ],
+  [
+   "MELIPILLA",
+   "BOSQUES",
+   15236.0
+  ],
+  [
+   "MELIPILLA",
+   "PRADERAS Y MATORRALES",
+   14996.0
+  ],
+  [
+   "MELIPILLA",
+   "AREAS ARTIFICIALES",
+   1495.0
+  ],
+  [
+   "MELIPILLA",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   360.0
+  ],
+  [
+   "MELIPILLA",
+   "PLANTACION FORESTAL",
+   253.0
+  ],
+  [
+   "MELIPILLA",
+   "CUERPO DE AGUA",
+   224.0
+  ],
+  [
+   "MELIPILLA",
+   "HUMEDALES",
+   188.0
+  ],
+  [
+   "MELIPILLA",
+   " ",
+   2.0
+  ],
+  [
+   "MELIPILLA",
+   "TERRENOS AGRICOLAS",
+   1.0
+  ],
+  [
+   "PADRE HURTADO",
+   "TERRENO AGRICOLA",
+   1953.0
+  ],
+  [
+   "PADRE HURTADO",
+   "PRADERAS Y MATORRALES",
+   1217.0
+  ],
+  [
+   "PADRE HURTADO",
+   "BOSQUES",
+   1042.0
+  ],
+  [
+   "PADRE HURTADO",
+   "AREAS ARTIFICIALES",
+   302.0
+  ],
+  [
+   "PADRE HURTADO",
+   "PLANTACION FORESTAL",
+   52.0
+  ],
+  [
+   "PADRE HURTADO",
+   "CUERPO DE AGUA",
+   40.0
+  ],
+  [
+   "PADRE HURTADO",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   17.0
+  ],
+  [
+   "PEÑAFLOR",
+   "TERRENO AGRICOLA",
+   1047.0
+  ],
+  [
+   "PEÑAFLOR",
+   "PRADERAS Y MATORRALES",
+   1001.0
+  ],
+  [
+   "PEÑAFLOR",
+   "BOSQUES",
+   803.0
+  ],
+  [
+   "PEÑAFLOR",
+   "AREAS ARTIFICIALES",
+   328.0
+  ],
+  [
+   "PEÑAFLOR",
+   "PLANTACION FORESTAL",
+   22.0
+  ],
+  [
+   "PEÑAFLOR",
+   "HUMEDALES",
+   18.0
+  ],
+  [
+   "PEÑAFLOR",
+   "CUERPO DE AGUA",
+   14.0
+  ],
+  [
+   "PEÑALOLÉN",
+   "BOSQUES",
+   99.0
+  ],
+  [
+   "PEÑALOLÉN",
+   "PRADERAS Y MATORRALES",
+   49.0
+  ],
+  [
+   "PEÑALOLÉN",
+   "AREAS ARTIFICIALES",
+   11.0
+  ],
+  [
+   "PUDAHUEL",
+   "PRADERAS Y MATORRALES",
+   1469.0
+  ],
+  [
+   "PUDAHUEL",
+   "AREAS ARTIFICIALES",
+   429.0
+  ],
+  [
+   "PUDAHUEL",
+   "BOSQUES",
+   377.0
+  ],
+  [
+   "PUDAHUEL",
+   "TERRENO AGRICOLA",
+   122.0
+  ],
+  [
+   "PUDAHUEL",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   89.0
+  ],
+  [
+   "PUDAHUEL",
+   "CUERPO DE AGUA",
+   46.0
+  ],
+  [
+   "PUDAHUEL",
+   "PLANTACION FORESTAL",
+   17.0
+  ],
+  [
+   "PUDAHUEL",
+   "HUMEDALES",
+   16.0
+  ],
+  [
+   "PUENTE ALTO",
+   "AREAS ARTIFICIALES",
+   0.0
+  ],
+  [
+   "RENCA",
+   "TERRENO AGRICOLA",
+   52.0
+  ],
+  [
+   "RENCA",
+   "PLANTACION FORESTAL",
+   11.0
+  ],
+  [
+   "RENCA",
+   "AREAS ARTIFICIALES",
+   5.0
+  ],
+  [
+   "RENCA",
+   "PRADERAS Y MATORRALES",
+   2.0
+  ],
+  [
+   "RENCA",
+   "CUERPO DE AGUA",
+   2.0
+  ],
+  [
+   "SAN ANTONIO",
+   "BOSQUES",
+   2550.0
+  ],
+  [
+   "SAN ANTONIO",
+   "TERRENOS AGRICOLAS",
+   2354.0
+  ],
+  [
+   "SAN ANTONIO",
+   "PRADERAS Y MATORRALES",
+   803.0
+  ],
+  [
+   "SAN ANTONIO",
+   "CUERPO DE AGUA",
+   186.0
+  ],
+  [
+   "SAN ANTONIO",
+   "PLANTACION FORESTAL",
+   173.0
+  ],
+  [
+   "SAN ANTONIO",
+   "AREAS ARTIFICIALES",
+   95.0
+  ],
+  [
+   "SAN ANTONIO",
+   "TERRENO AGRICOLA",
+   51.0
+  ],
+  [
+   "SAN ANTONIO",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   45.0
+  ],
+  [
+   "SAN ANTONIO",
+   "HUMEDALES",
+   4.0
+  ],
+  [
+   "SAN PEDRO",
+   "PRADERAS Y MATORRALES",
+   967.0
+  ],
+  [
+   "SAN PEDRO",
+   "PLANTACION FORESTAL",
+   902.0
+  ],
+  [
+   "SAN PEDRO",
+   "BOSQUES",
+   564.0
+  ],
+  [
+   "SAN PEDRO",
+   "TERRENO AGRICOLA",
+   131.0
+  ],
+  [
+   "SAN PEDRO",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   59.0
+  ],
+  [
+   "SAN PEDRO",
+   "CUERPO DE AGUA",
+   10.0
+  ],
+  [
+   "SAN PEDRO",
+   "AREAS ARTIFICIALES",
+   4.0
+  ],
+  [
+   "SANTO DOMINGO",
+   "TERRENOS AGRICOLAS",
+   1446.0
+  ],
+  [
+   "SANTO DOMINGO",
+   "BOSQUES",
+   471.0
+  ],
+  [
+   "SANTO DOMINGO",
+   "PRADERAS Y MATORRALES",
+   200.0
+  ],
+  [
+   "SANTO DOMINGO",
+   "CUERPO DE AGUA",
+   141.0
+  ],
+  [
+   "SANTO DOMINGO",
+   "PLANTACION FORESTAL",
+   128.0
+  ],
+  [
+   "SANTO DOMINGO",
+   "AREAS ARTIFICIALES",
+   13.0
+  ],
+  [
+   "SANTO DOMINGO",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   1.0
+  ],
+  [
+   "TALAGANTE",
+   "TERRENO AGRICOLA",
+   2657.0
+  ],
+  [
+   "TALAGANTE",
+   "PRADERAS Y MATORRALES",
+   1041.0
+  ],
+  [
+   "TALAGANTE",
+   "AREAS ARTIFICIALES",
+   536.0
+  ],
+  [
+   "TALAGANTE",
+   "BOSQUES",
+   338.0
+  ],
+  [
+   "TALAGANTE",
+   "AREAS DESPROVISTAS DE VEGETACION",
+   28.0
+  ],
+  [
+   "TALAGANTE",
+   "PLANTACION FORESTAL",
+   24.0
+  ],
+  [
+   "TALAGANTE",
+   "CUERPO DE AGUA",
+   10.0
+  ],
+  [
+   "TALAGANTE",
+   "HUMEDALES",
+   9.0
+  ],
+  [
+   "VITACURA",
+   "BOSQUES",
+   466.0
+  ],
+  [
+   "VITACURA",
+   "PRADERAS Y MATORRALES",
+   45.0
+  ],
+  [
+   "VITACURA",
+   "AREAS ARTIFICIALES",
+   15.0
+  ]
+ ]
+}

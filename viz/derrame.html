@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<title>Suelo agrícola aguas abajo de Los Bronces · experimentos · catastral.cl</title>
+<meta name="description" content="Predio por predio: el suelo agrícola de la Región Metropolitana y San Antonio que se riega con el agua del Mapocho, el San Francisco y el Maipo bajo, aguas abajo del derrame de Los Bronces (noviembre de 2026). Datos y método abiertos.">
+<meta name="robots" content="index, follow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<link href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css" rel="stylesheet">
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="https://unpkg.com/deck.gl@9.0.38/dist.min.js"></script>
+<style>
+  :root { --bg:#fff; --bg-alt:#f7f7f7; --text:#000; --text-2:#555; --text-3:#999; --border:#e0e0e0;
+    --font-sans:'DM Sans',system-ui,-apple-system,sans-serif; --font-serif:'DM Serif Display',Georgia,serif;
+    --directo:#1f5f8b; --potencial:#d99a2b; --sinpot:#b8b8b8; --rio:#0b3d5c; --canal:#4f93c0; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html, body { height:100%; }
+  body { font-family:var(--font-sans); color:var(--text); background:var(--bg); line-height:1.5; -webkit-font-smoothing:antialiased; overflow:hidden; }
+  #app { display:grid; grid-template-columns:400px 1fr; height:100vh; }
+  aside { border-right:1px solid var(--border); overflow-y:auto; padding:1.6rem 1.4rem 2rem; background:var(--bg); }
+  .kicker { font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--text-3); margin-bottom:.6rem; }
+  .kicker a { color:inherit; text-decoration:none; } .kicker a:hover { color:var(--text); }
+  h1 { font-family:var(--font-serif); font-weight:400; font-size:1.75rem; line-height:1.12; }
+  .intro { color:var(--text-2); font-size:.92rem; margin-top:.8rem; }
+  h2 { font-family:var(--font-serif); font-weight:400; font-size:1.1rem; margin:1.5rem 0 .5rem; }
+  .tot { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+  .tot div { border:1px solid var(--border); padding:.6rem .7rem; }
+  .tot b { display:block; font-family:var(--font-serif); font-weight:400; font-size:1.35rem; line-height:1.1; }
+  .tot small { color:var(--text-2); font-size:.78rem; }
+  .sw { display:inline-block; width:.7em; height:.7em; margin-right:.35em; vertical-align:-.02em; }
+  .ctl label { display:block; font-size:.85rem; margin:.35rem 0; }
+  .ctl select, .ctl input[type=range] { width:100%; font:inherit; font-size:.85rem; padding:.3rem; border:1px solid var(--border); background:var(--bg); }
+  .ctl input[type=range] { padding:0; }
+  .row { display:flex; gap:.75rem; align-items:center; flex-wrap:wrap; }
+  .row label { margin:.2rem 0; }
+  .ficha { border:1px solid var(--border); padding:.8rem .9rem; font-size:.85rem; min-height:4rem; background:var(--bg-alt); }
+  .ficha b { font-family:var(--font-serif); font-weight:400; font-size:1.05rem; }
+  .ficha table { width:100%; border-collapse:collapse; margin-top:.4rem; }
+  .ficha td { padding:.12rem 0; vertical-align:top; } .ficha td:first-child { color:var(--text-2); width:48%; }
+  .note { color:var(--text-2); font-size:.8rem; margin-top:.6rem; }
+  footer { margin-top:1.6rem; padding-top:1rem; border-top:1px solid var(--border); color:var(--text-3); font-size:.78rem; }
+  footer a { color:var(--text-2); text-decoration:none; } footer a:hover { color:var(--text); }
+  #map { position:relative; }
+  #loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.85); font-size:.95rem; color:var(--text-2); z-index:5; }
+  #tip { position:absolute; pointer-events:none; background:#fff; border:1px solid var(--border); padding:.45rem .6rem; font-size:.8rem; z-index:6; display:none; max-width:260px; box-shadow:0 2px 8px rgba(0,0,0,.08); }
+  #tip b { font-family:var(--font-serif); font-weight:400; font-size:.95rem; }
+  .legend { position:absolute; left:12px; bottom:28px; background:rgba(255,255,255,.92); border:1px solid var(--border); padding:.5rem .7rem; font-size:.78rem; z-index:4; }
+  #toggle { display:none; position:absolute; top:10px; left:10px; z-index:7; background:#fff; border:1px solid var(--border); font:inherit; font-size:.85rem; padding:.4rem .7rem; }
+  @media (max-width: 860px) {
+    #app { grid-template-columns:1fr; grid-template-rows:1fr; }
+    aside { position:absolute; inset:0; z-index:8; display:none; }
+    aside.open { display:block; }
+    #toggle { display:block; }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+<aside id="panel">
+  <div class="kicker"><a href="https://catastral.cl">catastral.cl</a> — <a href="/">experimentos</a></div>
+  <h1>El suelo agrícola que riega el Mapocho, predio por predio</h1>
+  <p class="intro">Desde el 25 de noviembre de 2026 el relave de Los Bronces baja por el río San Francisco al Mapocho y de ahí al Maipo, hasta el mar.
+  Este mapa muestra cada predio agrícola del SII a menos de un kilómetro de esos ríos y de los canales que toman agua de ellos.
+  La altura de cada columna crece con la superficie que el SII registra <b>bajo riego</b> en ese predio: suelo con cultivo o pradera regada hoy (escala de raíz cuadrada, para que los predios chicos no desaparezcan).</p>
+
+  <h2>Qué hay junto al agua</h2>
+  <div class="tot" id="tot"></div>
+  <p class="note">Valle, sin la precordillera. <span class="sw" style="background:var(--directo)"></span><b>Directo</b>: el predio tiene suelo bajo riego (clases 1R–4R del SII).
+  <span class="sw" style="background:var(--potencial)"></span><b>Potencial</b>: solo secano arable (clases 1–4), podría cultivarse con riego.
+  <span class="sw" style="background:var(--sinpot)"></span><b>Sin potencial</b>: secano no arable (clases 5–8), praderas y cerro.</p>
+
+  <h2>Explorar</h2>
+  <div class="ctl">
+    <label>Altura de las columnas
+      <select id="alt">
+        <option value="ha_riego">superficie bajo riego (ha)</option>
+        <option value="cultivable">suelo cultivable: riego + secano arable (ha)</option>
+        <option value="area_ha">superficie total del predio (ha)</option>
+      </select></label>
+    <label>Exageración vertical <input type="range" id="exag" min="2" max="80" value="15"></label>
+    <label>Comuna
+      <select id="comuna"><option value="">todas</option></select></label>
+    <label>Distancia máxima a la red afectada
+      <select id="banda">
+        <option value="1000">hasta 1.000 m</option>
+        <option value="500">hasta 500 m</option>
+        <option value="250">hasta 250 m</option>
+        <option value="100">hasta 100 m (ribera)</option>
+      </select></label>
+    <div class="row">
+      <label><input type="checkbox" class="cat" value="directo" checked> directo</label>
+      <label><input type="checkbox" class="cat" value="potencial" checked> potencial</label>
+      <label><input type="checkbox" class="cat" value="sin_potencial" checked> sin potencial</label>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="pre"> precordillera</label>
+      <label><input type="checkbox" id="red" checked> ríos y canales</label>
+      <label><input type="checkbox" id="boc" checked> bocatomas</label>
+    </div>
+  </div>
+
+  <h2>Predio</h2>
+  <div class="ficha" id="ficha"><span class="note">Pasa el cursor o haz clic sobre una columna.</span></div>
+
+  <footer>
+    Catastro SII 2026S2 (destino agrícola, clases de capacidad de uso del suelo), canales y bocatomas CNR, ríos OSM/Overture, uso de la tierra CIREN.
+    Exposición ≠ riego comprobado: un predio a 200 m de un canal puede regarse con pozo. <br>
+    <a href="https://github.com/crishernandezmaps/derrame-mapocho-maipo">Método, datos y código</a> · <a href="https://catastral.cl">catastral.cl</a> · <a href="https://developers.catastral.cl">API</a>
+  </footer>
+</aside>
+<div id="map">
+  <button id="toggle">☰ panel</button>
+  <div id="loading">Cargando los predios…</div>
+  <div id="tip"></div>
+  <div class="legend">
+    <div><span class="sw" style="background:var(--directo)"></span>directo (riego)</div>
+    <div><span class="sw" style="background:var(--potencial)"></span>potencial (secano arable)</div>
+    <div><span class="sw" style="background:var(--sinpot)"></span>sin potencial</div>
+    <div><span class="sw" style="background:var(--rio)"></span>río afectado &nbsp; <span class="sw" style="background:var(--canal)"></span>canal</div>
+  </div>
+</div>
+</div>
+<script>
+const D = 'derrame-data/';
+const COL = { directo:[31,95,139], potencial:[217,154,43], sin_potencial:[184,184,184], sin_dato:[220,220,220] };
+const fmt = n => Math.round(n||0).toLocaleString('es-CL');
+const S = { predios:null, red:null, boc:null, tot:null, alt:'ha_riego', exag:15, comuna:'', banda:1000, cats:new Set(['directo','potencial','sin_potencial']), pre:false, red_on:true, boc_on:true };
+
+const map = new maplibregl.Map({
+  container:'map', style:'https://tiles.openfreemap.org/styles/positron',
+  center:[-71.05,-33.60], zoom:9.2, pitch:55, bearing:-15, maxPitch:75, antialias:true, attributionControl:false
+});
+map.addControl(new maplibregl.NavigationControl({visualizePitch:true}), 'top-right');
+map.addControl(new maplibregl.AttributionControl({compact:true, customAttribution:'© catastral.cl · SII · CNR · CIREN · OSM'}));
+const overlay = new deck.MapboxOverlay({ interleaved:false, layers:[] });
+map.addControl(overlay);
+
+function elev(p){
+  const v = S.alt==='cultivable' ? (p.ha_riego||0)+(p.ha_sec_arable||0) : (p[S.alt]||0);
+  return Math.min(S.exag * 13 * Math.sqrt(v), 8000);   // altura ∝ raíz de las hectáreas, tope 8 km
+}
+function visible(p){
+  if (!S.cats.has(p.categoria) && p.categoria!=='sin_dato') return false;
+  if (p.precordillera && !S.pre) return false;
+  if (S.comuna && p.nombre_comuna!==S.comuna) return false;
+  if (p.dist_m > S.banda) return false;
+  return true;
+}
+function render(){
+  if (!S.predios) return;
+  const feats = S.predios.features.filter(f => visible(f.properties));
+  const layers = [];
+  if (S.red_on && S.red) layers.push(new deck.GeoJsonLayer({
+    id:'red', data:S.red, stroked:true, filled:false, lineWidthUnits:'pixels',
+    getLineWidth: f => f.properties.clase==='rio' ? 3 : 1.2,
+    getLineColor: f => f.properties.clase==='rio' ? [11,61,92,230] : [79,147,192,200],
+    pickable:true
+  }));
+  layers.push(new deck.GeoJsonLayer({
+    id:'predios', data:{type:'FeatureCollection', features:feats},
+    extruded:true, wireframe:false, filled:true, stroked:false, opacity:.85,
+    getElevation: f => elev(f.properties),
+    getFillColor: f => COL[f.properties.categoria] || COL.sin_dato,
+    pickable:true, material:{ambient:.45, diffuse:.6, shininess:20, specularColor:[60,60,60]},
+    updateTriggers:{ getElevation:[S.alt,S.exag] }
+  }));
+  if (S.boc_on && S.boc) layers.push(new deck.GeoJsonLayer({
+    id:'boc', data:S.boc, pointType:'circle', filled:true, stroked:true, getPointRadius:5, pointRadiusUnits:'pixels',
+    getFillColor:[255,255,255,230], getLineColor:[11,61,92,255], lineWidthMinPixels:1.5, pickable:true
+  }));
+  overlay.setProps({ layers, onHover: info => hover(info), onClick: info => click(info), getCursor: ({isHovering}) => isHovering ? 'pointer' : 'grab' });
+  totales(feats);
+}
+function cat(p){ return {directo:'directo (bajo riego)', potencial:'potencial (secano arable)', sin_potencial:'sin potencial (secano no arable)', sin_dato:'sin clase de suelo'}[p.categoria]; }
+function fichaHTML(p){
+  const rows = [['Comuna', p.nombre_comuna], ['Categoría', cat(p)], ['Superficie del predio', fmt(p.area_ha)+' ha'],
+    ['Bajo riego (SII 1R–4R)', fmt(p.ha_riego)+' ha'], ['Secano arable (1–4)', fmt(p.ha_sec_arable)+' ha'], ['Secano no arable (5–8)', fmt(p.ha_sec_no_arable)+' ha'],
+    ['Distancia a la red', fmt(p.dist_m)+' m · '+(p.cauce||'')],
+    p.uso_dominante ? ['Uso de la tierra (CIREN)', p.uso_dominante + (p.especie ? ' · '+p.especie : '')] : null,
+    p.precordillera ? ['Zona', 'precordillera (suelo de cordillera)'] : null].filter(Boolean);
+  return `<b>Rol ${p.rol}</b><table>${rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+}
+const tip = document.getElementById('tip');
+function hover(info){
+  if (!info.object) { tip.style.display='none'; return; }
+  const p = info.object.properties;
+  tip.style.display='block'; tip.style.left=(info.x+14)+'px'; tip.style.top=(info.y+14)+'px';
+  if (info.layer.id==='predios') tip.innerHTML = `<b>Rol ${p.rol}</b> · ${p.nombre_comuna}<br>${cat(p)}<br>riego ${fmt(p.ha_riego)} ha · total ${fmt(p.area_ha)} ha · a ${fmt(p.dist_m)} m`;
+  else if (info.layer.id==='red') tip.innerHTML = `<b>${p.nombre||'canal'}</b><br>${p.clase==='rio'?'río afectado':'canal que toma del río afectado'}${p.fuente?' · '+p.fuente:''}`;
+  else tip.innerHTML = `<b>Bocatoma ${p.canal||''}</b><br>${p.tipo||''} · ${p.rio||''}`;
+}
+function click(info){
+  if (info.object && info.layer.id==='predios') document.getElementById('ficha').innerHTML = fichaHTML(info.object.properties);
+}
+function totales(feats){
+  const t = {directo:[0,0,0], potencial:[0,0,0], sin_potencial:[0,0,0]};
+  for (const f of feats) { const p=f.properties; const k=t[p.categoria]; if(!k) continue; k[0]++; k[1]+=p.area_ha||0; k[2]+=(p.ha_riego||0); }
+  document.getElementById('tot').innerHTML = `
+    <div><b>${fmt(t.directo[2])} ha</b><small>bajo riego en ${fmt(t.directo[0])} predios con impacto directo</small></div>
+    <div><b>${fmt(t.directo[1])} ha</b><small>superficie total de esos predios</small></div>
+    <div><b>${fmt(t.potencial[1])} ha</b><small>secano arable en ${fmt(t.potencial[0])} predios: impacto potencial</small></div>
+    <div><b>${fmt(t.sin_potencial[1])} ha</b><small>secano no arable en ${fmt(t.sin_potencial[0])} predios</small></div>`;
+}
+async function load(){
+  const [p, r, b, t] = await Promise.all([fetch(D+'predios.geojson').then(x=>x.json()), fetch(D+'red_afectada.geojson').then(x=>x.json()),
+    fetch(D+'bocatomas.geojson').then(x=>x.json()).catch(()=>null), fetch(D+'totales.json').then(x=>x.json()).catch(()=>null)]);
+  S.predios=p; S.red=r; S.boc=b; S.tot=t;
+  const sel = document.getElementById('comuna');
+  const comunas = [...new Set(p.features.map(f=>f.properties.nombre_comuna))].sort();
+  for (const c of comunas) { const o=document.createElement('option'); o.value=c; o.textContent=c; sel.appendChild(o); }
+  document.getElementById('loading').style.display='none';
+  render();
+}
+document.getElementById('alt').onchange = e => { S.alt=e.target.value; render(); };
+document.getElementById('exag').oninput = e => { S.exag=+e.target.value; render(); };
+document.getElementById('banda').onchange = e => { S.banda=+e.target.value; render(); };
+document.getElementById('pre').onchange = e => { S.pre=e.target.checked; render(); };
+document.getElementById('red').onchange = e => { S.red_on=e.target.checked; render(); };
+document.getElementById('boc').onchange = e => { S.boc_on=e.target.checked; render(); };
+document.querySelectorAll('.cat').forEach(c => c.onchange = e => { e.target.checked ? S.cats.add(e.target.value) : S.cats.delete(e.target.value); render(); });
+document.getElementById('comuna').onchange = e => {
+  S.comuna=e.target.value; render();
+  if (S.comuna && S.tot) { const c = S.tot.comunas.find(x=>x[0]===S.comuna); if (c) map.flyTo({center:[c[6],c[7]], zoom:11.5, pitch:60, duration:1800}); }
+  else map.flyTo({center:[-71.05,-33.60], zoom:9.2, pitch:55, bearing:-15, duration:1800});
+};
+document.getElementById('toggle').onclick = () => document.getElementById('panel').classList.toggle('open');
+document.getElementById('panel').addEventListener('click', e => { if (e.target.tagName==='A') return; if (window.innerWidth<=860 && e.target.closest('footer')) document.getElementById('panel').classList.remove('open'); });
+map.on('load', load);
+</script>
+</body>
+</html>

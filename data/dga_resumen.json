@@ -1,0 +1,731 @@
+{
+ "filas": [
+  [
+   "RM",
+   11875,
+   7858,
+   2819,
+   66,
+   238
+  ],
+  [
+   "V",
+   17281,
+   13768,
+   4025,
+   77,
+   233
+  ]
+ ],
+ "fuente_clase": [
+  [
+   "maipo_arriba_o_sin_tramo",
+   false,
+   17,
+   177.0
+  ],
+  [
+   "maipo_arriba_o_sin_tramo",
+   true,
+   756,
+   27524326.0
+  ],
+  [
+   "maipo_bajo",
+   false,
+   141,
+   939.0
+  ],
+  [
+   "maipo_bajo",
+   true,
+   535,
+   51354.0
+  ],
+  [
+   "mapocho",
+   false,
+   2,
+   24.0
+  ],
+  [
+   "mapocho",
+   true,
+   463,
+   28313.0
+  ],
+  [
+   "otra",
+   false,
+   22152,
+   380313.0
+  ],
+  [
+   "otra",
+   true,
+   5069,
+   257475264.0
+  ],
+  [
+   "san_francisco",
+   true,
+   21,
+   5780.0
+  ]
+ ],
+ "afectados_fuente_uso": [
+  [
+   "maipo_bajo",
+   "(sin uso)",
+   344,
+   18220.0,
+   267
+  ],
+  [
+   "maipo_bajo",
+   "Riego",
+   95,
+   24970.0,
+   62
+  ],
+  [
+   "maipo_bajo",
+   "Otros Usos",
+   94,
+   1104.0,
+   90
+  ],
+  [
+   "maipo_bajo",
+   "Bebida/Uso Domestico/Saneamiento",
+   2,
+   7060.0,
+   2
+  ],
+  [
+   "mapocho",
+   "(sin uso)",
+   219,
+   12363.0,
+   83
+  ],
+  [
+   "mapocho",
+   "Riego",
+   162,
+   934.0,
+   119
+  ],
+  [
+   "mapocho",
+   "Bebida/Uso Domestico/Saneamiento",
+   71,
+   3381.0,
+   32
+  ],
+  [
+   "mapocho",
+   "Otros Usos",
+   8,
+   2606.0,
+   8
+  ],
+  [
+   "mapocho",
+   "Energia Hidroeléctrica",
+   1,
+   2000.0,
+   1
+  ],
+  [
+   "mapocho",
+   "Uso Industrial",
+   1,
+   7000.0,
+   1
+  ],
+  [
+   "mapocho",
+   "Uso Medicinal",
+   1,
+   30.0,
+   1
+  ],
+  [
+   "san_francisco",
+   "(sin uso)",
+   12,
+   526.0,
+   7
+  ],
+  [
+   "san_francisco",
+   "Riego",
+   7,
+   1404.0,
+   4
+  ],
+  [
+   "san_francisco",
+   "Bebida/Uso Domestico/Saneamiento",
+   1,
+   750.0,
+   1
+  ],
+  [
+   "san_francisco",
+   "Energia Hidroeléctrica",
+   1,
+   3100.0,
+   1
+  ]
+ ],
+ "afectados_fuente_comuna": [
+  [
+   "maipo_bajo",
+   "San Antonio",
+   317,
+   26342.0
+  ],
+  [
+   "maipo_bajo",
+   "Santo Domingo",
+   95,
+   4953.0
+  ],
+  [
+   "maipo_bajo",
+   "Melipilla",
+   87,
+   9063.0
+  ],
+  [
+   "maipo_bajo",
+   "El Monte",
+   9,
+   1168.0
+  ],
+  [
+   "maipo_bajo",
+   null,
+   9,
+   8701.0
+  ],
+  [
+   "maipo_bajo",
+   "Talagante",
+   8,
+   214.0
+  ],
+  [
+   "maipo_bajo",
+   "El Tabo",
+   6,
+   400.0
+  ],
+  [
+   "maipo_bajo",
+   "San Pedro",
+   4,
+   513.0
+  ],
+  [
+   "mapocho",
+   "Las Condes",
+   146,
+   4064.0
+  ],
+  [
+   "mapocho",
+   null,
+   113,
+   339.0
+  ],
+  [
+   "mapocho",
+   "Padre Hurtado",
+   33,
+   1027.0
+  ],
+  [
+   "mapocho",
+   "Lo Barnechea",
+   28,
+   2549.0
+  ],
+  [
+   "mapocho",
+   "Maipu",
+   27,
+   2238.0
+  ],
+  [
+   "mapocho",
+   "El Monte",
+   26,
+   648.0
+  ],
+  [
+   "mapocho",
+   "Santiago",
+   25,
+   22.0
+  ],
+  [
+   "mapocho",
+   "Talagante",
+   14,
+   478.0
+  ],
+  [
+   "mapocho",
+   "Melipilla",
+   10,
+   95.0
+  ],
+  [
+   "mapocho",
+   "Maria Pinto",
+   10,
+   92.0
+  ],
+  [
+   "mapocho",
+   "La Reina",
+   9,
+   1.0
+  ],
+  [
+   "mapocho",
+   "Peñaflor",
+   8,
+   7255.0
+  ],
+  [
+   "mapocho",
+   "Curacavi",
+   7,
+   9076.0
+  ],
+  [
+   "mapocho",
+   "Huechuraba",
+   2,
+   null
+  ],
+  [
+   "mapocho",
+   "Vitacura",
+   2,
+   346.0
+  ],
+  [
+   "mapocho",
+   "Conchali",
+   1,
+   1.0
+  ],
+  [
+   "mapocho",
+   "Isla de Maipo",
+   1,
+   1.0
+  ],
+  [
+   "mapocho",
+   "Lampa",
+   1,
+   82.0
+  ],
+  [
+   "san_francisco",
+   "San Esteban",
+   8,
+   374.0
+  ],
+  [
+   "san_francisco",
+   "Casablanca",
+   5,
+   7.0
+  ],
+  [
+   "san_francisco",
+   "Lo Barnechea",
+   2,
+   3850.0
+  ],
+  [
+   "san_francisco",
+   "Los Andes",
+   2,
+   600.0
+  ],
+  [
+   "san_francisco",
+   null,
+   2,
+   null
+  ],
+  [
+   "san_francisco",
+   "Las Condes",
+   1,
+   750.0
+  ],
+  [
+   "san_francisco",
+   "Santiago",
+   1,
+   200.0
+  ]
+ ],
+ "afectados_tipo": [
+  [
+   "Consuntivo",
+   "Permanente y Continuo",
+   784,
+   40002.0
+  ],
+  [
+   "Consuntivo",
+   "Permanente y Discontinuo",
+   172,
+   9560.0
+  ],
+  [
+   "Consuntivo",
+   "Eventual y Continuo",
+   29,
+   1400.0
+  ],
+  [
+   "Consuntivo",
+   "Eventual y Discontinuo",
+   26,
+   17786.0
+  ],
+  [
+   "No Consuntivo",
+   "Permanente y Continuo",
+   6,
+   16220.0
+  ],
+  [
+   "Consuntivo",
+   "Permanente y Alternado",
+   1,
+   0.0
+  ],
+  [
+   "No Consuntivo",
+   "Eventual y Continuo",
+   1,
+   480.0
+  ]
+ ],
+ "en_red_geo": [
+  [
+   "rio",
+   true,
+   true,
+   359,
+   46910.0
+  ],
+  [
+   "canal",
+   false,
+   false,
+   307,
+   3084.0
+  ],
+  [
+   "rio",
+   false,
+   false,
+   87,
+   2323.0
+  ],
+  [
+   "canal",
+   true,
+   true,
+   38,
+   269.0
+  ],
+  [
+   "rio",
+   true,
+   false,
+   13,
+   2528.0
+  ],
+  [
+   "canal",
+   true,
+   false,
+   8,
+   1082.0
+  ]
+ ],
+ "geo_sin_fuente_afectada": [
+  [
+   "Santiago Central",
+   "Subterranea",
+   68
+  ],
+  [
+   "Puangue Medio",
+   "Subterranea",
+   61
+  ],
+  [
+   "Monte Nuevo",
+   "Subterranea",
+   54
+  ],
+  [
+   "Lo Barnechea",
+   "Subterranea",
+   35
+  ],
+  [
+   "Melipilla",
+   "Subterranea",
+   27
+  ],
+  [
+   null,
+   "Subterranea",
+   27
+  ],
+  [
+   "Acuífero",
+   "Subterranea",
+   27
+  ],
+  [
+   "Vitacura",
+   "Subterranea",
+   21
+  ],
+  [
+   "La Higuera",
+   "Subterranea",
+   18
+  ],
+  [
+   "El Monte",
+   "Subterranea",
+   13
+  ],
+  [
+   "Las Gualtatas",
+   "Subterranea",
+   6
+  ],
+  [
+   "SANTIAGO CENTRAL",
+   "Subterranea",
+   5
+  ],
+  [
+   "Puangue Bajo",
+   "Subterranea",
+   5
+  ],
+  [
+   "Vertiente sin Nombre",
+   "Superficial y Corriente",
+   5
+  ],
+  [
+   "Popeta",
+   "Subterranea",
+   5
+  ],
+  [
+   "MELIPILLA",
+   "Subterranea",
+   4
+  ],
+  [
+   "Maipo Desembocadura",
+   "Subterranea",
+   4
+  ],
+  [
+   "Cholqui",
+   "Subterranea",
+   4
+  ],
+  [
+   "Arroyo sin Nombre",
+   "Superficial y Corriente",
+   3
+  ],
+  [
+   "Estero sin Nombre",
+   "Superficial y Corriente",
+   2
+  ]
+ ],
+ "captaciones_en_predios_expuestos": [
+  [
+   918,
+   467,
+   250,
+   623
+  ]
+ ],
+ "predios_expuestos_con_captacion_por_comuna": [
+  [
+   "MELIPILLA",
+   127,
+   202,
+   12,
+   176
+  ],
+  [
+   "CURACAVÍ",
+   66,
+   79,
+   0,
+   72
+  ],
+  [
+   "TALAGANTE",
+   51,
+   76,
+   0,
+   76
+  ],
+  [
+   "MARÍA PINTO",
+   50,
+   86,
+   0,
+   81
+  ],
+  [
+   "EL MONTE",
+   50,
+   90,
+   5,
+   85
+  ],
+  [
+   "PADRE HURTADO",
+   29,
+   33,
+   1,
+   31
+  ],
+  [
+   "PEÑAFLOR",
+   19,
+   26,
+   0,
+   24
+  ],
+  [
+   "SAN ANTONIO",
+   17,
+   192,
+   175,
+   13
+  ],
+  [
+   "SAN PEDRO",
+   11,
+   14,
+   1,
+   11
+  ],
+  [
+   "PUDAHUEL",
+   11,
+   20,
+   0,
+   20
+  ],
+  [
+   "SANTO DOMINGO",
+   10,
+   61,
+   53,
+   8
+  ],
+  [
+   "MAIPÚ",
+   8,
+   9,
+   1,
+   8
+  ],
+  [
+   "LO BARNECHEA",
+   8,
+   15,
+   2,
+   4
+  ],
+  [
+   "ISLA DE MAIPO",
+   3,
+   4,
+   0,
+   4
+  ],
+  [
+   "CERRO NAVIA",
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   "PEÑALOLÉN",
+   1,
+   1,
+   0,
+   0
+  ],
+  [
+   "VITACURA",
+   1,
+   2,
+   0,
+   2
+  ],
+  [
+   "RENCA",
+   1,
+   4,
+   0,
+   4
+  ],
+  [
+   "LAS CONDES",
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   "HUECHURABA",
+   1,
+   1,
+   0,
+   1
+  ],
+  [
+   "LA REINA",
+   1,
+   1,
+   0,
+   1
+  ]
+ ],
+ "seg": 4
+}
