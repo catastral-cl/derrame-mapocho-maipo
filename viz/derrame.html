@@ -89,8 +89,10 @@
   footer a { color:var(--text-2); text-decoration:none; } footer a:hover { color:var(--text); }
   #map { position:relative; }
   #loading { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; background:rgba(11,15,20,.85); font-size:.95rem; color:var(--text-2); z-index:5; }
-  #tip { position:absolute; pointer-events:none; background:var(--bg-alt); color:var(--text); border:1px solid var(--border); padding:.5rem .65rem; font-size:.8rem; line-height:1.4; z-index:6; display:none; max-width:280px; box-shadow:0 8px 24px rgba(0,0,0,.45); border-radius:3px; }
+  #tip { position:absolute; pointer-events:none; background:var(--bg-alt); color:var(--text); border:1px solid var(--border); padding:.5rem .65rem; font-size:.8rem; line-height:1.4; z-index:6; display:none; min-width:260px; max-width:280px; box-shadow:0 8px 24px rgba(0,0,0,.45); border-radius:3px; }
   #tip b { font-family:var(--font-serif); font-weight:400; font-size:.95rem; }
+  #tip table { width:100%; border-collapse:collapse; margin-top:.3rem; font-size:.74rem; line-height:1.35; }
+  #tip td { padding:.08rem 0; vertical-align:top; } #tip td:first-child { color:var(--text-2); width:44%; padding-right:.5rem; white-space:nowrap; }
   .legend { position:absolute; left:12px; bottom:28px; background:rgba(11,15,20,.92); color:var(--text); border:1px solid var(--border); padding:.55rem .75rem; font-size:.78rem; line-height:1.6; z-index:4; box-shadow:0 8px 24px rgba(0,0,0,.45); border-radius:3px; }
   #toggle, #toggle-kpi { position:absolute; top:10px; z-index:7; background:var(--bg-alt); color:var(--text); border:1px solid var(--border); font:inherit; font-size:.9rem; min-height:40px; padding:.4rem .8rem; border-radius:3px; }
   #toggle { left:10px; } #toggle-kpi { right:56px; }
@@ -274,7 +276,7 @@ function hover(info){
   if (!info.object) { tip.style.display='none'; return; }
   const p = info.object.properties || {};
   tip.style.display='block'; tip.style.left=(info.x+14)+'px'; tip.style.top=(info.y+14)+'px';
-  if (info.layer.id==='predios') tip.innerHTML = `<b>Rol ${p.rol}</b> · ${p.nombre_comuna}<br>${cat(p)}<br>riego ${fmt(p.ha_riego)} ha · total ${fmt(p.area_ha)} ha · a ${fmt(p.dist_m)} m`;
+  if (info.layer.id==='predios') tip.innerHTML = fichaHTML(p);   // la misma ficha completa del panel, en pequeño
   else if (info.layer.id==='red') tip.innerHTML = `<b>${p.nombre||'canal'}</b><br>${p.clase==='rio'?'río afectado':p.clase==='vertido'?'trayecto simulado del relave hasta el cauce':'canal que toma del río afectado'}${p.fuente?' · '+p.fuente:''}`;
   else tip.innerHTML = `<b>Bocatoma ${p.canal||''}</b><br>${p.tipo||''} · ${p.rio||''}`;
 }
