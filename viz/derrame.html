@@ -73,15 +73,6 @@
   Este mapa muestra cada predio agrícola del SII a menos de un kilómetro de esos ríos y de los canales que toman agua de ellos.
   La altura de cada columna crece con la superficie que el SII registra <b>bajo riego</b> en ese predio: suelo con cultivo o pradera regada hoy (escala de raíz cuadrada, para que los predios chicos no desaparezcan).</p>
 
-  <h2>Impacto</h2>
-  <div class="tot" id="tot"></div>
-  <p class="note">Estos indicadores siguen los filtros de abajo (comuna, distancia, categoría).</p>
-  <div class="tot" id="fijos"></div>
-  <p class="note">Estos son de toda la red afectada y no cambian con los filtros. Derechos de agua: DGA, superficiales con fuente Mapocho, San Francisco o Maipo bajo.</p>
-  <p class="note">Valle, sin la precordillera. <span class="sw" style="background:var(--directo)"></span><b>Directo</b>: el predio tiene suelo bajo riego (clases 1R–4R del SII).
-  <span class="sw" style="background:var(--potencial)"></span><b>Potencial</b>: solo secano arable (clases 1–4), podría cultivarse con riego.
-  <span class="sw" style="background:var(--sinpot)"></span><b>Sin potencial</b>: secano no arable (clases 5–8), praderas y cerro.</p>
-
   <h2>Explorar</h2>
   <div class="ctl">
     <label>Altura de las columnas
@@ -118,6 +109,15 @@
       <label><input type="checkbox" id="boc" checked> bocatomas</label>
     </div>
   </div>
+
+  <h2>Impacto</h2>
+  <div class="tot" id="tot"></div>
+  <p class="note">Estos indicadores siguen los filtros de arriba (comuna, distancia, categoría).</p>
+  <div class="tot" id="fijos"></div>
+  <p class="note">Estos son de toda la red afectada y no cambian con los filtros. Derechos de agua: DGA, superficiales con fuente Mapocho, San Francisco o Maipo bajo.</p>
+  <p class="note">Valle, sin la precordillera. <span class="sw" style="background:var(--directo)"></span><b>Directo</b>: el predio tiene suelo bajo riego (clases 1R–4R del SII).
+  <span class="sw" style="background:var(--potencial)"></span><b>Potencial</b>: solo secano arable (clases 1–4), podría cultivarse con riego.
+  <span class="sw" style="background:var(--sinpot)"></span><b>Sin potencial</b>: secano no arable (clases 5–8), praderas y cerro.</p>
 
   <h2>Predio</h2>
   <div class="ficha" id="ficha"><span class="note">Pasa el cursor o haz clic sobre una columna.</span></div>
