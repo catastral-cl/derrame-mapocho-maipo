@@ -1,0 +1,485 @@
+{
+ "ciren_valle_por_clase": [
+  [
+   "I",
+   1100.0,
+   211
+  ],
+  [
+   "II",
+   23525.0,
+   4190
+  ],
+  [
+   "III",
+   21537.0,
+   4336
+  ],
+  [
+   "IV",
+   16921.0,
+   2373
+  ],
+  [
+   "N.C.",
+   8570.0,
+   7871
+  ],
+  [
+   "VI",
+   10473.0,
+   1263
+  ],
+  [
+   "VII",
+   60018.0,
+   1698
+  ],
+  [
+   "VIII",
+   3864.0,
+   346
+  ]
+ ],
+ "ciren_precordillera": [
+  [
+   "N.C.",
+   346.0
+  ],
+  [
+   "VI",
+   115.0
+  ],
+  [
+   "VII",
+   1233.0
+  ],
+  [
+   "VIII",
+   304.0
+  ]
+ ],
+ "ciren_cobertura": [
+  148006.0,
+  185222.0,
+  10902,
+  10964
+ ],
+ "ciren_arable_valle": [
+  [
+   "no arable V-VIII",
+   74355.0,
+   2777
+  ],
+  [
+   "arable I-IV",
+   63082.0,
+   8581
+  ],
+  [
+   "sin clasificar (N.C.)",
+   8570.0,
+   7871
+  ]
+ ],
+ "ciren_por_comuna": [
+  [
+   "MELIPILLA",
+   29026.0,
+   28702.0,
+   3584.0
+  ],
+  [
+   "MARÍA PINTO",
+   10007.0,
+   12085.0,
+   686.0
+  ],
+  [
+   "CURACAVÍ",
+   4889.0,
+   11176.0,
+   452.0
+  ],
+  [
+   "EL MONTE",
+   4873.0,
+   3597.0,
+   603.0
+  ],
+  [
+   "TALAGANTE",
+   3145.0,
+   703.0,
+   793.0
+  ],
+  [
+   "MAIPÚ",
+   3041.0,
+   2329.0,
+   382.0
+  ],
+  [
+   "PADRE HURTADO",
+   2475.0,
+   1641.0,
+   508.0
+  ],
+  [
+   "PEÑAFLOR",
+   1439.0,
+   1305.0,
+   489.0
+  ],
+  [
+   "SANTO DOMINGO",
+   1271.0,
+   944.0,
+   185.0
+  ],
+  [
+   "SAN ANTONIO",
+   1021.0,
+   4915.0,
+   272.0
+  ],
+  [
+   "PUDAHUEL",
+   842.0,
+   1327.0,
+   396.0
+  ],
+  [
+   "ISLA DE MAIPO",
+   378.0,
+   1969.0,
+   25.0
+  ],
+  [
+   "SAN PEDRO",
+   281.0,
+   2319.0,
+   38.0
+  ],
+  [
+   "LA PINTANA",
+   280.0,
+   null,
+   29.0
+  ],
+  [
+   "RENCA",
+   53.0,
+   null,
+   19.0
+  ],
+  [
+   "CERRO NAVIA",
+   38.0,
+   null,
+   2.0
+  ],
+  [
+   "HUECHURABA",
+   22.0,
+   1342.0,
+   106.0
+  ],
+  [
+   "LA REINA",
+   null,
+   112.0,
+   36.0
+  ],
+  [
+   "VITACURA",
+   null,
+   437.0,
+   90.0
+  ],
+  [
+   "LO BARNECHEA",
+   null,
+   null,
+   166.0
+  ]
+ ],
+ "sii_vs_ciren": [
+  [
+   "SII riego + secano",
+   "CIREN arable ≥50%",
+   863
+  ],
+  [
+   "SII riego + secano",
+   "CIREN no arable",
+   295
+  ],
+  [
+   "SII riego + secano",
+   "CIREN sin dato",
+   79
+  ],
+  [
+   "SII solo riego",
+   "CIREN arable ≥50%",
+   5060
+  ],
+  [
+   "SII solo riego",
+   "CIREN no arable",
+   1274
+  ],
+  [
+   "SII solo riego",
+   "CIREN sin dato",
+   1485
+  ],
+  [
+   "SII solo secano",
+   "CIREN arable ≥50%",
+   597
+  ],
+  [
+   "SII solo secano",
+   "CIREN no arable",
+   513
+  ],
+  [
+   "SII solo secano",
+   "CIREN sin dato",
+   714
+  ]
+ ],
+ "bocatomas_en_red": [
+  [
+   "Río Maipo",
+   5,
+   [
+    "Del Bajo",
+    "Del Fundo",
+    "El Guindo",
+    "La Era",
+    "Las Casas"
+   ]
+  ],
+  [
+   "Río Mapocho",
+   18,
+   [
+    "Carmen Alto",
+    "Embalse Correa",
+    "Embalse Leyda",
+    "Embalse Loleo",
+    "Embalse Loleo",
+    "Embalse San Juan",
+    "Huidobro",
+    "Lo Chacon",
+    "Lo Chacon",
+    "Lo Errázuriz",
+    "Lo Errázuriz",
+    "Merceditas",
+    "Picano",
+    "Puangue",
+    "Rosario",
+    "San Antonio De Naltahua",
+    "San Jose",
+    "San Jose"
+   ]
+  ],
+  [
+   "Río San Francisco",
+   10,
+   [
+    "Bomba Mariposa",
+    "Bomba Román",
+    "Bomba Román",
+    "Las Perdices",
+    "Madrilano",
+    "Primavera",
+    "Retamo",
+    "San Carlos",
+    "San Carlos",
+    "San Diego"
+   ]
+  ]
+ ],
+ "bocatomas_total_caja": 395,
+ "canales2020_oua": [
+  [
+   "rio maipo 3a seccion",
+   null,
+   null,
+   43,
+   332.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal de mallarauco",
+   "jv rio mapocho ultima seccion",
+   15,
+   167.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal de las mercedes",
+   "jv rio mapocho 3a seccion",
+   20,
+   153.0
+  ],
+  [
+   "rio mapocho",
+   null,
+   "jv rio mapocho ultima seccion",
+   9,
+   36.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal castillo",
+   "jv rio mapocho 3a seccion",
+   8,
+   31.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal san miguel (mapocho)",
+   "jv rio mapocho ultima seccion",
+   4,
+   31.0
+  ],
+  [
+   "rio maipo 3a seccion",
+   "asociacion de canalistas del canal cholqui",
+   null,
+   2,
+   29.0
+  ],
+  [
+   "rio maipo 3a seccion",
+   "asociacion de canalistas del canal carmen alto",
+   null,
+   2,
+   29.0
+  ],
+  [
+   "rio mapocho",
+   "comunidad de aguas del canal alto la esperanza",
+   "jv rio mapocho 3a seccion",
+   1,
+   20.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal bajo de la esperanza",
+   "jv rio mapocho 3a seccion",
+   2,
+   18.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal el paico",
+   "jv rio mapocho ultima seccion",
+   1,
+   17.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal toma el bollo",
+   "jv rio mapocho 1a seccion",
+   4,
+   16.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal romero",
+   "jv rio mapocho 3a seccion",
+   4,
+   15.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal vitacura",
+   "jv rio mapocho 1a seccion",
+   1,
+   9.0
+  ],
+  [
+   "rio maipo 3a seccion",
+   "asociacion de canalistas del canal chocalan",
+   null,
+   1,
+   8.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal conchali unificado",
+   "jv rio mapocho 1a seccion",
+   1,
+   8.0
+  ],
+  [
+   "rio maipo 3a seccion",
+   null,
+   "jv rio maipo 1a seccion",
+   1,
+   7.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion del canal lo aguirre",
+   "jv rio mapocho ultima seccion",
+   2,
+   7.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal las casas de pudahuel",
+   null,
+   1,
+   7.0
+  ],
+  [
+   "rio mapocho",
+   "dh. asociacion de canalistas del canal metropolitano",
+   "jv rio mapocho 1a seccion",
+   1,
+   7.0
+  ],
+  [
+   "rio mapocho",
+   null,
+   "jv rio mapocho 3a seccion",
+   2,
+   6.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal san jose",
+   "jv rio mapocho ultima seccion",
+   1,
+   6.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal unidos",
+   "jv rio mapocho 1a seccion",
+   1,
+   5.0
+  ],
+  [
+   "rio mapocho",
+   "asociacion de canalistas del canal villa los dominicos",
+   "jv rio mapocho 1a seccion",
+   1,
+   4.0
+  ],
+  [
+   "rio mapocho",
+   "comunidad de aguas del tronco comun canal chiñihue chacon y del canal chacon",
+   "jv rio mapocho ultima seccion",
+   1,
+   4.0
+  ]
+ ]
+}

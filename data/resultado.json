@@ -1,0 +1,2123 @@
+{
+ "junta_utm": [
+  312567.38222997007,
+  6267718.351417858
+ ],
+ "rios": [
+  [
+   "mapocho",
+   19,
+   121.3
+  ],
+  [
+   "maipo_abajo",
+   30,
+   107.9
+  ]
+ ],
+ "canales_afectados": [
+  [
+   "DOH-CNR",
+   1,
+   198,
+   1131.0
+  ],
+  [
+   "Overture (OSM)",
+   1,
+   42,
+   23.0
+  ],
+  [
+   "Overture (OSM)",
+   2,
+   55,
+   61.0
+  ],
+  [
+   "Overture (OSM)",
+   3,
+   51,
+   22.0
+  ]
+ ],
+ "canales_nombres": [
+  [
+   "LAS MERCEDES",
+   1,
+   77.3,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D MALLARAUCO SUR",
+   1,
+   35.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SAN JOSE ALTO",
+   1,
+   32.6,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "CULIPRAN",
+   1,
+   27.5,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D HIGUERILLAS",
+   1,
+   27.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "PICANO",
+   1,
+   25.5,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "ESPERANZA ALTO",
+   1,
+   24.3,
+   "RIO MAPOCHO"
+  ],
+  [
+   "LAS MERCEDES",
+   1,
+   23.8,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D MALLARAUCO NORTE",
+   1,
+   22.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "PUANGUE",
+   1,
+   22.0,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D MANZANO",
+   1,
+   20.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "CASTILLO",
+   1,
+   19.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D MALLARAUCO NORTE",
+   1,
+   18.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "CARMEN ALTO",
+   1,
+   16.8,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "MOLINO",
+   1,
+   16.2,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "CHOLQUI",
+   1,
+   16.1,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "MALLARAUCO",
+   1,
+   15.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "HUECHUN",
+   1,
+   15.5,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "ESPERANZA BAJO",
+   1,
+   13.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D OSTALAZINO",
+   1,
+   12.8,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "ROMERO",
+   1,
+   12.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D LAS ROSAS",
+   1,
+   12.4,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D ITALIANO",
+   1,
+   12.3,
+   "RIO MAPOCHO"
+  ],
+  [
+   "CARMEN ALTO",
+   1,
+   12.0,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "SAN MIGUEL",
+   1,
+   11.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "CHOLQUI",
+   1,
+   11.3,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D TRONCO HUELEMU",
+   1,
+   10.3,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "EL PAICO",
+   1,
+   10.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "CULIPRAN",
+   1,
+   10.0,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "EL PAICO",
+   1,
+   9.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "CHOCALAN",
+   1,
+   9.6,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "TUC VITACURA",
+   1,
+   9.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD PARCELEROS LUMBRERAS DE PUANGUE",
+   1,
+   9.1,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "SD HUELEMU BAJO",
+   1,
+   9.1,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "HUECHUN",
+   1,
+   9.0,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D SAN JOSE",
+   1,
+   8.8,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "PUANGUE",
+   1,
+   8.7,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "SD EL ALMENDRAL",
+   1,
+   8.6,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "CHIÑIHUE",
+   1,
+   8.6,
+   "RIO MAPOCHO"
+  ],
+  [
+   "METROPOLITANO",
+   1,
+   8.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D SAN JOAQUIN",
+   1,
+   8.4,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SAN JOSE ALTO",
+   1,
+   8.2,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "CONCHALI UNIFICADO",
+   1,
+   8.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "PABELLON",
+   1,
+   7.7,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D EL MONTE",
+   1,
+   7.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D LOS QUILOS",
+   1,
+   7.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "LO AGUIRRE",
+   1,
+   7.3,
+   "RIO MAPOCHO"
+  ],
+  [
+   "LAS CASAS DE PUDAHUEL",
+   1,
+   7.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D CARAMPANGUE",
+   1,
+   6.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D LOS AROMOS",
+   1,
+   6.6,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD LAS PARCELAS",
+   1,
+   6.6,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "CODIGUA",
+   1,
+   6.6,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "UNIDOS",
+   1,
+   6.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D REFORMA NORTE",
+   1,
+   6.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD EL DURAZNO",
+   1,
+   5.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL PARRON",
+   1,
+   5.8,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D CANAL CHICO 1 O HUAIRAO",
+   1,
+   5.7,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "SAN JOSE DOS",
+   1,
+   5.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "EL BOLLO",
+   1,
+   5.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D SAN MANUEL",
+   1,
+   5.5,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D EUCALIPTUS",
+   1,
+   5.3,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D LOS QUILLAYES",
+   1,
+   5.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD EL PIMIENTO",
+   1,
+   5.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "EL BOLLO",
+   1,
+   5.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "TUC TAB MOL CLAV CODIGUA",
+   1,
+   5.0,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "CODIGUANO O ASILO DEL MEDIO",
+   1,
+   5.0,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "SD EUCALIPTUS",
+   1,
+   4.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "EL CLAVO",
+   1,
+   4.9,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "CHACON",
+   1,
+   4.8,
+   "RIO MAPOCHO"
+  ],
+  [
+   "ISLA DE CHOCALAN",
+   1,
+   4.8,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D UNION CHILENA",
+   1,
+   4.8,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D MALLARAUCO SUR",
+   1,
+   4.8,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D REFORMA CENTRO",
+   1,
+   4.8,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D LA CANTERA",
+   1,
+   4.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D SAN JOSE BAJO",
+   1,
+   4.5,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D REFORMA SUR",
+   1,
+   4.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D PUENTES COLORADOS",
+   1,
+   4.5,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D UNDURRAGA",
+   1,
+   4.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "STA CRUZ",
+   1,
+   4.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL TRANQUE HUECHUN",
+   1,
+   4.5,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D SAN PEDRO",
+   1,
+   4.4,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D LOS DOMINICOS",
+   1,
+   4.4,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SAN MIGUEL",
+   1,
+   4.3,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D VIÑA VIEJA",
+   1,
+   4.3,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D EL ROSARIO",
+   1,
+   4.3,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D PELVIN",
+   1,
+   4.3,
+   "RIO MAPOCHO"
+  ],
+  [
+   "TABLONES",
+   1,
+   4.2,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D CHICO DEL TRANQUE",
+   1,
+   4.2,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "CORRAL QUEMADO",
+   1,
+   4.2,
+   "RIO SAN FRANCISCO"
+  ],
+  [
+   "LAS MERCEDES",
+   1,
+   4.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D SAN JUAN",
+   1,
+   3.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL TRANQUE",
+   1,
+   3.8,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "SD LA NOVENA",
+   1,
+   3.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD EL PUEBLO",
+   1,
+   3.6,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL PARRON",
+   1,
+   3.6,
+   "RIO MAPOCHO"
+  ],
+  [
+   "EL BOLLO",
+   1,
+   3.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D STA ADRIANA",
+   1,
+   3.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D STA FILOMENA",
+   1,
+   3.5,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "SD EL BOSQUE",
+   1,
+   3.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D SOCIEDAD AGRICOLA",
+   1,
+   3.4,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D HUECHUN ALTO",
+   1,
+   3.3,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D SAN RAFAEL TABLONES",
+   1,
+   3.2,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D ADASME",
+   1,
+   3.2,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D UNION MIRAFLORES",
+   1,
+   3.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "LA PALOMERA",
+   1,
+   3.2,
+   "RIO SAN FRANCISCO"
+  ],
+  [
+   "D EL LUCHADOR",
+   1,
+   3.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "BOMBILLA",
+   1,
+   3.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D VIÑA VIEJA",
+   1,
+   3.0,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D EL REDIL",
+   1,
+   3.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "LAS MANRESAS",
+   1,
+   2.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D LA REINA",
+   1,
+   2.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D MIRAFLORES",
+   1,
+   2.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D LOS YUYOS",
+   1,
+   2.8,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "SD PROYECTO",
+   1,
+   2.7,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D LUMBRERAS DE PUANGUE",
+   1,
+   2.7,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D HARAS MARIA PINTO",
+   1,
+   2.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD CERDA",
+   1,
+   2.6,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D EL PARRON",
+   1,
+   2.6,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL BAJO",
+   1,
+   2.5,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D LA ALIANZA",
+   1,
+   2.4,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "PROPIO",
+   1,
+   2.4,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D ALICIA",
+   1,
+   2.4,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D POBLACION RODRIGUEZ",
+   1,
+   2.3,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D SAN MANUEL",
+   1,
+   2.2,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D SITIOS EL TRIUNFADOR",
+   1,
+   2.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL BAJO HUECHUN",
+   1,
+   2.2,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D STA AMELIA",
+   1,
+   2.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD LA FONTECILLA",
+   1,
+   2.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL QUILLAY",
+   1,
+   2.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD ONOFRE JARPA",
+   1,
+   2.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL CUADRO DE SORRENTO",
+   1,
+   2.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D PATAGUILLA",
+   1,
+   1.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D PATAGUILLA",
+   1,
+   1.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD CARMENCITA",
+   1,
+   1.8,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D EL MOLINO LAGUNA",
+   1,
+   1.8,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D LA FORESTA",
+   1,
+   1.8,
+   "RIO MAPOCHO"
+  ],
+  [
+   "TUC CHIÑIHUE Y CHACON",
+   1,
+   1.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "PELVIN BAJO",
+   1,
+   1.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "CONCHALI UNIFICADO",
+   1,
+   1.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "EL BOLLO",
+   1,
+   1.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "MALLARAUCO",
+   1,
+   1.6,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D ESCUDO CHILENO",
+   1,
+   1.6,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD SITIOS HNOS CARRERAS",
+   1,
+   1.6,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D LAS CONDES SAN FRANCISCO",
+   1,
+   1.6,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D PARCELACION PABELLON",
+   1,
+   1.5,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "LAS MANRESAS",
+   1,
+   1.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD ALMENDRAL",
+   1,
+   1.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D RESERVA CASONA",
+   1,
+   1.4,
+   "RIO MAPOCHO"
+  ],
+  [
+   "Canal El Bollo",
+   1,
+   1.4,
+   null
+  ],
+  [
+   "SD EL TRANQUE",
+   1,
+   1.4,
+   "RIO MAPOCHO"
+  ],
+  [
+   "CAÑAVERAL",
+   1,
+   1.3,
+   "RIO MAPOCHO"
+  ],
+  [
+   "LA COLONIA",
+   1,
+   1.3,
+   "RIO SAN FRANCISCO"
+  ],
+  [
+   "D EL PARRON",
+   1,
+   1.3,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D LAS CONDES 11 DE SEPTIEMBRE",
+   1,
+   1.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "LA FABRICA",
+   1,
+   1.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL MOLINO LAGUNA",
+   1,
+   1.2,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D STA ELENA",
+   1,
+   1.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD CARMENCITA",
+   1,
+   1.1,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "LA FABRICA",
+   1,
+   1.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "DE LOS SUAREZ",
+   1,
+   1.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL PARRON",
+   1,
+   1.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "Canal La Dehesa",
+   1,
+   1.1,
+   null
+  ],
+  [
+   "D MALLOQUITO",
+   1,
+   0.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD EL TRANQUE",
+   1,
+   0.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "SD EL TRANQUE",
+   1,
+   0.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D LOS QUILLAYES",
+   1,
+   0.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "LO CURRO",
+   1,
+   0.9,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D SOCIEDAD AGRICOLA",
+   1,
+   0.8,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D SAN MANUEL",
+   1,
+   0.8,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D LAS CONDES 11 DE SEPTIEMBRE",
+   1,
+   0.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "STA MARIANA",
+   1,
+   0.7,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D ESPERANZA LOLEO",
+   1,
+   0.6,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL ROSARIO",
+   1,
+   0.6,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D HUECHUN ALTO",
+   1,
+   0.5,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D RESERVA CASONA",
+   1,
+   0.5,
+   "RIO MAPOCHO"
+  ],
+  [
+   "TUC CHOCALAN PABELLON",
+   1,
+   0.5,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "Canal Metropolitano",
+   1,
+   0.4,
+   null
+  ],
+  [
+   "Canal La Dehesa",
+   1,
+   0.4,
+   null
+  ],
+  [
+   "Canal El Carmen",
+   1,
+   0.4,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   1,
+   0.4,
+   null
+  ],
+  [
+   "CHIÑIHUE",
+   1,
+   0.4,
+   "RIO MAPOCHO"
+  ],
+  [
+   "LA HERMITA",
+   1,
+   0.3,
+   "RIO SAN FRANCISCO"
+  ],
+  [
+   "ASOC MALLARAUCO",
+   1,
+   0.3,
+   "RIO MAPOCHO"
+  ],
+  [
+   "CHACON",
+   1,
+   0.3,
+   "RIO MAPOCHO"
+  ],
+  [
+   "LILEN",
+   1,
+   0.3,
+   "RIO SAN FRANCISCO"
+  ],
+  [
+   "LAS MERCEDES",
+   1,
+   0.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "Canal Metropolitano",
+   1,
+   0.2,
+   null
+  ],
+  [
+   "TUC CASTILLO Y STA CRUZ",
+   1,
+   0.2,
+   "RIO MAPOCHO"
+  ],
+  [
+   "Canal Metropolitano",
+   1,
+   0.2,
+   null
+  ],
+  [
+   "COLLADOS",
+   1,
+   0.2,
+   "RIO SAN FRANCISCO"
+  ],
+  [
+   "EL PAICO",
+   1,
+   0.1,
+   "RIO MAPOCHO"
+  ],
+  [
+   "Canal San Carlos",
+   1,
+   0.1,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   1,
+   0.1,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   1,
+   0.1,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   1,
+   0.1,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   1,
+   0.1,
+   null
+  ],
+  [
+   "SAN JOSE ALTO",
+   1,
+   0.0,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "D HUECHUN ALTO",
+   1,
+   0.0,
+   "RIO MAIPO 3ª SECCION"
+  ],
+  [
+   "EL BOLLO",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "EL BOLLO",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL PARRON",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D EL PARRON",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "Canal Metropolitano",
+   1,
+   0.0,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   1,
+   0.0,
+   null
+  ],
+  [
+   "EL PAICO",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "Canal San Carlos",
+   1,
+   0.0,
+   null
+  ],
+  [
+   "EL PAICO",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "Canal San Carlos",
+   1,
+   0.0,
+   null
+  ],
+  [
+   "D PATAGUILLA",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "Canal San Carlos",
+   1,
+   0.0,
+   null
+  ],
+  [
+   "D PATAGUILLA",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D SOCIEDAD AGRICOLA",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D RESERVA CASONA",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "D RESERVA CASONA",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "Canal Metropolitano",
+   1,
+   0.0,
+   null
+  ],
+  [
+   "D LOS QUILLAYES",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "Canal Metropolitano",
+   1,
+   0.0,
+   null
+  ],
+  [
+   "D LOS QUILLAYES",
+   1,
+   0.0,
+   "RIO MAPOCHO"
+  ],
+  [
+   "Canal El Bollo",
+   1,
+   0.0,
+   null
+  ],
+  [
+   "Canal Mallarauco",
+   2,
+   11.5,
+   null
+  ],
+  [
+   "Boca Toma Canal Las Ritas",
+   2,
+   9.5,
+   null
+  ],
+  [
+   "Canal Esperanza Alto",
+   2,
+   3.3,
+   null
+  ],
+  [
+   "Canal Castillo",
+   2,
+   2.0,
+   null
+  ],
+  [
+   "Canal Las Mercedes",
+   2,
+   1.3,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   2,
+   0.9,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   2,
+   0.8,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   2,
+   0.5,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   2,
+   0.5,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   2,
+   0.4,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   2,
+   0.4,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   2,
+   0.4,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   2,
+   0.4,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   2,
+   0.3,
+   null
+  ],
+  [
+   "Canal El Carmen",
+   2,
+   0.3,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   2,
+   0.3,
+   null
+  ],
+  [
+   "Canal Esperanza Alto",
+   2,
+   0.2,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   2,
+   0.2,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   2,
+   0.2,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   2,
+   0.2,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   2,
+   0.1,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   2,
+   0.1,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   2,
+   0.1,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   2,
+   0.1,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   2,
+   0.0,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   2,
+   0.0,
+   null
+  ],
+  [
+   "Canal Las Mercedes",
+   3,
+   1.5,
+   null
+  ],
+  [
+   "Canal Esperanza Alto",
+   3,
+   1.4,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   3,
+   1.4,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   3,
+   1.0,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   3,
+   0.9,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   3,
+   0.5,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.4,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.4,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   3,
+   0.4,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.3,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.2,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   3,
+   0.2,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.1,
+   null
+  ],
+  [
+   "Canal El Bollo",
+   3,
+   0.1,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.1,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.1,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.0,
+   null
+  ],
+  [
+   "Canal El Carmen",
+   3,
+   0.0,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.0,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.0,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.0,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.0,
+   null
+  ],
+  [
+   "Canal Metropolitano",
+   3,
+   0.0,
+   null
+  ]
+ ],
+ "canales_fuente": [
+  [
+   "RIO MAPOCHO",
+   129,
+   683.0
+  ],
+  [
+   "RIO MAIPO 3ª SECCION",
+   63,
+   439.0
+  ],
+  [
+   null,
+   148,
+   106.0
+  ],
+  [
+   "RIO SAN FRANCISCO",
+   6,
+   9.0
+  ]
+ ],
+ "total": [
+  50268,
+  1205917.0,
+  6453732.0,
+  10964,
+  185222.0,
+  1676648.0
+ ],
+ "por_comuna": [
+  [
+   "MELIPILLA",
+   14601,
+   7976,
+   110724.0,
+   831582.0,
+   5465,
+   61312.0,
+   664190.0,
+   48538.0,
+   2319.0
+  ],
+  [
+   "LO BARNECHEA",
+   15161,
+   574,
+   80881.0,
+   98055.0,
+   37,
+   34055.0,
+   28789.0,
+   30455.0,
+   24912.0
+  ],
+  [
+   "MARÍA PINTO",
+   14602,
+   1657,
+   34929.0,
+   238708.0,
+   1013,
+   22778.0,
+   168945.0,
+   16704.0,
+   null
+  ],
+  [
+   "CURACAVÍ",
+   14603,
+   2898,
+   52450.0,
+   222223.0,
+   1280,
+   16518.0,
+   136035.0,
+   13047.0,
+   null
+  ],
+  [
+   "EL MONTE",
+   14503,
+   933,
+   9223.0,
+   172452.0,
+   916,
+   9074.0,
+   170444.0,
+   7858.0,
+   185.0
+  ],
+  [
+   "SAN ANTONIO",
+   5401,
+   1395,
+   32439.0,
+   150972.0,
+   263,
+   6209.0,
+   20359.0,
+   3268.0,
+   6209.0
+  ],
+  [
+   "MAIPÚ",
+   14109,
+   310,
+   7653.0,
+   149560.0,
+   126,
+   5752.0,
+   106876.0,
+   4993.0,
+   1292.0
+  ],
+  [
+   "TALAGANTE",
+   14501,
+   1132,
+   7597.0,
+   226865.0,
+   742,
+   4642.0,
+   160921.0,
+   2815.0,
+   251.0
+  ],
+  [
+   "PADRE HURTADO",
+   14505,
+   436,
+   4888.0,
+   91003.0,
+   373,
+   4624.0,
+   79597.0,
+   3700.0,
+   534.0
+  ],
+  [
+   "LAS CONDES",
+   15108,
+   15,
+   5529.0,
+   2546.0,
+   10,
+   4326.0,
+   2018.0,
+   4145.0,
+   null
+  ],
+  [
+   "PEÑAFLOR",
+   14504,
+   411,
+   4065.0,
+   85810.0,
+   312,
+   3233.0,
+   59029.0,
+   2657.0,
+   756.0
+  ],
+  [
+   "SAN PEDRO",
+   14604,
+   2423,
+   69301.0,
+   243604.0,
+   57,
+   2638.0,
+   6900.0,
+   1969.0,
+   2638.0
+  ],
+  [
+   "PUDAHUEL",
+   14111,
+   444,
+   11881.0,
+   138586.0,
+   47,
+   2565.0,
+   27319.0,
+   1009.0,
+   811.0
+  ],
+  [
+   "SANTO DOMINGO",
+   5402,
+   4206,
+   39110.0,
+   133184.0,
+   229,
+   2400.0,
+   16407.0,
+   2032.0,
+   2370.0
+  ],
+  [
+   "ISLA DE MAIPO",
+   14502,
+   945,
+   14794.0,
+   212294.0,
+   27,
+   2372.0,
+   7431.0,
+   1135.0,
+   1018.0
+  ],
+  [
+   "HUECHURABA",
+   14158,
+   52,
+   2567.0,
+   15251.0,
+   12,
+   1470.0,
+   5955.0,
+   1429.0,
+   16.0
+  ],
+  [
+   "VITACURA",
+   15160,
+   8,
+   527.0,
+   734.0,
+   8,
+   527.0,
+   734.0,
+   527.0,
+   null
+  ],
+  [
+   "LA PINTANA",
+   16154,
+   125,
+   1008.0,
+   34354.0,
+   11,
+   309.0,
+   10062.0,
+   8.0,
+   null
+  ],
+  [
+   "PEÑALOLÉN",
+   15152,
+   38,
+   2054.0,
+   16223.0,
+   1,
+   158.0,
+   729.0,
+   null,
+   null
+  ],
+  [
+   "LA REINA",
+   15132,
+   53,
+   183.0,
+   1008.0,
+   21,
+   149.0,
+   977.0,
+   130.0,
+   null
+  ],
+  [
+   "RENCA",
+   14113,
+   50,
+   265.0,
+   4849.0,
+   12,
+   71.0,
+   2404.0,
+   20.0,
+   17.0
+  ],
+  [
+   "CERRO NAVIA",
+   14156,
+   3,
+   41.0,
+   665.0,
+   1,
+   41.0,
+   500.0,
+   41.0,
+   41.0
+  ],
+  [
+   "PUENTE ALTO",
+   16301,
+   92,
+   2409.0,
+   36565.0,
+   1,
+   0.0,
+   28.0,
+   null,
+   null
+  ]
+ ],
+ "por_banda": [
+  [
+   "100-250 m",
+   "canal",
+   1740,
+   10290.0,
+   168017.0
+  ],
+  [
+   "100-250 m",
+   "rio",
+   123,
+   2859.0,
+   21294.0
+  ],
+  [
+   "250-500 m",
+   "canal",
+   2112,
+   11965.0,
+   219680.0
+  ],
+  [
+   "250-500 m",
+   "rio",
+   228,
+   5710.0,
+   39408.0
+  ],
+  [
+   "500-1000 m",
+   "canal",
+   2023,
+   16612.0,
+   212185.0
+  ],
+  [
+   "500-1000 m",
+   "rio",
+   410,
+   4456.0,
+   40453.0
+  ],
+  [
+   "≤100 m",
+   "canal",
+   4145,
+   102987.0,
+   901385.0
+  ],
+  [
+   "≤100 m",
+   "rio",
+   183,
+   30344.0,
+   74225.0
+  ]
+ ],
+ "canales_top": [
+  [
+   "LAS MERCEDES",
+   829,
+   22545.0
+  ],
+  [
+   "CORRAL QUEMADO",
+   2,
+   8832.0
+  ],
+  [
+   "CARMEN ALTO",
+   108,
+   5028.0
+  ],
+  [
+   "D MALLARAUCO NORTE",
+   60,
+   4893.0
+  ],
+  [
+   "SAN JOSE ALTO",
+   357,
+   4711.0
+  ],
+  [
+   "CULIPRAN",
+   705,
+   3984.0
+  ],
+  [
+   "D MANZANO",
+   188,
+   3847.0
+  ],
+  [
+   "CHOLQUI",
+   244,
+   3667.0
+  ],
+  [
+   "HUECHUN",
+   140,
+   3526.0
+  ],
+  [
+   "Río Mapocho",
+   22,
+   3336.0
+  ],
+  [
+   "PUANGUE",
+   303,
+   3131.0
+  ],
+  [
+   "SD EL ALMENDRAL",
+   122,
+   2924.0
+  ],
+  [
+   "SD ONOFRE JARPA",
+   2,
+   2910.0
+  ],
+  [
+   "D MALLARAUCO SUR",
+   43,
+   2622.0
+  ],
+  [
+   "D EL PARRON",
+   231,
+   2540.0
+  ],
+  [
+   "SD EL DURAZNO",
+   22,
+   2252.0
+  ],
+  [
+   "EL PAICO",
+   131,
+   2234.0
+  ],
+  [
+   "SD PARCELEROS LUMBRERAS DE PUANGUE",
+   131,
+   2123.0
+  ],
+  [
+   "ESPERANZA ALTO",
+   86,
+   1928.0
+  ],
+  [
+   "D LOS QUILOS",
+   46,
+   1839.0
+  ]
+ ],
+ "seg": 52
+}
