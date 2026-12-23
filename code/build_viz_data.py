@@ -53,7 +53,7 @@ T["valle"]=c.execute("select categoria, count(*) n, round(sum(area_ha)) ha, roun
 T["precordillera"]=c.execute("select categoria, count(*) n, round(sum(area_ha)) ha from out where precordillera group by 1").fetchall()
 T["comunas"]=c.execute("select o.nombre_comuna, count(*) n, round(sum(o.area_ha)) ha, round(sum(o.ha_riego)) ha_riego, round(sum(o.ha_sec_arable)) ha_sec_arable, bool_or(o.precordillera) pre, round(avg(ST_X(ST_Centroid(e.g))),4) lon, round(avg(ST_Y(ST_Centroid(e.g))),4) lat from e join out o using(comuna,rol) group by 1 order by 4 desc nulls last").fetchall()
 if uso: T["uso"]=c.execute("select uso_clase, count(*), round(sum(area_ha)) from out where not precordillera group by 1 order by 2 desc").fetchall()
-T["red"]=dict(c.execute(f"select clase, round(sum(ST_Length_Spheroid(geometry))/1000) km from read_parquet('{C}/red_afectada.parquet') group by 1").fetchall())
+T["red"]=dict(c.execute(f"select clase, round(sum(ST_Length(ST_Transform(geometry,'EPSG:4326','EPSG:32719',true)))/1000) km from read_parquet('{C}/red_afectada.parquet') group by 1").fetchall())  # en UTM 19S, como la consulta (ST_Length_Spheroid subestimaba 12 %)
 try: T["bocatomas"]=c.execute(f"select count(*) from ST_Read('{O}/bocatomas.geojson')").fetchone()[0]
 except Exception: T["bocatomas"]=None
 try:
