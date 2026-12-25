@@ -1,6 +1,7 @@
 # El suelo agrícola que riega el Mapocho, predio por predio
 
-Visualización 3D, datos y método del experimento publicado en **https://exp.catastral.cl/derrame**:
+Visualización 3D, datos y método del experimento publicado en **https://exp.catastral.cl/derrame**
+(proyecto del [espacio abierto de catastral.cl](https://github.com/catastral-cl/espacio-abierto)):
 cuánto suelo agrícola de la Región Metropolitana y de San Antonio queda junto a los ríos y canales que llevan
 el agua del derrame de Los Bronces (Anglo American, desde el 25 de noviembre de 2026), y cuánto de ese suelo
 está hoy bajo riego (impacto directo) o podría cultivarse (impacto potencial).
