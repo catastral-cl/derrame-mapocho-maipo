@@ -2,9 +2,10 @@
 """Genera los datos públicos de la visualización: predios expuestos (simplificados) con clase de suelo SII,
 uso de la tierra CIREN si existe, red de cauces afectada y bocatomas. Salida: GeoJSON en la consulta (carpeta viz_data/)."""
 import duckdb, json, os
-C="$CONSULTA_DIR"; O=f"{C}/viz_data"; os.makedirs(O,exist_ok=True)
+D=os.environ.get("DATOS_DIR", "data")  # carpeta con las bases (catastro, hidrografía, predios, DGA, IDE MINAGRI)
+C=os.environ.get("CONSULTA_DIR", "."); O=f"{C}/viz_data"; os.makedirs(O,exist_ok=True)
 c=duckdb.connect(); c.execute("install spatial; load spatial")
-k=duckdb.connect("$DATOS_DIR/catastro.duckdb",read_only=True)
+k=duckdb.connect(f"{D}/catastro.duckdb",read_only=True)
 sii=k.execute("""select comuna, lpad(manzana::varchar,5,'0')||'-'||lpad(predio::varchar,5,'0') rol,
   round(sum(case when cod_suelo in ('1R','2R','3R','4R') then sup_suelo/100.0 end),2) ha_riego,
   round(sum(case when cod_suelo in ('1','2','3','4') then sup_suelo/100.0 end),2) ha_sec_arable,
@@ -16,7 +17,7 @@ c.execute(f"""create table e as select comuna, rol, nombre_comuna, destino, roun
 # uso de la tierra CIREN (si está cargado): uso dominante por predio
 uso=None
 try:
-    c.execute("attach '$DATOS_DIR/ideminagri/ideminagri.duckdb' as m (read_only)")
+    c.execute("attach f'{D}/ideminagri/ideminagri.duckdb' as m (read_only)")
     n=c.execute("select (select count(*) from m.uso_tierra_rm)+(select count(*) from m.uso_tierra_v)").fetchone()[0]
     if n>1000:
         c.create_function('fixenc', lambda x: (x.encode('latin-1').decode('utf-8') if x and 'Ã' in x else x) if x else x, ['VARCHAR'], 'VARCHAR', null_handling='special')
@@ -57,7 +58,7 @@ T["red"]=dict(c.execute(f"select clase, round(sum(ST_Length(ST_Transform(geometr
 try: T["bocatomas"]=c.execute(f"select count(*) from ST_Read('{O}/bocatomas.geojson')").fetchone()[0]
 except Exception: T["bocatomas"]=None
 try:
-    c.execute("attach '$DATOS_DIR/dga_derechos/dga_derechos.duckdb' as g (read_only)")
+    c.execute("attach f'{D}/dga_derechos/dga_derechos.duckdb' as g (read_only)")
     T["dga"]=dict(zip(["n","ls","riego_n","riego_ls","potable_n","potable_ls","comunas"], c.execute("""select count(*), round(sum(caudal_ls)), count(*) filter (where uso='Riego'), round(sum(caudal_ls) filter (where uso='Riego')),
       count(*) filter (where uso like 'Bebida%'), round(sum(caudal_ls) filter (where uso like 'Bebida%')), count(distinct comuna) from g.derechos where afectado_por_fuente""").fetchone()))
 except Exception as ex: print("dga:", str(ex)[:80])

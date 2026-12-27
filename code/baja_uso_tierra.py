@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 import json, os, sys, time, urllib.request, urllib.parse, duckdb
-B="https://esri.ciren.cl/server/rest/services"; BB="-71.75,-34.05,-70.35,-33.15"; OUT="$DATOS_DIR/ideminagri"
+D=os.environ.get("DATOS_DIR", "data")  # carpeta con las bases (catastro, hidrografía, predios, DGA, IDE MINAGRI)
+B="https://esri.ciren.cl/server/rest/services"; BB="-71.75,-34.05,-70.35,-33.15"; OUT=f"{D}/ideminagri"
 CAPAS={"uso_tierra_rm":"IDEMINAGRI/USO_DE_LA_TIERRA_CIREN_2/MapServer/3","uso_tierra_v":"IDEMINAGRI/USO_DE_LA_TIERRA_CIREN_2/MapServer/2"}
 def get(url):
     for i in range(5):

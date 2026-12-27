@@ -7,10 +7,12 @@ del Maipo son aguas arriba (limpios). Canales OSM sin atributo: solo si nacen (p
 Predios: destino A/B (agrícola) con polígono, por banda de distancia a la red afectada. Área = polígono (UTM 19S);
 `dc_sup_terreno` es nulo en agrícolas.
 """
+import os
+D=os.environ.get("DATOS_DIR", "data")  # carpeta con las bases (catastro, hidrografía, predios, DGA, IDE MINAGRI)
 import duckdb, json, sys, time
 t0=time.time()
 OUT=sys.argv[1] if len(sys.argv)>1 else "."
-H="$DATOS_DIR/hidrografia.duckdb"; P="$DATOS_DIR/predios_2026s2/chile_predios_2026s2_completa.parquet"
+H=f"{D}/hidrografia.duckdb"; P=f"{D}/predios_2026s2/chile_predios_2026s2_completa.parquet"
 c=duckdb.connect(); c.execute("install spatial; load spatial"); c.execute(f"attach '{H}' as h (read_only)")
 c.execute("set threads=8")
 BBOX="ST_MakeEnvelope(-71.75,-34.05,-70.35,-33.15)"

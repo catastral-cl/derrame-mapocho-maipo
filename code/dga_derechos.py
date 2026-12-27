@@ -2,9 +2,11 @@
 """Aterriza las planillas DGA «Derechos de aprovechamiento registrados» (RM y Valparaíso, corte 12-11-2026) como tabla con punto de
 captación, y las cruza con la red afectada por el derrame de Los Bronces y con los predios agrícolas expuestos. Corre en la VPS de datos.
 Salida: $DATOS_DIR/dga_derechos/dga_derechos.duckdb (tabla derechos) + parquet; resumen en la carpeta de la consulta."""
+import os
+D=os.environ.get("DATOS_DIR", "data")  # carpeta con las bases (catastro, hidrografía, predios, DGA, IDE MINAGRI)
 import pandas as pd, numpy as np, duckdb, json, re, sys, time
 from pyproj import Transformer
-t0=time.time(); RAW="$DATOS_DIR/dga_derechos/raw"; OUTDB="$DATOS_DIR/dga_derechos"; OUT=sys.argv[1] if len(sys.argv)>1 else "."
+t0=time.time(); RAW=f"{D}/dga_derechos/raw"; OUTDB=f"{D}/dga_derechos"; OUT=sys.argv[1] if len(sys.argv)>1 else "."
 frames=[]
 for reg,f in (("RM","Derechos_Concedidos_XIII_Region.xls"),("V","Derechos_Concedidos_V_Region.xls")):
     d=pd.read_excel(f"{RAW}/{f}", header=6, dtype=str); d.columns=[re.sub(r"\s+"," ",str(c)).strip() for c in d.columns]
@@ -51,7 +53,7 @@ con=duckdb.connect(f"{OUTDB}/dga_derechos.duckdb"); con.execute("install spatial
 con.execute("create or replace table derechos as select * from df")
 con.execute(f"copy derechos to '{OUTDB}/dga_derechos_rm_v.parquet'")
 # cruce geométrico con la red afectada y con los predios expuestos
-C="$CONSULTA_DIR"
+C=os.environ.get("CONSULTA_DIR", ".")
 con.execute(f"""create or replace table red as select clase, nombre, ST_Transform(geometry,'EPSG:4326','EPSG:32719',true) g from read_parquet('{C}/red_afectada.parquet')""")
 con.execute("""create or replace table cap as select expediente, n, archivo_region, ST_Point(x19,y19) p from derechos where x19 is not null""")
 con.execute("""create or replace table cap_red as select c.expediente, c.n, c.archivo_region, min(ST_Distance(c.p,r.g)) d_red, arg_min(r.clase, ST_Distance(c.p,r.g)) red_clase, arg_min(r.nombre, ST_Distance(c.p,r.g)) red_nombre

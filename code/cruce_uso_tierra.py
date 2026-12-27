@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """Uso actual de la tierra (CIREN RM 2021 / V 2020) sobre los predios expuestos: cultivo hoy (directo) vs sin cultivo (potencial)."""
+import os
+D=os.environ.get("DATOS_DIR", "data")  # carpeta con las bases (catastro, hidrografía, predios, DGA, IDE MINAGRI)
 import duckdb, json
-C="$CONSULTA_DIR"
-c=duckdb.connect(); c.execute("install spatial; load spatial"); c.execute("attach '$DATOS_DIR/ideminagri/ideminagri.duckdb' as m (read_only)")
+C=os.environ.get("CONSULTA_DIR", ".")
+c=duckdb.connect(); c.execute("install spatial; load spatial"); c.execute("attach f'{D}/ideminagri/ideminagri.duckdb' as m (read_only)")
 print("campos rm:", [r[0] for r in c.execute("describe m.uso_tierra_rm").fetchall()])
 print("clase rm:", c.execute("select clase, count(*) from m.uso_tierra_rm group by 1 order by 2 desc").fetchall())
 print("usoactual rm top:", c.execute("select usoactual, count(*) from m.uso_tierra_rm group by 1 order by 2 desc limit 25").fetchall())

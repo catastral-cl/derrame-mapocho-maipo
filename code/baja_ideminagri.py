@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Baja capas de IDE MINAGRI (ArcGIS REST de esri.ciren.cl) recortadas a la caja Lo Barnechea–San Antonio, por páginas, a GeoJSON + duckdb."""
 import json, os, sys, time, urllib.request, urllib.parse, duckdb
+D=os.environ.get("DATOS_DIR", "data")  # carpeta con las bases (catastro, hidrografía, predios, DGA, IDE MINAGRI)
 B="https://esri.ciren.cl/server/rest/services"; BB="-71.75,-34.05,-70.35,-33.15"
-OUT="$DATOS_DIR/ideminagri"; os.makedirs(f"{OUT}/raw",exist_ok=True)
+OUT=f"{D}/ideminagri"; os.makedirs(f"{OUT}/raw",exist_ok=True)
 CAPAS={"suelos_rm":"IDEMINAGRI/SUELOS_AGROLOGICOS/MapServer/3","suelos_v":"IDEMINAGRI/SUELOS_AGROLOGICOS/MapServer/2",
  "uso_tierra_rm":"IDEMINAGRI/USO_DE_LA_TIERRA_CIREN/MapServer/3","uso_tierra_v":"IDEMINAGRI/USO_DE_LA_TIERRA_CIREN/MapServer/2",
  "bocatomas":"IDEMINAGRI/INFRAESTRUCTURA_RIEGO/FeatureServer/0","canales_2020":"IDEMINAGRI/INFRAESTRUCTURA_RIEGO/FeatureServer/1"}

@@ -1,6 +1,8 @@
+import os
+D=os.environ.get("DATOS_DIR", "data")  # carpeta con las bases (catastro, hidrografía, predios, DGA, IDE MINAGRI)
 import duckdb, json
-k=duckdb.connect("$DATOS_DIR/catastro.duckdb",read_only=True); k.execute("load spatial")
-C="$CONSULTA_DIR"
+k=duckdb.connect(f"{D}/catastro.duckdb",read_only=True); k.execute("load spatial")
+C=os.environ.get("CONSULTA_DIR", ".")
 k.execute(f"create temp table e as select comuna, rol, nombre_comuna, area_m2, dist_m, clase, cauce, banda from read_parquet('{C}/predios_expuestos.parquet')")
 k.execute("""create temp table l as select comuna, lpad(manzana::varchar,5,'0')||'-'||lpad(predio::varchar,5,'0') rol, cod_suelo, sup_suelo/100.0 ha
   from lineas where periodo='2026S2' and cod_suelo is not null and comuna in (select distinct comuna from e)""")
