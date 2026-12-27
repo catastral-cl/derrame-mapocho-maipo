@@ -4,7 +4,7 @@ import os
 D=os.environ.get("DATOS_DIR", "data")  # carpeta con las bases (catastro, hidrografía, predios, DGA, IDE MINAGRI)
 import duckdb, json, sys
 C=os.environ.get("CONSULTA_DIR", "."); OUT=sys.argv[1] if len(sys.argv)>1 else C
-c=duckdb.connect(); c.execute("install spatial; load spatial"); c.execute("attach f'{D}/ideminagri/ideminagri.duckdb' as m (read_only)")
+c=duckdb.connect(); c.execute("install spatial; load spatial"); c.execute(f"attach '{D}/ideminagri/ideminagri.duckdb' as m (read_only)")
 c.execute(f"create table e as select comuna, rol, nombre_comuna, area_m2, dist_m, clase, cauce, banda, ST_Transform(geometry,'EPSG:4326','EPSG:32719',true) g from read_parquet('{C}/predios_expuestos.parquet')")
 CORD="('LO BARNECHEA','LAS CONDES','PEÑALOLÉN','LA REINA','VITACURA')"
 R={}

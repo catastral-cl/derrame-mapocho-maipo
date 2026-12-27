@@ -17,7 +17,7 @@ c.execute(f"""create table e as select comuna, rol, nombre_comuna, destino, roun
 # uso de la tierra CIREN (si está cargado): uso dominante por predio
 uso=None
 try:
-    c.execute("attach f'{D}/ideminagri/ideminagri.duckdb' as m (read_only)")
+    c.execute(f"attach '{D}/ideminagri/ideminagri.duckdb' as m (read_only)")
     n=c.execute("select (select count(*) from m.uso_tierra_rm)+(select count(*) from m.uso_tierra_v)").fetchone()[0]
     if n>1000:
         c.create_function('fixenc', lambda x: (x.encode('latin-1').decode('utf-8') if x and 'Ã' in x else x) if x else x, ['VARCHAR'], 'VARCHAR', null_handling='special')
@@ -58,7 +58,7 @@ T["red"]=dict(c.execute(f"select clase, round(sum(ST_Length(ST_Transform(geometr
 try: T["bocatomas"]=c.execute(f"select count(*) from ST_Read('{O}/bocatomas.geojson')").fetchone()[0]
 except Exception: T["bocatomas"]=None
 try:
-    c.execute("attach f'{D}/dga_derechos/dga_derechos.duckdb' as g (read_only)")
+    c.execute(f"attach '{D}/dga_derechos/dga_derechos.duckdb' as g (read_only)")
     T["dga"]=dict(zip(["n","ls","riego_n","riego_ls","potable_n","potable_ls","comunas"], c.execute("""select count(*), round(sum(caudal_ls)), count(*) filter (where uso='Riego'), round(sum(caudal_ls) filter (where uso='Riego')),
       count(*) filter (where uso like 'Bebida%'), round(sum(caudal_ls) filter (where uso like 'Bebida%')), count(distinct comuna) from g.derechos where afectado_por_fuente""").fetchone()))
 except Exception as ex: print("dga:", str(ex)[:80])
